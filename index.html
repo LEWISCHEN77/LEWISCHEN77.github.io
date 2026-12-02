@@ -1063,6 +1063,21 @@
         keywords: "月曆 行事曆 日曆 2026 12月 備忘 排程 節日 calendar tx4 /4",
         visualType: "calendar",
         quickLinks: []
+      },
+      {
+        id: "EEE",
+        folder: "EEE",
+        indexFile: "chuan-bing-lian-hun-lian.html",
+        shortPath: "/5",
+        title: "串聯、並聯與混聯電路教學",
+        category: "course",
+        categoryLabel: "互動課程 · 電路實作",
+        description:
+          "EEE 課程專題教材，帶領認識電路串聯、並聯與串並混聯接法差異，理解電壓、電流與電阻在各類電路中的特性與應用。",
+        tags: ["串聯電路", "並聯電路", "混聯電路", "EEE 電學教材"],
+        keywords: "EEE 串聯 並聯 混聯 串並聯 電路 電學 電阻 電壓 電流 電池 series parallel circuit chuan-bing-lian-hun-lian /5",
+        visualType: "circuit",
+        quickLinks: []
       }
     ];
 
@@ -1230,6 +1245,47 @@
               <rect x="268" y="34" width="76" height="22" rx="11" fill="rgba(255, 255, 255, 0.16)" />
               <text x="281" y="49" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">即時搶答</text>
             </g>
+          </svg>
+        `;
+      }
+
+      if (type === "circuit") {
+        return `
+          <svg class="visual-art" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg-circuit" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1b2b3a" />
+                <stop offset="60%" stop-color="#253f52" />
+                <stop offset="100%" stop-color="#2c5364" />
+              </linearGradient>
+            </defs>
+            <rect width="600" height="180" fill="url(#bg-circuit)" />
+            <!-- Series + Parallel Schematic Lines -->
+            <g fill="none" stroke="#e8b86d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+              <!-- Input bus -->
+              <line x1="250" y1="78" x2="310" y2="78" />
+              <!-- Series resistor R1 -->
+              <rect x="310" y="66" width="52" height="24" rx="5" fill="rgba(232, 184, 109, 0.18)" />
+              <line x1="362" y1="78" x2="404" y2="78" />
+              <!-- Parallel split -->
+              <path d="M 404 78 L 404 42 L 434 42" />
+              <path d="M 404 78 L 404 114 L 434 114" />
+              <!-- Parallel resistors R2 & R3 -->
+              <rect x="434" y="30" width="54" height="24" rx="5" fill="rgba(110, 231, 200, 0.18)" stroke="#6ee7c8" />
+              <rect x="434" y="102" width="54" height="24" rx="5" fill="rgba(110, 231, 200, 0.18)" stroke="#6ee7c8" />
+              <!-- Rejoin -->
+              <path d="M 488 42 L 520 42 L 520 78 L 566 78" />
+              <path d="M 488 114 L 520 114 L 520 78" />
+            </g>
+            <!-- Circuit Nodes -->
+            <g fill="#f8f6f0">
+              <circle cx="404" cy="78" r="4.5" />
+              <circle cx="520" cy="78" r="4.5" />
+            </g>
+            <text x="328" y="82" fill="#f8f6f0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">R1</text>
+            <text x="453" y="46" fill="#f8f6f0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">R2</text>
+            <text x="453" y="118" fill="#f8f6f0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">R3</text>
+            <text x="28" y="54" fill="rgba(248, 246, 240, 0.92)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="2">SERIES · PARALLEL · MIXED</text>
           </svg>
         `;
       }

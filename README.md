@@ -10,6 +10,7 @@
 | https://lewischen77.github.io/2 | SPORTCLASS 運動規則導覽主頁 (`SPORTCLASS`) |
 | https://lewischen77.github.io/3 | Muse AI 開通流程與教材庫 (`play1`) |
 | https://lewischen77.github.io/4 | 2026 年 12 月互動月曆 (`tx4`) |
+| https://lewischen77.github.io/5 | 串聯、並聯與混聯電路教學 (`EEE/chuan-bing-lian-hun-lian.html`) |
 | https://lewischen77.github.io/hj | 電子焊接教學 — 課堂版 (`play1/dian-zi-han-jie-jiao-xue.html`) |
 | https://lewischen77.github.io/zs | 國中八年級中暑教學 (`play1/zhong-shu.html`) |
 | https://lewischen77.github.io/host | 搶答速度排行榜 — 老師端 (`play1/buzzer-host.html`) |
