@@ -1038,11 +1038,12 @@
         category: "guide",
         categoryLabel: "AI 指南 · 課堂互動",
         description:
-          "主頁為 Muse AI × Gemini Spark 社群實測開通教學；資料夾內另收錄「國中八年級中暑教學」與「即時課堂搶答系統（老師端／學生端）」。",
-        tags: ["Muse AI 開通步驟", "國中中暑教學", "老師搶答排行榜", "學生搶答按鈕"],
-        keywords: "Muse AI Gemini Spark 中暑 熱傷害 健康教育 急救 搶答 排行榜 學生按鈕 buzzer /3",
+          "主頁為 Muse AI × Gemini Spark 社群實測開通教學；資料夾內另收錄「電子焊接教學」、「國中八年級中暑教學」與「即時課堂搶答系統（老師端／學生端）」。",
+        tags: ["Muse AI 開通", "電子焊接教學", "國中中暑教學", "即時課堂搶答"],
+        keywords: "Muse AI Gemini Spark 焊接 電子焊接 烙鐵 焊錫 中暑 熱傷害 健康教育 急救 搶答 排行榜 學生按鈕 buzzer soldering /3 /hj",
         visualType: "play",
         quickLinks: [
+          { label: "電子焊接教學", path: "dian-zi-han-jie-jiao-xue.html" },
           { label: "國中中暑教學", path: "zhong-shu.html" },
           { label: "搶答排行榜（老師）", path: "buzzer-host.html" },
           { label: "學生搶答按鈕", path: "buzzer-student.html" }
@@ -1069,6 +1070,16 @@
      * 延伸單元與獨立頁直達列表（列出非 index.html 的教材與工具，讓老師不必進層層選單）
      */
     const DIRECT_PAGES = [
+      {
+        folder: "play1",
+        file: "dian-zi-han-jie-jiao-xue.html",
+        shortPath: "/hj",
+        title: "電子焊接教學 — 課堂版",
+        category: "course",
+        categoryLabel: "電子實作 · 互動課程",
+        description: "完整 10 單元課堂教學：認識烙鐵工具、焊錫與助焊劑、溫度實驗室、焊接五步驟、好壞焊點辨識、安全守則、解焊故障診斷與課堂測驗。",
+        keywords: "焊接 電子焊接 烙鐵 焊錫 助焊劑 解焊 焊點 電路板 實作 課堂測驗 soldering /hj"
+      },
       {
         folder: "play1",
         file: "zhong-shu.html",
@@ -1213,9 +1224,11 @@
               <rect x="28" y="34" width="64" height="22" rx="11" fill="rgba(255, 255, 255, 0.16)" />
               <text x="41" y="49" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">AI 實測</text>
               <rect x="100" y="34" width="76" height="22" rx="11" fill="rgba(255, 255, 255, 0.16)" />
-              <text x="113" y="49" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">中暑教學</text>
+              <text x="113" y="49" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">焊接教學</text>
               <rect x="184" y="34" width="76" height="22" rx="11" fill="rgba(255, 255, 255, 0.16)" />
-              <text x="197" y="49" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">即時搶答</text>
+              <text x="197" y="49" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">中暑教學</text>
+              <rect x="268" y="34" width="76" height="22" rx="11" fill="rgba(255, 255, 255, 0.16)" />
+              <text x="281" y="49" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">即時搶答</text>
             </g>
           </svg>
         `;
