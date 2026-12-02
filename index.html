@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>互動教材與課堂工具入口｜LEWISCHEN77 教材總覽</title>
+  <meta name="description" content="統合各資料夾教材主頁與延伸單元的入口網頁，收錄三用電表電壓測量實驗室、SPORTCLASS 運動規則導覽、課堂搶答與健康教育教材，以及互動月曆工具。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --bg-subtle: #efeae0;
+      --surface: #ffffff;
+      --surface-warm: #fcfbf8;
+      --ink: #19221e;
+      --ink-2: #46524d;
+      --muted: #6f7c76;
+      --border: #e4ded2;
+      --border-strong: #d3cbbd;
+      --accent: #1d5441;
+      --accent-hover: #154031;
+      --accent-soft: #e8f2ee;
+      --warm-soft: #f5ece1;
+      --warm-ink: #8f4a24;
+      --shadow-sm: 0 1px 2px rgba(25, 34, 30, 0.05);
+      --shadow-md: 0 10px 28px rgba(25, 34, 30, 0.06), 0 2px 6px rgba(25, 34, 30, 0.04);
+      --shadow-lg: 0 18px 40px rgba(25, 34, 30, 0.1), 0 4px 12px rgba(25, 34, 30, 0.05);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: "Noto Sans TC", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-serif: "Noto Serif TC", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      line-height: 1.65;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% 0%, rgba(29, 84, 65, 0.07), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 90% 10%, rgba(181, 108, 59, 0.07), transparent 68%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      z-index: 1000;
+      font-size: 14px;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Top Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 243, 236, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(211, 203, 189, 0.65);
+    }
+
+    .header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #f8f6f0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 240px;
+      height: 40px;
+      padding: 0 34px 0 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, width 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 84, 65, 0.14);
+      width: 270px;
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 11px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn:hover:not([aria-pressed="true"]) {
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 42px 0 24px;
+    }
+
+    .hero-layout {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 4.4vw, 44px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 14px 0 0;
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 580px;
+    }
+
+    .hero-share-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 280px;
+    }
+
+    .hero-share-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-share-url {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 7px 11px;
+      border-radius: 9px;
+      user-select: all;
+    }
+
+    .hero-share-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 0 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface-warm);
+    }
+
+    .filter-tab[aria-selected="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .result-status {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Folder Cards Grid */
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .folder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .folder-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-strong);
+    }
+
+    .card-visual {
+      position: relative;
+      height: 158px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-visual svg.visual-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-visual-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .folder-path-badge {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      backdrop-filter: blur(6px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(25, 34, 30, 0.78);
+      color: #f8f6f0;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      padding: 22px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card-title-row h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .card-title-row h3 a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .topic-tag {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .subpages-strip {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .subpages-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .subpages-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .subpage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 8px;
+      transition: background 0.16s ease, transform 0.14s ease;
+    }
+
+    .subpage-pill:hover {
+      background: #d8eae2;
+      transform: translateY(-1px);
+    }
+
+    .card-footer {
+      padding: 14px 24px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      transition: background 0.18s ease, transform 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .card-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 9px;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .short-tag-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--warm-ink);
+      background: var(--warm-soft);
+      border: 1px solid rgba(143, 74, 36, 0.22);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-weight: 600;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .short-tag-btn:hover {
+      background: #eedcc8;
+      border-color: rgba(143, 74, 36, 0.45);
+    }
+
+    /* Direct Sub-pages Directory List */
+    .directory-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .directory-row {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.16s ease;
+    }
+
+    .directory-row:last-child {
+      border-bottom: none;
+    }
+
+    .directory-row:hover {
+      background: var(--surface-warm);
+    }
+
+    .dir-folder {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .dir-folder-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--warm-ink);
+      background: var(--warm-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      width: fit-content;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .dir-cat {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dir-info h3 {
+      margin: 0 0 3px;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .dir-info h3 a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .dir-info p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .dir-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-open-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 9px;
+      transition: background 0.16s ease;
+    }
+
+    .btn-open-sm:hover {
+      background: #d5e8e0;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 52px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      display: none;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .empty-state p {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 42px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-path-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 100;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .folder-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .directory-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .dir-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 30px 0 20px;
+      }
+
+      .hero-share-box {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .search-box {
+        flex: 1;
+      }
+
+      .search-input,
+      .search-input:focus {
+        width: 100%;
+      }
+
+      .search-kbd {
+        display: none;
+      }
+
+      .card-body {
+        padding: 18px 18px 16px;
+      }
+
+      .card-footer {
+        padding: 12px 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要教材列表</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="portal-brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">互動教材入口</span>
+          <span class="brand-sub">LEWISCHEN77.GITHUB.IO</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="搜尋教材、關鍵字或短網址..."
+            aria-label="搜尋教材、關鍵字或短網址"
+            autocomplete="off"
+          />
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="連結模式切換">
+          <button type="button" class="mode-btn" id="mode-online" data-mode="online" aria-pressed="true" title="使用 GitHub Pages 線上網址開啟">線上網址</button>
+          <button type="button" class="mode-btn" id="mode-local" data-mode="local" aria-pressed="false" title="使用本機相對資料夾路徑開啟">本機路徑</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero" id="top">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">COURSEWARE PORTAL · 教材選單</span>
+          <h1>統合各資料夾主頁，<br />快速選擇課堂教材</h1>
+          <p class="hero-lead">
+            將各專案教材主頁與延伸單元集中於統一入口網站，並內建精簡短網址（如 <code>/1</code>、<code>/2</code>、<code>/zs</code>、<code>/go</code>），課堂投影或學生手動輸入都更輕鬆。
+          </p>
+        </div>
+
+        <aside class="hero-share-box" aria-label="入口網址分享">
+          <span class="hero-share-label">統一入口網址</span>
+          <div class="hero-share-url">https://lewischen77.github.io/</div>
+          <div class="hero-share-actions">
+            <button
+              type="button"
+              class="btn-primary copy-url-btn"
+              data-url="https://lewischen77.github.io/"
+              data-label="教材入口網站"
+              id="copy-portal-url-btn"
+            >
+              複製入口網址
+            </button>
+            <a
+              class="btn-ghost"
+              href="https://is.gd/create.php?url=https%3A%2F%2Flewischen77.github.io%2F"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="使用 is.gd 產生更短的外部短網址"
+            >
+              產生 is.gd 短網址 ↗
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-tabs" role="tablist" aria-label="依教材分類篩選" id="filter-tabs">
+        <button type="button" class="filter-tab" role="tab" data-category="all" aria-selected="true" id="tab-all">全部教材</button>
+        <button type="button" class="filter-tab" role="tab" data-category="course" aria-selected="false" id="tab-course">互動課程</button>
+        <button type="button" class="filter-tab" role="tab" data-category="tool" aria-selected="false" id="tab-tool">課堂工具</button>
+        <button type="button" class="filter-tab" role="tab" data-category="guide" aria-selected="false" id="tab-guide">AI 實作指南</button>
+      </div>
+      <div class="result-status" id="result-status" aria-live="polite">顯示全部 4 個資料夾主頁</div>
+    </div>
+
+    <!-- Primary Section: 4 Folder Homepages -->
+    <section class="section" aria-labelledby="folders-heading" id="folders-section">
+      <div class="section-header">
+        <div>
+          <h2 id="folders-heading">各資料夾主頁</h2>
+          <p>點擊「進入主頁」前往該資料夾的 index.html，或點擊橘色短網址代碼直接複製專屬短連結。</p>
+        </div>
+      </div>
+      <div class="folder-grid" id="folder-grid"></div>
+    </section>
+
+    <!-- Secondary Section: Direct Sub-pages & Classroom Tools -->
+    <section class="section" aria-labelledby="subpages-heading" id="subpages-section">
+      <div class="section-header">
+        <div>
+          <h2 id="subpages-heading">延伸單元與課堂工具直達</h2>
+          <p>資料夾內另有多個獨立教學頁與課堂互動工具，可直接開啟或複製專屬短網址。</p>
+        </div>
+      </div>
+      <div class="directory-list" id="directory-list"></div>
+    </section>
+
+    <div class="empty-state" id="empty-state">
+      <h3>找不到符合條件的教材</h3>
+      <p>試試其他關鍵字，或重設分類篩選來檢視全部教材。</p>
+      <button type="button" class="btn-primary" id="reset-filter-btn">顯示全部教材</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>LEWISCHEN77 教學教材入口頁 · 新增資料夾時只需編輯頁面內的 <code>FOLDERS</code> 設定陣列即可擴充</div>
+      <div class="footer-path-hint" id="path-hint">目前連結模式：https://lewischen77.github.io/</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * 教材資料夾總設定（未來有新資料夾時，直接在此陣列新增一筆物件即可）
+     * - folder: 資料夾／GitHub Repo 名稱
+     * - indexFile: 主頁檔名（通常為 index.html）
+     * - shortPath: 內建於 lewischen77.github.io 的超短轉址路徑
+     * - category: 'course'（互動課程）| 'tool'（課堂工具）| 'guide'（AI 實作指南）
+     */
+    const GITHUB_PAGES_ORIGIN = "https://lewischen77.github.io";
+
+    const FOLDERS = [
+      {
+        id: "3meter",
+        folder: "3meter",
+        indexFile: "index.html",
+        shortPath: "/1",
+        title: "三用電表電壓測量教學實驗室",
+        category: "course",
+        categoryLabel: "互動課程 · 電子電工",
+        description:
+          "從認識交流電 (AC) 與直流電 (DC) 波形開始，帶學生掌握 μ/m/k/M 數量級換算、檔位由大到小安全原則，並提供 18650 鋰電池串聯即時模擬實驗室。",
+        tags: ["AC / DC 示波器", "μ m k M 數量級", "由大到小原則", "18650 串聯模擬"],
+        keywords: "三用電表 電壓 交流電 直流電 電池 18650 電子 電工 實驗室 數量級 multimeter /1",
+        visualType: "multimeter",
+        quickLinks: [
+          { label: "1. 交流與直流", path: "index.html#section-ac-dc" },
+          { label: "2. 數量級換算", path: "index.html#section-units" },
+          { label: "3. 由大到小原則", path: "index.html#section-range" },
+          { label: "4. 18650 實驗室", path: "index.html#section-lab" }
+        ]
+      },
+      {
+        id: "SPORTCLASS",
+        folder: "SPORTCLASS",
+        indexFile: "index.html",
+        shortPath: "/2",
+        title: "SPORTCLASS｜運動規則導覽主頁",
+        category: "course",
+        categoryLabel: "互動課程 · 體育規則",
+        description:
+          "系統整理四項經典奧運運動的核心規則、計分制度與常見犯規重點，每個項目皆附獨立專頁與隨堂小測驗，適合體育課預習與複習。",
+        tags: ["競技體操", "足球", "田徑", "七人制橄欖球"],
+        keywords: "體育 運動 規則 體操 足球 田徑 橄欖球 測驗 sport gymnastics football athletics rugby /2",
+        visualType: "sports",
+        quickLinks: [
+          { label: "競技體操", path: "gymnastics.html" },
+          { label: "足球規則", path: "football.html" },
+          { label: "田徑規則", path: "athletics.html" },
+          { label: "七人制橄欖球", path: "rugby7s.html" }
+        ]
+      },
+      {
+        id: "play1",
+        folder: "play1",
+        indexFile: "index.html",
+        shortPath: "/3",
+        title: "Muse AI 開通流程與課堂互動教材庫",
+        category: "guide",
+        categoryLabel: "AI 指南 · 課堂互動",
+        description:
+          "主頁為 Muse AI × Gemini Spark 社群實測開通教學；資料夾內另收錄「國中八年級中暑教學」與「即時課堂搶答系統（老師端／學生端）」。",
+        tags: ["Muse AI 開通步驟", "國中中暑教學", "老師搶答排行榜", "學生搶答按鈕"],
+        keywords: "Muse AI Gemini Spark 中暑 熱傷害 健康教育 急救 搶答 排行榜 學生按鈕 buzzer /3",
+        visualType: "play",
+        quickLinks: [
+          { label: "國中中暑教學", path: "zhong-shu.html" },
+          { label: "搶答排行榜（老師）", path: "buzzer-host.html" },
+          { label: "學生搶答按鈕", path: "buzzer-student.html" }
+        ]
+      },
+      {
+        id: "tx4",
+        folder: "tx4",
+        indexFile: "index.html",
+        shortPath: "/4",
+        title: "2026 年 12 月互動月曆與記事",
+        category: "tool",
+        categoryLabel: "課堂工具 · 班級行事曆",
+        description:
+          "簡潔清爽的互動式月曆工具，內建 12 月重要節日與行事標註，支援切換週一起始與本機新增每日待辦備忘，方便課堂排程管理。",
+        tags: ["2026 年 12 月", "重要日子一覽", "每日備忘記事", "週日／週一切換"],
+        keywords: "月曆 行事曆 日曆 2026 12月 備忘 排程 節日 calendar tx4 /4",
+        visualType: "calendar",
+        quickLinks: []
+      }
+    ];
+
+    /**
+     * 延伸單元與獨立頁直達列表（列出非 index.html 的教材與工具，讓老師不必進層層選單）
+     */
+    const DIRECT_PAGES = [
+      {
+        folder: "play1",
+        file: "zhong-shu.html",
+        shortPath: "/zs",
+        title: "國中八年級中暑教學｜熱傷害辨識、急救與預防",
+        category: "course",
+        categoryLabel: "健康教育 · 互動課程",
+        description: "包含人體散熱機制、熱痙攣／熱衰竭／熱中暑比較、溫濕度危險指數互動計算、急救五步驟與 6 題課堂測驗。",
+        keywords: "中暑 熱傷害 熱衰竭 急救 陰脫散喝送 八年級 健康教育 國中 /zs"
+      },
+      {
+        folder: "play1",
+        file: "buzzer-host.html",
+        shortPath: "/host",
+        title: "課堂搶答速度排行榜（老師控制與大螢幕端）",
+        category: "tool",
+        categoryLabel: "課堂工具 · 教師端",
+        description: "即時顯示最快按下搶答的學生名單與毫秒時間差，支援一鍵 Reset 新回合與學生端連結分享。",
+        keywords: "搶答 排行榜 老師 控制 大螢幕 計時 buzzer host /host"
+      },
+      {
+        folder: "play1",
+        file: "buzzer-student.html",
+        shortPath: "/go",
+        title: "學生搶答按鈕（課堂搶答計時系統）",
+        category: "tool",
+        categoryLabel: "課堂工具 · 學生端",
+        description: "供學生在手機或平板上開啟的即時搶答按鈕頁面，按下後將精準時間同步寫入 Google Sheet。",
+        keywords: "搶答 按鈕 學生 手機 平板 計時 buzzer student /go"
+      },
+      {
+        folder: "SPORTCLASS",
+        file: "gymnastics.html",
+        shortPath: "",
+        title: "競技體操規則介紹",
+        category: "course",
+        categoryLabel: "體育規則 · 專頁",
+        description: "男子六項與女子四項器材分類、D 分與 E 分評分結構、常見扣分重點與隨堂測驗。",
+        keywords: "競技體操 體操 評分 D分 E分 體育 gymnastics"
+      },
+      {
+        folder: "SPORTCLASS",
+        file: "football.html",
+        shortPath: "",
+        title: "足球規則介紹",
+        category: "course",
+        categoryLabel: "體育規則 · 專頁",
+        description: "11 人制編制、比賽時間、越位判定、手球規範、定位球與黃紅牌處分原則。",
+        keywords: "足球 越位 黃牌 紅牌 守門員 體育 football soccer"
+      },
+      {
+        folder: "SPORTCLASS",
+        file: "athletics.html",
+        shortPath: "",
+        title: "田徑規則介紹",
+        category: "course",
+        categoryLabel: "體育規則 · 專頁",
+        description: "徑賽計時、起跑犯規、接力區規範與田賽跳躍、投擲測距規則重點。",
+        keywords: "田徑 徑賽 田賽 接力 起跑 體育 athletics"
+      },
+      {
+        folder: "SPORTCLASS",
+        file: "rugby7s.html",
+        shortPath: "",
+        title: "七人制橄欖球規則介紹",
+        category: "course",
+        categoryLabel: "體育規則 · 專頁",
+        description: "7 人制 14 分鐘快節奏賽制、達陣與加踢計分、向後傳球與常見犯規解析。",
+        keywords: "橄欖球 七人制 達陣 傳球 體育 rugby"
+      }
+    ];
+
+    // Custom editorial inline SVG header artwork per folder
+    function renderVisualArt(type) {
+      if (type === "multimeter") {
+        return `
+          <svg class="visual-art" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg-meter" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#142b2f" />
+                <stop offset="100%" stop-color="#1f4950" />
+              </linearGradient>
+            </defs>
+            <rect width="600" height="180" fill="url(#bg-meter)" />
+            <g opacity="0.18" stroke="#9ad1d4" stroke-width="1">
+              <line x1="0" y1="45" x2="600" y2="45" />
+              <line x1="0" y1="90" x2="600" y2="90" />
+              <line x1="0" y1="135" x2="600" y2="135" />
+              <line x1="150" y1="0" x2="150" y2="180" />
+              <line x1="300" y1="0" x2="300" y2="180" />
+              <line x1="450" y1="0" x2="450" y2="180" />
+            </g>
+            <path d="M-10 90 Q 40 24, 90 90 T 190 90 T 290 90 T 390 90 T 490 90 T 590 90" fill="none" stroke="#f0b44c" stroke-width="3.2" stroke-linecap="round" />
+            <line x1="0" y1="54" x2="600" y2="54" stroke="#6ee7c8" stroke-width="2.4" stroke-dasharray="8 6" opacity="0.85" />
+            <rect x="385" y="24" width="184" height="58" rx="10" fill="rgba(10, 22, 24, 0.72)" stroke="rgba(154, 209, 212, 0.35)" />
+            <text x="404" y="45" fill="#9ad1d4" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">DCV · 20V RANGE</text>
+            <text x="404" y="70" fill="#6ee7c8" font-family="JetBrains Mono, monospace" font-size="22" font-weight="600">+3.70 V</text>
+          </svg>
+        `;
+      }
+
+      if (type === "sports") {
+        return `
+          <svg class="visual-art" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg-sport" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9e3d28" />
+                <stop offset="55%" stop-color="#b94e32" />
+                <stop offset="100%" stop-color="#c96839" />
+              </linearGradient>
+            </defs>
+            <rect width="600" height="180" fill="url(#bg-sport)" />
+            <g fill="none" stroke="rgba(255, 248, 240, 0.32)" stroke-width="2.2">
+              <path d="M 140 200 A 260 260 0 0 1 620 40" />
+              <path d="M 190 200 A 225 225 0 0 1 620 75" />
+              <path d="M 240 200 A 190 190 0 0 1 620 110" />
+              <path d="M 290 200 A 155 155 0 0 1 620 145" />
+            </g>
+            <circle cx="485" cy="64" r="34" fill="rgba(255, 248, 240, 0.14)" stroke="rgba(255, 248, 240, 0.45)" stroke-width="2" />
+            <circle cx="485" cy="64" r="6" fill="rgba(255, 248, 240, 0.7)" />
+            <text x="28" y="54" fill="rgba(255, 248, 240, 0.9)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="2.4">OLYMPIC RULES · 4 DISCIPLINES</text>
+          </svg>
+        `;
+      }
+
+      if (type === "play") {
+        return `
+          <svg class="visual-art" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg-play" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1c355e" />
+                <stop offset="65%" stop-color="#274b82" />
+                <stop offset="100%" stop-color="#2f619e" />
+              </linearGradient>
+            </defs>
+            <rect width="600" height="180" fill="url(#bg-play)" />
+            <circle cx="472" cy="76" r="78" fill="none" stroke="rgba(255, 255, 255, 0.12)" stroke-width="2" />
+            <circle cx="472" cy="76" r="50" fill="none" stroke="rgba(255, 255, 255, 0.2)" stroke-width="2" />
+            <circle cx="472" cy="76" r="24" fill="#f59e0b" opacity="0.9" />
+            <polygon points="466,66 484,76 466,86" fill="#1c355e" />
+            <g opacity="0.85">
+              <rect x="28" y="34" width="64" height="22" rx="11" fill="rgba(255, 255, 255, 0.16)" />
+              <text x="41" y="49" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">AI 實測</text>
+              <rect x="100" y="34" width="76" height="22" rx="11" fill="rgba(255, 255, 255, 0.16)" />
+              <text x="113" y="49" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">中暑教學</text>
+              <rect x="184" y="34" width="76" height="22" rx="11" fill="rgba(255, 255, 255, 0.16)" />
+              <text x="197" y="49" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">即時搶答</text>
+            </g>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg class="visual-art" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="bg-cal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1b4634" />
+              <stop offset="100%" stop-color="#2e6b50" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="180" fill="url(#bg-cal)" />
+          <rect x="372" y="20" width="196" height="114" rx="12" fill="rgba(249, 247, 242, 0.12)" stroke="rgba(249, 247, 242, 0.28)" />
+          <text x="390" y="46" fill="#f9f7f2" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">2026 · DEC</text>
+          <g fill="rgba(249, 247, 242, 0.55)">
+            <rect x="390" y="60" width="18" height="12" rx="3" />
+            <rect x="415" y="60" width="18" height="12" rx="3" />
+            <rect x="440" y="60" width="18" height="12" rx="3" />
+            <rect x="465" y="60" width="18" height="12" rx="3" />
+            <rect x="490" y="60" width="18" height="12" rx="3" />
+            <rect x="515" y="60" width="18" height="12" rx="3" />
+            <rect x="390" y="80" width="18" height="12" rx="3" />
+            <rect x="415" y="80" width="18" height="12" rx="3" fill="#e5b869" />
+            <rect x="440" y="80" width="18" height="12" rx="3" />
+            <rect x="465" y="80" width="18" height="12" rx="3" />
+            <rect x="490" y="80" width="18" height="12" rx="3" />
+            <rect x="515" y="80" width="18" height="12" rx="3" />
+            <rect x="390" y="100" width="18" height="12" rx="3" />
+            <rect x="415" y="100" width="18" height="12" rx="3" />
+            <rect x="440" y="100" width="18" height="12" rx="3" />
+            <rect x="465" y="100" width="18" height="12" rx="3" fill="#e07a6f" />
+          </g>
+          <text x="28" y="54" fill="rgba(249, 247, 242, 0.9)" font-family="Noto Serif TC, serif" font-size="16" font-weight="600">十二月 · 行事與備忘</text>
+        </svg>
+      `;
+    }
+
+    const defaultMode = window.location.protocol === "file:" ? "local" : "online";
+    const state = {
+      mode: defaultMode,
+      category: "all",
+      query: ""
+    };
+
+    function buildUrl(folder, filePath = "index.html") {
+      if (state.mode === "local") {
+        return `./${folder}/${filePath}`;
+      }
+      if (filePath === "index.html") {
+        return `${GITHUB_PAGES_ORIGIN}/${folder}/`;
+      }
+      if (filePath.startsWith("index.html#")) {
+        return `${GITHUB_PAGES_ORIGIN}/${folder}/${filePath.slice("index.html".length)}`;
+      }
+      return `${GITHUB_PAGES_ORIGIN}/${folder}/${filePath}`;
+    }
+
+    function getShortUrl(shortPath) {
+      return `${GITHUB_PAGES_ORIGIN}${shortPath}`;
+    }
+
+    const folderGridEl = document.getElementById("folder-grid");
+    const directoryListEl = document.getElementById("directory-list");
+    const foldersSectionEl = document.getElementById("folders-section");
+    const subpagesSectionEl = document.getElementById("subpages-section");
+    const emptyStateEl = document.getElementById("empty-state");
+    const resultStatusEl = document.getElementById("result-status");
+    const searchInputEl = document.getElementById("search-input");
+    const pathHintEl = document.getElementById("path-hint");
+    const toastEl = document.getElementById("toast");
+    const modeOnlineBtn = document.getElementById("mode-online");
+    const modeLocalBtn = document.getElementById("mode-local");
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2400);
+    }
+
+    async function copyToClipboard(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`已複製「${label}」：${text}`);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(`已複製「${label}」：${text}`);
+      }
+    }
+
+    function matchesFilter(item, query, category) {
+      const catOk = category === "all" || item.category === category;
+      if (!catOk) return false;
+      if (!query) return true;
+      const haystack = [
+        item.folder,
+        item.shortPath || "",
+        item.title,
+        item.categoryLabel,
+        item.description,
+        item.keywords || "",
+        ...(item.tags || []),
+        ...(item.quickLinks || []).map((q) => q.label)
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(query);
+    }
+
+    function render() {
+      const query = state.query.trim().toLowerCase();
+      const filteredFolders = FOLDERS.filter((f) => matchesFilter(f, query, state.category));
+      const filteredPages = DIRECT_PAGES.filter((p) => matchesFilter(p, query, state.category));
+
+      modeOnlineBtn.setAttribute("aria-pressed", String(state.mode === "online"));
+      modeLocalBtn.setAttribute("aria-pressed", String(state.mode === "local"));
+      pathHintEl.textContent =
+        state.mode === "online"
+          ? `目前連結模式：${GITHUB_PAGES_ORIGIN}/`
+          : "目前連結模式：./<資料夾>/index.html（本機相對路徑）";
+
+      foldersSectionEl.style.display = filteredFolders.length ? "block" : "none";
+      folderGridEl.innerHTML = filteredFolders
+        .map((item) => {
+          const href = buildUrl(item.folder, item.indexFile);
+          const shareUrl = buildUrl(item.folder, item.indexFile);
+          const shortUrl = item.shortPath ? getShortUrl(item.shortPath) : "";
+          const targetAttr = state.mode === "online" ? ' target="_blank" rel="noopener noreferrer"' : "";
+
+          const quickLinksHtml = item.quickLinks.length
+            ? `
+              <div class="subpages-strip">
+                <span class="subpages-label">快速跳轉單元</span>
+                <div class="subpages-links">
+                  ${item.quickLinks
+                    .map((link) => {
+                      const subHref = buildUrl(item.folder, link.path);
+                      return `<a class="subpage-pill" href="${subHref}"${targetAttr}>${link.label} ↗</a>`;
+                    })
+                    .join("")}
+                </div>
+              </div>
+            `
+            : "";
+
+          const shortBtnHtml = shortUrl
+            ? `<button type="button" class="short-tag-btn copy-url-btn" data-url="${shortUrl}" data-label="${item.title}短網址" title="點擊複製短網址 ${shortUrl}">短網址 ${item.shortPath}</button>`
+            : "";
+
+          return `
+            <article class="folder-card" id="card-${item.id}">
+              <div class="card-visual">
+                ${renderVisualArt(item.visualType)}
+                <div class="card-visual-overlay">
+                  <span class="folder-path-badge">${item.folder}/</span>
+                  <span class="category-badge">${item.categoryLabel}</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3><a href="${href}"${targetAttr}>${item.title}</a></h3>
+                </div>
+                <p class="card-desc">${item.description}</p>
+                <div class="card-tags">
+                  ${item.tags.map((t) => `<span class="topic-tag">${t}</span>`).join("")}
+                </div>
+                ${quickLinksHtml}
+              </div>
+              <div class="card-footer">
+                <a class="btn-primary" href="${href}"${targetAttr} id="open-${item.id}">
+                  進入主頁
+                  <span aria-hidden="true">→</span>
+                </a>
+                <div class="card-footer-actions">
+                  ${shortBtnHtml}
+                  <button
+                    type="button"
+                    class="btn-ghost copy-url-btn"
+                    data-url="${shareUrl}"
+                    data-label="${item.title}"
+                    title="複製完整網址"
+                  >
+                    複製網址
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      subpagesSectionEl.style.display = filteredPages.length ? "block" : "none";
+      directoryListEl.innerHTML = filteredPages
+        .map((page, index) => {
+          const href = buildUrl(page.folder, page.file);
+          const shareUrl = buildUrl(page.folder, page.file);
+          const shortUrl = page.shortPath ? getShortUrl(page.shortPath) : "";
+          const targetAttr = state.mode === "online" ? ' target="_blank" rel="noopener noreferrer"' : "";
+
+          const shortBtnHtml = shortUrl
+            ? `<button type="button" class="short-tag-btn copy-url-btn" data-url="${shortUrl}" data-label="${page.title}短網址" title="點擊複製短網址 ${shortUrl}">${page.shortPath}</button>`
+            : "";
+
+          return `
+            <div class="directory-row" id="subpage-row-${index}">
+              <div class="dir-folder">
+                <span class="dir-folder-code">${page.folder}/${page.file}</span>
+                <span class="dir-cat">${page.categoryLabel}</span>
+              </div>
+              <div class="dir-info">
+                <h3><a href="${href}"${targetAttr}>${page.title}</a></h3>
+                <p>${page.description}</p>
+              </div>
+              <div class="dir-actions">
+                ${shortBtnHtml}
+                <a class="btn-open-sm" href="${href}"${targetAttr}>開啟頁面 →</a>
+                <button
+                  type="button"
+                  class="btn-ghost copy-url-btn"
+                  data-url="${shareUrl}"
+                  data-label="${page.title}"
+                  title="複製此頁完整網址"
+                >
+                  複製
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const totalMatched = filteredFolders.length + filteredPages.length;
+      emptyStateEl.classList.toggle("visible", totalMatched === 0);
+
+      if (state.category === "all" && !query) {
+        resultStatusEl.textContent = `顯示全部 ${FOLDERS.length} 個資料夾主頁與 ${DIRECT_PAGES.length} 個延伸單元`;
+      } else {
+        resultStatusEl.textContent = `找到 ${filteredFolders.length} 個資料夾主頁、${filteredPages.length} 個延伸單元`;
+      }
+    }
+
+    document.getElementById("filter-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-tab");
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      document.querySelectorAll(".filter-tab").forEach((tab) => {
+        tab.setAttribute("aria-selected", String(tab === btn));
+      });
+      render();
+    });
+
+    searchInputEl.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInputEl) {
+        e.preventDefault();
+        searchInputEl.focus();
+      } else if (e.key === "Escape" && document.activeElement === searchInputEl) {
+        searchInputEl.value = "";
+        state.query = "";
+        searchInputEl.blur();
+        render();
+      }
+    });
+
+    [modeOnlineBtn, modeLocalBtn].forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        render();
+        showToast(state.mode === "online" ? "已切換為 GitHub Pages 線上網址" : "已切換為本機資料夾相對路徑");
+      });
+    });
+
+    document.getElementById("reset-filter-btn").addEventListener("click", () => {
+      state.category = "all";
+      state.query = "";
+      searchInputEl.value = "";
+      document.querySelectorAll(".filter-tab").forEach((tab) => {
+        tab.setAttribute("aria-selected", String(tab.dataset.category === "all"));
+      });
+      render();
+    });
+
+    document.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest(".copy-url-btn");
+      if (!copyBtn) return;
+      copyToClipboard(copyBtn.dataset.url, copyBtn.dataset.label);
+    });
+
+    render();
+  </script>
+</body>
+</html>
