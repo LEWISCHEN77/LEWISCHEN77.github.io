@@ -948,6 +948,190 @@
       display: none;
     }
 
+    /* Homework Analysis & Findings Section */
+    .analysis-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+    }
+
+    .analysis-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px 26px;
+    }
+
+    .analysis-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .analysis-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 2.2vw, 22px);
+      color: var(--ink);
+    }
+
+    .analysis-header p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .diagram-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .diagram-trio {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .diag-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .diag-box-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .diag-badge {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--cut-soft);
+      color: var(--cut-red);
+    }
+
+    .diag-badge.ok {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .diag-box p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 820px) {
+      .findings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .finding-item {
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+
+    .finding-item h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .finding-num {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fffdf9;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .finding-item p, .finding-item ul {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .finding-item ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .fix-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .fix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #ffffff;
+    }
+
+    .fix-table th {
+      background: var(--surface-alt);
+      color: var(--ink-2);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .fix-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      vertical-align: top;
+    }
+
+    .fix-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
     @media print {
       @page {
         size: A4 portrait;
@@ -960,7 +1144,7 @@
         padding: 0 !important;
       }
 
-      .topbar, .workspace, .modal-backdrop, .toast {
+      .topbar, .workspace, .analysis-wrap, .modal-backdrop, .toast {
         display: none !important;
       }
 
@@ -1022,13 +1206,13 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>生活科技作業｜3mm 木板裁切圖</h1>
-          <p class="brand-sub">t = 3 mm ｜ 1 × (95×95 mm) ＋ 4 × (95×30 mm)</p>
+          <h1>生活科技作業｜3mm 木板 A5 線路切割圖</h1>
+          <p class="brand-sub">A5 (148×210 mm) ｜ t = 3 mm ｜ 1 × (95×95 mm) ＋ 4 × (95×30 mm)</p>
         </div>
       </div>
 
       <div class="top-actions">
-        <button id="btnPrint" class="btn btn-primary" type="button" title="以真實 1:1 毫米尺寸列印於 A4 紙張">
+        <button id="btnPrint" class="btn btn-primary" type="button" title="以真實 1:1 毫米尺寸列印於 A5 / A4 紙張">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
           列印 1:1 圖紙
         </button>
@@ -1053,9 +1237,10 @@
     <section class="sheet-card" aria-label="2D 工程裁切圖紙">
       <div class="sheet-toolbar">
         <div class="segmented" role="group" aria-label="排料方式">
-          <button class="seg-btn active" type="button" data-layout="vertical">順紋直排 (95×215)</button>
-          <button class="seg-btn" type="button" data-layout="horizontal">橫向並排 (215×95)</button>
-          <button class="seg-btn" type="button" data-layout="compact">雙欄緊湊 (190×125)</button>
+          <button class="seg-btn active" type="button" data-layout="a5mix">A5 直式混排 (125×185)</button>
+          <button class="seg-btn" type="button" data-layout="compact">A5 橫式雙欄 (190×125)</button>
+          <button class="seg-btn" type="button" data-layout="vertical">一字直排 (95×215)</button>
+          <button class="seg-btn" type="button" data-layout="horizontal">一字橫排 (215×95)</button>
         </div>
 
         <div class="toolbar-right">
@@ -1211,6 +1396,8 @@
               <span class="field-val" id="stockVal">緊密貼合</span>
             </div>
             <select id="stockSelect" class="select-control">
+              <option value="a5p" selected>A5 直式紙張／木板（148 × 210 mm）</option>
+              <option value="a5l">A5 橫式紙張／木板（210 × 148 mm）</option>
               <option value="fit">最小所需木板（自動貼合）</option>
               <option value="a4p">A4 直式圖紙／木板（210 × 297 mm）</option>
               <option value="a4l">A4 橫式圖紙／木板（297 × 210 mm）</option>
@@ -1235,11 +1422,11 @@
           <div class="field">
             <div class="field-row">
               <span>板邊留白（Margin）</span>
-              <span class="field-val" id="marginVal">0 mm</span>
+              <span class="field-val" id="marginVal">5 mm</span>
             </div>
             <div class="choice-pills cols-3" role="group" aria-label="板邊留白">
-              <button class="pill-btn active" type="button" data-margin="0">0 mm<small>靠邊省料</small></button>
-              <button class="pill-btn" type="button" data-margin="5">5 mm<small>雷切定位邊</small></button>
+              <button class="pill-btn" type="button" data-margin="0">0 mm<small>靠邊省料</small></button>
+              <button class="pill-btn active" type="button" data-margin="5">5 mm<small>雷切定位邊</small></button>
               <button class="pill-btn" type="button" data-margin="10">10 mm<small>寬裕夾持邊</small></button>
             </div>
           </div>
@@ -1319,6 +1506,171 @@
     </aside>
   </main>
 
+  <!-- Homework Problem Analysis & Findings Section -->
+  <section class="analysis-wrap" aria-label="製作小方盒會遇到的問題與發現">
+    <div class="analysis-card">
+      <div class="analysis-header">
+        <div>
+          <h2>作業思考與發現：用這 5 片做成小方盒，會遇到什麼問題？</h2>
+          <p>以 3 mm 木板（1 × 95×95 mm ＋ 4 × 95×30 mm）實作小方盒，並在單張 A5 紙（148×210 mm）繪製線路切割圖的工程檢討</p>
+        </div>
+        <span class="sub-drawing-tag">核心關鍵：材料厚度 t = 3 mm ＆ A5 排料空間</span>
+      </div>
+
+      <!-- Visual Geometric Proof Trio -->
+      <div class="diagram-trio">
+        <!-- Diagram 1: Standing on base -> 6mm interference -->
+        <div class="diag-box">
+          <div class="diag-box-title">
+            <span>情境 1｜側板立在底板上（對接衝突）</span>
+            <span class="diag-badge">多出 6 mm</span>
+          </div>
+          <svg viewBox="0 0 280 155" width="100%" height="155" xmlns="http://www.w3.org/2000/svg" aria-label="側板立在底板上多出 6mm 示意圖">
+            <rect width="280" height="155" rx="6" fill="#ffffff" />
+            <!-- 95x95 base outline -->
+            <rect x="75" y="28" width="110" height="110" fill="#f7efe0" stroke="#9c7a4c" stroke-width="1" stroke-dasharray="3 2" />
+            <text x="130" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f4b28">底板 95×95</text>
+            <!-- Top & Bottom walls (95x3) -->
+            <rect x="75" y="28" width="110" height="8" fill="#d9b47c" stroke="#6b4623" stroke-width="1" />
+            <rect x="75" y="130" width="110" height="8" fill="#d9b47c" stroke="#6b4623" stroke-width="1" />
+            <!-- Left wall (95 long -> sticks out!) -->
+            <rect x="75" y="28" width="8" height="110" fill="#c43225" fill-opacity="0.32" stroke="#c43225" stroke-width="1.2" />
+            <!-- Right wall -->
+            <rect x="177" y="28" width="8" height="110" fill="#c43225" fill-opacity="0.32" stroke="#c43225" stroke-width="1.2" />
+            <!-- Callout of inner clear space 89mm -->
+            <line x1="196" y1="36" x2="196" y2="130" stroke="#1d5441" stroke-width="1" />
+            <line x1="191" y1="36" x2="201" y2="36" stroke="#1d5441" stroke-width="1" />
+            <line x1="191" y1="130" x2="201" y2="130" stroke="#1d5441" stroke-width="1" />
+            <text x="204" y="80" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1d5441">淨空</text>
+            <text x="204" y="93" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1d5441">89 mm</text>
+            <!-- Red overlap callout -->
+            <text x="14" y="34" font-family="Noto Sans TC, sans-serif" font-size="9.5" font-weight="700" fill="#c43225">兩端重疊</text>
+            <text x="14" y="47" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c43225">各 3 mm</text>
+            <line x1="58" y1="33" x2="74" y2="33" stroke="#c43225" stroke-width="0.9" />
+            <text x="130" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#43504a">95 − 3 − 3 = 89 mm（側板 95mm 塞不下）</text>
+          </svg>
+          <p>前後兩片側板先貼齊底板後，左右剩下的空間只剩 <strong>95 − 3×2 = 89 mm</strong>；但左右側板一樣是 95 mm，每片多出 <strong>6 mm</strong>，會重疊塞不進去！</p>
+        </div>
+
+        <!-- Diagram 2: Pinwheel joint -> 98x98 vs 95x95 mismatch -->
+        <div class="diag-box">
+          <div class="diag-box-title">
+            <span>情境 2｜風車式交錯拼法（外框對不齊）</span>
+            <span class="diag-badge">差 3 mm</span>
+          </div>
+          <svg viewBox="0 0 280 155" width="100%" height="155" xmlns="http://www.w3.org/2000/svg" aria-label="風車交錯接法外框 98mm 與底板 95mm 不合示意圖">
+            <rect width="280" height="155" rx="6" fill="#ffffff" />
+            <!-- Base 95x95 dashed inside -->
+            <rect x="84" y="31" width="104" height="104" fill="#f7efe0" stroke="#1d5441" stroke-width="1.2" stroke-dasharray="3 2" />
+            <!-- Pinwheel 4 walls: outer = 114x114 (represents 98x98), inner = 98x98 (represents 92x92) -->
+            <rect x="79" y="26" width="106" height="8" fill="#e0bd88" stroke="#6b4623" stroke-width="1" />
+            <rect x="185" y="26" width="8" height="106" fill="#d3aa6f" stroke="#6b4623" stroke-width="1" />
+            <rect x="87" y="132" width="106" height="8" fill="#e0bd88" stroke="#6b4623" stroke-width="1" />
+            <rect x="79" y="34" width="8" height="106" fill="#d3aa6f" stroke="#6b4623" stroke-width="1" />
+            <!-- Labels -->
+            <text x="136" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">內徑 92×92</text>
+            <text x="136" y="93" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9" fill="#c43225">95 底板塞不進</text>
+            <text x="136" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#6b4623">外框 95 + 3 = 98 mm</text>
+            <text x="202" y="72" font-family="Noto Sans TC, sans-serif" font-size="9" font-weight="700" fill="#c43225">底板若墊底</text>
+            <text x="202" y="85" font-family="Noto Sans TC, sans-serif" font-size="9" fill="#c43225">會比外框小</text>
+            <text x="202" y="98" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c43225">3 mm 不齊</text>
+          </svg>
+          <p>即使改用 4 片首尾相接的「風車接法」，圍出的外框變為 <strong>98×98 mm</strong>、內徑為 <strong>92×92 mm</strong>：95×95 底板放進盒內會太大，墊在盒底又會小一圈 3 mm！</p>
+        </div>
+
+        <!-- Diagram 3: Corrected dimension design -->
+        <div class="diag-box">
+          <div class="diag-box-title">
+            <span>情境 3｜納入板厚修正（完美密合）</span>
+            <span class="diag-badge ok">修正解</span>
+          </div>
+          <svg viewBox="0 0 280 155" width="100%" height="155" xmlns="http://www.w3.org/2000/svg" aria-label="納入 3mm 板厚修正後的完美對接示意圖">
+            <rect width="280" height="155" rx="6" fill="#ffffff" />
+            <!-- 95x95 base -->
+            <rect x="85" y="28" width="110" height="110" fill="#e6f0ec" stroke="#1d5441" stroke-width="1" />
+            <!-- Top & Bottom 95x3 -->
+            <rect x="85" y="28" width="110" height="8" fill="#d9b47c" stroke="#1d5441" stroke-width="1.1" />
+            <rect x="85" y="130" width="110" height="8" fill="#d9b47c" stroke="#1d5441" stroke-width="1.1" />
+            <!-- Left & Right trimmed to 89x3 -->
+            <rect x="85" y="36" width="8" height="94" fill="#9bc7b6" stroke="#1d5441" stroke-width="1.1" />
+            <rect x="187" y="36" width="8" height="94" fill="#9bc7b6" stroke="#1d5441" stroke-width="1.1" />
+            <text x="140" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1d5441">外框齊平 95×95</text>
+            <text x="140" y="94" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9.5" fill="#1d5441">左右改為 89×30</text>
+            <text x="140" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">前後 95 mm ＋ 左右 89 mm ×2</text>
+            <text x="204" y="84" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">89 mm</text>
+            <text x="204" y="96" font-family="Noto Sans TC, sans-serif" font-size="9" fill="#43504a">剛好嵌入</text>
+          </svg>
+          <p>設計立體盒體時，<strong>必須把板厚 t = 3 mm 納入計算</strong>：例如保留外徑 95×95 mm，則左右側板要縮短 2 個板厚變成 <strong>89×30 mm</strong>，才能嚴絲合縫。</p>
+        </div>
+      </div>
+
+      <!-- Key Findings List -->
+      <div class="findings-grid">
+        <article class="finding-item">
+          <h3><span class="finding-num">1</span>最大發現：設計只看表面尺寸，忘記扣除「3mm 板厚」</h3>
+          <p>紙上畫平面圖容易直覺寫成「底 95×95、四邊都 95×30」，但木板是<strong>有厚度（3 mm）的立體材料</strong>。組裝時無論「側板立在底板上（左右多出 6 mm）」或「側板包覆底板（轉角缺口 3×3 mm）」或「風車接法（外框變 98×98、內徑變 92×92）」，都會與 95×95 的底板產生尺寸干涉、無法完全對齊。</p>
+        </article>
+
+        <article class="finding-item">
+          <h3><span class="finding-num">2</span>A5 紙張（148×210 mm）排料陷阱與木紋方向取捨</h3>
+          <p>五片總面積雖僅 <strong>204.25 cm²</strong>（小於 A5 的 <strong>310.8 cm²</strong>），但若直覺把五片一字排開，總長會達 <strong>95 + 30×4 = 215 mm</strong>，<strong>超出 A5 紙長 5 mm 而放不下！</strong>必須改用：</p>
+          <ul>
+            <li><strong>A5 直式混排（125×185 mm）</strong>：將 1 片側板旋轉 90° 放底板右側，四邊皆有餘裕，但旋轉那片<strong>木紋方向會不同</strong>。</li>
+            <li><strong>A5 橫式雙欄（190×125 mm）</strong>：五片木紋一致且剛好放進 210×148 mm 橫式 A5，連 1.5mm 鋸路與 5mm 邊距都裝得下。</li>
+          </ul>
+        </article>
+
+        <article class="finding-item">
+          <h3><span class="finding-num">3</span>3mm 薄板「直接平接」接觸面太窄、結構脆弱</h3>
+          <p>3 mm 木板非常薄，如果只用白膠做 90° 平接（Butt Joint），膠合面寬度只有 3 mm，不僅組裝時很難固定成精準直角，受力時也很容易脫膠裂開。實務上建議改設計<strong>指接卡榫（Finger Joint）</strong>，或在盒子內側四個角落加貼<strong>木條角材補強</strong>。</p>
+        </article>
+
+        <article class="finding-item">
+          <h3><span class="finding-num">4</span>鋸路寬度（Kerf）與共線切割會造成「零件縮水」</h3>
+          <p>若線路切割圖把相鄰零件畫成同一條線（0 mm 共線）：用<strong>手鋸／線鋸</strong>切割時，鋸片厚度約 <strong>1～1.5 mm</strong> 會吃掉木料，使原本 30 mm 的側板縮水成 28.5 mm、四面牆高度不齊；用<strong>雷射切割</strong>也有約 <strong>0.15～0.2 mm</strong> 的光斑燒蝕量，設計卡榫時需做 Kerf 補償。此外這 5 片僅能構成<strong>無蓋方盒</strong>，砂紙修邊也會微量消耗尺寸。</p>
+        </article>
+      </div>
+
+      <!-- Corrected Dimensions Table -->
+      <div class="fix-table-wrap">
+        <table class="fix-table">
+          <thead>
+            <tr>
+              <th>修正方案</th>
+              <th>底板尺寸（×1）</th>
+              <th>側板尺寸（×4）</th>
+              <th>完成品外徑 × 高</th>
+              <th>特點與適用情境</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>方案 A：固定外徑 95×95</strong><br/><span style="color:var(--muted);font-size:12px;">側板立於底板上</span></td>
+              <td class="mono">95 × 95 × 3 mm</td>
+              <td class="mono">前後 95 × 30 × 3（×2）<br/>左右 <strong>89 × 30 × 3</strong>（×2）</td>
+              <td class="mono">95 × 95 × 33 mm</td>
+              <td>最省料、外框完全對齊無突出；只需把其中 2 片側板修短 6 mm。</td>
+            </tr>
+            <tr>
+              <td><strong>方案 B：風車接法改大底板</strong><br/><span style="color:var(--muted);font-size:12px;">保留 4 片 95×30 側板</span></td>
+              <td class="mono"><strong>98 × 98</strong> × 3 mm</td>
+              <td class="mono">95 × 30 × 3 mm（×4）</td>
+              <td class="mono">98 × 98 × 33 mm</td>
+              <td>四片側板完全同尺寸最容易大量裁切，外框與底板齊平。</td>
+            </tr>
+            <tr>
+              <td><strong>方案 C：風車接法內嵌底板</strong><br/><span style="color:var(--muted);font-size:12px;">底板卡入盒內</span></td>
+              <td class="mono"><strong>92 × 92</strong> × 3 mm</td>
+              <td class="mono">95 × 30 × 3 mm（×4）</td>
+              <td class="mono">98 × 98 × 30 mm</td>
+              <td>外觀側面看不到底板接縫，造型俐落、總高剛好 30 mm。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- QR Code Share Modal -->
   <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
     <div class="modal-card">
@@ -1357,6 +1709,8 @@
       ];
 
       const STOCK_PRESETS = {
+        'a5p':     { label: 'A5 直式 (148×210)', w: 148, h: 210 },
+        'a5l':     { label: 'A5 橫式 (210×148)', w: 210, h: 148 },
         'fit':     { label: '最小所需木板', w: null, h: null },
         'a4p':     { label: 'A4 直式 (210×297)', w: 210, h: 297 },
         'a4l':     { label: 'A4 橫式 (297×210)', w: 297, h: 210 },
@@ -1365,11 +1719,11 @@
       };
 
       const state = {
-        layout: 'vertical',   // 'vertical' | 'horizontal' | 'compact'
+        layout: 'a5mix',      // 'a5mix' | 'compact' | 'vertical' | 'horizontal'
         style: 'wood',        // 'wood' | 'blueprint'
-        stock: 'fit',
+        stock: 'a5p',
         kerf: 0,
-        margin: 0,
+        margin: 5,
         showDims: true,
         showCuts: true,
         showGrid: false,
@@ -1395,7 +1749,29 @@
         let cuts = [];
         let grainDir = 'horizontal'; // 'horizontal' or 'vertical'
 
-        if (state.layout === 'vertical') {
+        if (state.layout === 'a5mix') {
+          grainDir = 'mixed';
+          placements = [
+            { ...PART_DEFS[0], x: m,          y: m,              pw: 95, ph: 95, rotated: false },
+            { ...PART_DEFS[1], x: m + 95 + k, y: m,              pw: 30, ph: 95, rotated: true },
+            { ...PART_DEFS[2], x: m,          y: m + 95 + k,     pw: 95, ph: 30, rotated: false },
+            { ...PART_DEFS[3], x: m,          y: m + 125 + 2 * k, pw: 95, ph: 30, rotated: false },
+            { ...PART_DEFS[4], x: m,          y: m + 155 + 3 * k, pw: 95, ph: 30, rotated: false }
+          ];
+          reqW = 125 + k + 2 * m;
+          reqH = 185 + 3 * k + 2 * m;
+
+          cuts = [
+            { num: 1, x1: m, y1: m + 95 + k / 2, x2: m + 125 + k, y2: m + 95 + k / 2,
+              desc: `於 y = ${fmtNum(m + 95)} mm 處橫切，分為上半部（A ＋ B1）與下半部（B2～B4）` },
+            { num: 2, x1: m + 95 + k / 2, y1: m, x2: m + 95 + k / 2, y2: m + 95,
+              desc: `上半部於 x = ${fmtNum(m + 95)} mm 縱切，分離底板 A（95×95）與轉向側板 B1（30×95）` },
+            { num: 3, x1: m, y1: m + 125 + 1.5 * k, x2: m + 95, y2: m + 125 + 1.5 * k,
+              desc: `下半部向下量 30 mm（y = ${fmtNum(m + 125 + k)} mm）橫切出側板 B2` },
+            { num: 4, x1: m, y1: m + 155 + 2.5 * k, x2: m + 95, y2: m + 155 + 2.5 * k,
+              desc: `再向下量 30 mm（y = ${fmtNum(m + 155 + 2 * k)} mm）橫切出側板 B3 與 B4` }
+          ];
+        } else if (state.layout === 'vertical') {
           grainDir = 'horizontal';
           placements = [
             { ...PART_DEFS[0], x: m, y: m, pw: 95, ph: 95, rotated: false },
@@ -1611,7 +1987,7 @@
         }
 
         // Pieces Layer
-        const grainUrl = plan.grainDir === 'horizontal' ? 'url(#woodGrainH)' : 'url(#woodGrainV)';
+        const grainUrl = plan.grainDir === 'vertical' ? 'url(#woodGrainV)' : 'url(#woodGrainH)';
         const piecesSvg = plan.placements.map(p => {
           const px = ox + p.x;
           const py = oy + p.y;
@@ -1715,7 +2091,15 @@
           // Piece-level sub-dimensions depending on layout
           const m = state.margin;
           const k = state.kerf;
-          if (state.layout === 'vertical') {
+          if (state.layout === 'a5mix') {
+            hDim(ox + m, ox + m + 95, oy - 7, oy, `95`);
+            hDim(ox + m + 95 + k, ox + m + 125 + k, oy - 7, oy, `30`);
+            const segX = ox - 7.5;
+            vDim(oy + m, oy + m + 95, segX, ox, `95`);
+            vDim(oy + m + 95 + k, oy + m + 125 + k, segX, ox, `30`);
+            vDim(oy + m + 125 + 2 * k, oy + m + 155 + 2 * k, segX, ox, `30`);
+            vDim(oy + m + 155 + 3 * k, oy + m + 185 + 3 * k, segX, ox, `30`);
+          } else if (state.layout === 'vertical') {
             if (plan.boardW !== 95) {
               hDim(ox + m, ox + m + 95, oy - 7, oy, `95`);
             }
@@ -1763,8 +2147,11 @@
 
           // Wood grain & thickness note at bottom-right
           const infoX = ox + plan.boardW;
+          const grainText = plan.grainDir === 'mixed'
+            ? '混向（B1 轉 90°）'
+            : (plan.grainDir === 'horizontal' ? '↔ 水平順紋' : '↕ 垂直順紋');
           dims.push(`<text x="${infoX}" y="${sbY + 2.5}" text-anchor="end" font-family="Noto Sans TC, sans-serif" font-size="4.8" font-weight="600" fill="#43504a">木板厚度 t = 3 mm${k > 0 ? ` · 鋸路 ${k} mm` : ''}</text>`);
-          dims.push(`<text x="${infoX}" y="${sbY + 8}" text-anchor="end" font-family="Noto Sans TC, sans-serif" font-size="4.4" fill="#6c7972">木紋方向：${plan.grainDir === 'horizontal' ? '↔ 水平順紋' : '↕ 垂直順紋'}</text>`);
+          dims.push(`<text x="${infoX}" y="${sbY + 8}" text-anchor="end" font-family="Noto Sans TC, sans-serif" font-size="4.4" fill="#6c7972">木紋方向：${grainText}</text>`);
 
           parts.push(`<g id="dimensions-layer">${dims.join('')}</g>`);
         }
@@ -2463,6 +2850,14 @@
           btn.addEventListener('click', () => {
             state.layout = btn.getAttribute('data-layout');
             document.querySelectorAll('[data-layout]').forEach(b => b.classList.toggle('active', b === btn));
+            const stockEl = document.getElementById('stockSelect');
+            if (state.layout === 'a5mix' && state.stock === 'a5l') {
+              state.stock = 'a5p';
+              stockEl.value = 'a5p';
+            } else if (state.layout === 'compact' && state.stock === 'a5p') {
+              state.stock = 'a5l';
+              stockEl.value = 'a5l';
+            }
             renderAll();
           });
         });
