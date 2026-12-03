@@ -1058,11 +1058,13 @@
         category: "tool",
         categoryLabel: "課堂工具 · 班級行事曆",
         description:
-          "簡潔清爽的互動式月曆工具，內建 12 月重要節日與行事標註，支援切換週一起始與本機新增每日待辦備忘，方便課堂排程管理。",
-        tags: ["2026 年 12 月", "重要日子一覽", "每日備忘記事", "週日／週一切換"],
-        keywords: "月曆 行事曆 日曆 2026 12月 備忘 排程 節日 calendar tx4 /4",
+          "簡潔清爽的互動式月曆工具，內建 2026 年台灣國定假日、12/5 校慶與 12/7 補假標記，並附「學期末剩餘課堂數統計表（12/2～1/15）」。",
+        tags: ["2026 年 12 月", "國定假日＆校慶補假", "剩餘課堂數統計", "每日備忘記事"],
+        keywords: "月曆 行事曆 日曆 2026 12月 校慶 補假 國定假日 剩餘 課堂數 堂數 備忘 calendar tx4 /4 /c",
         visualType: "calendar",
-        quickLinks: []
+        quickLinks: [
+          { label: "剩餘課堂數（12/2～1/15）", path: "remaining-classes.html" }
+        ]
       },
       {
         id: "EEE",
@@ -1085,6 +1087,16 @@
      * 延伸單元與獨立頁直達列表（列出非 index.html 的教材與工具，讓老師不必進層層選單）
      */
     const DIRECT_PAGES = [
+      {
+        folder: "tx4",
+        file: "remaining-classes.html",
+        shortPath: "/c",
+        title: "學期末剩餘課堂數統計表（12/2～1/15）",
+        category: "tool",
+        categoryLabel: "課堂工具 · 進度倒數",
+        description: "依週一至週五統計剩餘堂數（5 / 0 / 7 / 7 / 5，共 24 堂），自動扣除 12/7 校慶補假、12/25 行憲紀念日與 1/1 元旦，支援點擊勾選已上完與單堂備忘。",
+        keywords: "剩餘 課堂數 堂數 倒數 課表 12/2 1/15 補假 國定假日 進度 remaining classes /c"
+      },
       {
         folder: "play1",
         file: "dian-zi-han-jie-jiao-xue.html",
