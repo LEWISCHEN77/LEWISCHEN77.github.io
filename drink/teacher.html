@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老師飲料點餐專區 — 揪團訂飲料系統</title>
+  <meta name="description" content="老師專用揪團訂飲料前台，支援全菜單自由選購、甜度冰塊客製、加料、備註與老師即時點餐名單。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #faf6f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3ece2;
+      --bg-muted: #ebe2d5;
+      --ink-primary: #231a14;
+      --ink-secondary: #62544a;
+      --ink-tertiary: #928479;
+      --border-soft: rgba(45, 31, 20, 0.09);
+      --border-strong: rgba(45, 31, 20, 0.16);
+      --accent: #b55029;
+      --accent-hover: #963f1e;
+      --accent-soft: #f9ebe4;
+      --matcha: #2f664c;
+      --matcha-soft: #e6f1eb;
+      --danger: #b83b3b;
+      --danger-soft: #fbeaea;
+      --amber: #a86b15;
+      --amber-soft: #fcf3e1;
+      --shadow-sm: 0 2px 8px rgba(35, 26, 20, 0.05);
+      --shadow-md: 0 8px 24px rgba(35, 26, 20, 0.08);
+      --shadow-lg: 0 20px 48px rgba(35, 26, 20, 0.16);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(180deg, #f3ebe0 0%, #faf6f0 100%);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 20px 20px 18px;
+    }
+
+    .header-inner { max-width: 1180px; margin: 0 auto; }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(181, 80, 41, 0.24);
+      flex-shrink: 0;
+    }
+
+    .store-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .store-kicker a { color: var(--ink-secondary); text-decoration: none; font-weight: 500; }
+    .store-kicker a:hover { color: var(--accent); text-decoration: underline; }
+
+    h1.group-title {
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-chip.open { background: var(--matcha-soft); color: var(--matcha); }
+    .status-chip.closed { background: var(--danger-soft); color: var(--danger); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-secondary);
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .pill-btn:hover { border-color: var(--border-strong); color: var(--ink-primary); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .pill-btn.gas-ok { color: var(--matcha); border-color: rgba(47, 102, 76, 0.22); }
+
+    .header-meta-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .announcement-box {
+      flex: 1;
+      min-width: 240px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 11px 15px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .announcement-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .deadline-tag {
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+    }
+
+    /* Main Layout */
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
+
+    .view-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .segmented-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .seg-tab {
+      padding: 8px 18px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+    }
+
+    .seg-tab.active { background: var(--bg-surface); color: var(--ink-primary); box-shadow: var(--shadow-sm); }
+
+    .tab-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .search-wrap { position: relative; width: 280px; max-width: 100%; }
+    .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-tertiary); pointer-events: none; }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      font-size: 14px;
+    }
+
+    .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(181, 80, 41, 0.12); }
+
+    .order-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+
+    .category-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; scrollbar-width: none; }
+    .category-bar::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .cat-pill.active { background: var(--ink-primary); color: #fff; border-color: var(--ink-primary); }
+
+    .category-section { margin-bottom: 26px; }
+    .category-heading { font-size: 16px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .category-heading .count { font-size: 12px; color: var(--ink-tertiary); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+
+    .drink-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .drink-card:not(.sold-out):hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: rgba(181, 80, 41, 0.3); }
+    .drink-card.sold-out { opacity: 0.56; cursor: not-allowed; background: #f8f5f0; }
+
+    .drink-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .drink-name { font-size: 16px; font-weight: 700; line-height: 1.35; }
+
+    .drink-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+    .drink-tag.hot { background: var(--accent-soft); color: var(--accent); }
+    .drink-tag.rec { background: var(--matcha-soft); color: var(--matcha); }
+    .drink-tag.new { background: var(--amber-soft); color: var(--amber); }
+
+    .drink-desc { font-size: 13px; color: var(--ink-secondary); margin-top: 4px; }
+    .drink-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .mini-badge { font-size: 11px; color: var(--ink-tertiary); background: var(--bg-subtle); padding: 2px 7px; border-radius: 5px; }
+
+    .drink-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .price-group { display: flex; align-items: baseline; gap: 10px; }
+    .price-item { font-size: 14px; font-weight: 700; }
+    .price-item small { font-size: 11px; font-weight: 600; color: var(--ink-tertiary); margin-right: 2px; }
+
+    .add-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .drink-card:not(.sold-out):hover .add-icon-btn { background: var(--accent); color: #fff; }
+
+    /* Cart Sidebar */
+    .cart-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 20px;
+      overflow: hidden;
+    }
+
+    .cart-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; }
+    .cart-header h2 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .clear-cart-btn { font-size: 12px; color: var(--ink-tertiary); padding: 4px 8px; border-radius: 6px; }
+    .clear-cart-btn:hover { color: var(--danger); background: var(--danger-soft); }
+    .cart-body { padding: 16px 20px; max-height: 360px; overflow-y: auto; }
+    .cart-empty { text-align: center; padding: 28px 12px; color: var(--ink-tertiary); font-size: 14px; }
+
+    .cart-item { padding: 12px 0; border-bottom: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 6px; }
+    .cart-item:first-child { padding-top: 0; }
+    .cart-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .cart-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .cart-item-title { font-size: 14px; font-weight: 700; }
+    .cart-item-price { font-size: 14px; font-weight: 700; color: var(--accent); }
+    .cart-item-spec { font-size: 12px; color: var(--ink-secondary); }
+    .cart-item-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; }
+
+    .qty-stepper { display: inline-flex; align-items: center; gap: 10px; background: var(--bg-subtle); padding: 3px 6px; border-radius: 8px; }
+    .qty-stepper button { width: 24px; height: 24px; border-radius: 6px; background: var(--bg-surface); font-weight: 700; display: grid; place-items: center; }
+    .qty-stepper span { font-size: 13px; font-weight: 700; min-width: 16px; text-align: center; }
+    .remove-item-btn { font-size: 12px; color: var(--ink-tertiary); }
+    .remove-item-btn:hover { color: var(--danger); }
+
+    .cart-footer { padding: 16px 20px 20px; background: #fdfbf8; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field label { font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
+    .text-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-surface); font-size: 14px; }
+    .text-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(181, 80, 41, 0.12); }
+    .form-row-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
+    .cart-summary-row { display: flex; justify-content: space-between; align-items: baseline; padding-top: 4px; }
+    .cart-total-value { font-size: 22px; font-weight: 700; }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(181, 80, 41, 0.25);
+      transition: all 0.16s ease;
+    }
+
+    .primary-btn:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+    .primary-btn:disabled { opacity: 0.48; cursor: not-allowed; box-shadow: none; transform: none; }
+
+    /* Board */
+    .board-panel { background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+    .board-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border-soft); }
+    .board-stats { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--ink-secondary); }
+    .board-stats strong { font-size: 17px; color: var(--ink-primary); margin: 0 3px; }
+    .order-list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .order-record-card { border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 14px 16px; background: #fdfbf8; display: flex; flex-direction: column; gap: 8px; }
+    .order-record-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .dept-tag { font-size: 11px; font-weight: 600; color: var(--ink-secondary); background: var(--bg-muted); padding: 2px 7px; border-radius: 5px; }
+    .paid-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .paid-tag.yes { background: var(--matcha-soft); color: var(--matcha); }
+    .paid-tag.no { background: var(--bg-subtle); color: var(--ink-tertiary); }
+    .order-record-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px dashed var(--border-soft); font-size: 14px; font-weight: 700; }
+    .follow-btn { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 5px 11px; border-radius: 8px; }
+    .follow-btn:hover { background: var(--accent); color: #fff; }
+
+    /* Mobile Cart Bar */
+    .mobile-cart-bar {
+      display: none;
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      background: var(--ink-primary);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      z-index: 40;
+    }
+
+    .mobile-cart-count { background: var(--accent); color: #fff; min-width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 700; padding: 0 6px; }
+    .mobile-cart-btn { background: var(--accent); color: #fff; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(25, 18, 13, 0.52); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet { background: var(--bg-surface); border-radius: var(--radius-lg); width: 100%; max-width: 520px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); overflow: hidden; }
+    .modal-head { padding: 18px 22px; border-bottom: 1px solid var(--border-soft); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .modal-head h3 { font-size: 19px; font-weight: 700; }
+    .modal-sub { font-size: 13px; color: var(--ink-secondary); margin-top: 3px; }
+    .close-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-subtle); font-size: 18px; display: grid; place-items: center; }
+    .modal-body { padding: 18px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+    .option-group-label { font-size: 13px; font-weight: 700; margin-bottom: 9px; display: flex; align-items: center; justify-content: space-between; }
+    .option-group-label small { font-weight: 500; color: var(--ink-tertiary); }
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-chip { padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--ink-secondary); display: inline-flex; align-items: center; gap: 5px; }
+    .choice-chip.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .size-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    .size-card { padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border-strong); display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+    .size-card.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .modal-foot { padding: 16px 22px; border-top: 1px solid var(--border-soft); background: #fdfbf8; display: flex; align-items: center; gap: 12px; }
+
+    .toast-stack { position: fixed; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 200; }
+    .toast { background: var(--ink-primary); color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; box-shadow: var(--shadow-lg); max-width: 340px; }
+    .toast.success { background: var(--matcha); }
+    .toast.error { background: var(--danger); }
+    .loading-bar { text-align: center; padding: 40px 20px; color: var(--ink-tertiary); font-size: 14px; }
+
+    @media (max-width: 920px) {
+      .order-layout { grid-template-columns: 1fr; }
+      .cart-panel-desktop { display: none; }
+      .mobile-cart-bar.visible { display: flex; }
+    }
+    @media (max-width: 560px) {
+      .site-header { padding: 16px 14px; }
+      .container { padding: 14px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .search-wrap { width: 100%; }
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          </div>
+          <div>
+            <div class="store-kicker">
+              <span>老師點餐專區</span>
+              <span>·</span>
+              <span id="storeNameText">載入店家中…</span>
+              <a id="storePhoneLink" href="#" class="hidden"></a>
+            </div>
+            <h1 id="groupTitleText" class="group-title">老師飲料點餐</h1>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span id="openStatusChip" class="status-chip open">
+            <span class="status-dot"></span>
+            <span id="openStatusLabel">老師區開放點餐中</span>
+          </span>
+          <button type="button" id="btnRefreshData" class="pill-btn">重新整理</button>
+          <a id="portalLink" href="index.html" class="pill-btn">回入口頁</a>
+          <a id="adminLink" href="admin.html" class="pill-btn">團主後台</a>
+        </div>
+      </div>
+
+      <div class="header-meta-bar">
+        <div id="announcementBox" class="announcement-box hidden">
+          <span class="announcement-badge">老師公告</span>
+          <span id="announcementText"></span>
+        </div>
+        <div id="deadlineTag" class="deadline-tag hidden"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="view-switcher">
+      <div class="segmented-tabs" role="tablist">
+        <button type="button" class="seg-tab active" id="tabMenuBtn" role="tab">挑選飲料（全品項客製）</button>
+        <button type="button" class="seg-tab" id="tabBoardBtn" role="tab">
+          老師已點名單 <span id="boardCupBadge" class="tab-badge num">0 杯</span>
+        </button>
+      </div>
+
+      <div class="search-wrap" id="menuSearchWrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="menuSearchInput" class="search-input" placeholder="搜尋飲料名稱或風味…" autocomplete="off" />
+      </div>
+    </div>
+
+    <section id="viewMenuSection" class="order-layout">
+      <div>
+        <div id="categoryBar" class="category-bar"></div>
+        <div id="menuContainer"><div class="loading-bar">正在載入老師菜單…</div></div>
+      </div>
+
+      <aside class="cart-panel cart-panel-desktop">
+        <div class="cart-header">
+          <h2>老師點餐單 <span id="desktopCartBadge" class="tab-badge num">0</span></h2>
+          <button type="button" id="desktopClearCartBtn" class="clear-cart-btn">清空</button>
+        </div>
+        <div id="desktopCartBody" class="cart-body"></div>
+        <div class="cart-footer">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="ordererNameInput">老師姓名 *</label>
+              <input type="text" id="ordererNameInput" class="text-input" placeholder="例：陳老師" />
+            </div>
+            <div class="form-field">
+              <label for="ordererDeptInput">處室 / 班級</label>
+              <input type="text" id="ordererDeptInput" class="text-input" placeholder="選填" />
+            </div>
+          </div>
+          <div class="cart-summary-row">
+            <span style="font-size:14px; color:var(--ink-secondary);">合計 <strong id="desktopCartCups" class="num">0</strong> 杯</span>
+            <span class="cart-total-value num">$<span id="desktopCartTotal">0</span></span>
+          </div>
+          <button type="button" id="desktopSubmitBtn" class="primary-btn" disabled>送出老師訂單</button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="viewBoardSection" class="board-panel hidden">
+      <div class="board-header">
+        <div>
+          <h2 style="font-size: 18px; font-weight: 700;">老師點餐即時名單</h2>
+          <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 2px;">僅顯示老師訂單（與學生訂單分開紀錄），可點「+1 跟單」複製同款飲料。</p>
+        </div>
+        <div class="board-stats">
+          <div>參與老師 <strong id="boardPeopleCount" class="num">0</strong> 位</div>
+          <div>總杯數 <strong id="boardTotalCups" class="num">0</strong> 杯</div>
+          <div>總金額 <strong class="num">$<span id="boardTotalAmount">0</span></strong></div>
+        </div>
+      </div>
+      <div id="boardOrderList" class="order-list-grid"></div>
+    </section>
+  </main>
+
+  <div id="mobileCartBar" class="mobile-cart-bar">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span id="mobileCartCount" class="mobile-cart-count num">0</span>
+      <div>
+        <div style="font-size:12px; opacity:0.78;">購物車小計</div>
+        <div class="num" style="font-size:16px; font-weight:700;">$<span id="mobileCartTotal">0</span></div>
+      </div>
+    </div>
+    <button type="button" id="openMobileCartBtn" class="mobile-cart-btn">查看並送出</button>
+  </div>
+
+  <!-- Drink Modal -->
+  <div id="drinkModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalDrinkName">飲料名稱</h3>
+          <p id="modalDrinkDesc" class="modal-sub"></p>
+        </div>
+        <button type="button" class="close-btn" id="closeDrinkModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="option-group-label">選擇容量 <small>必選</small></div>
+          <div id="modalSizeGrid" class="size-grid"></div>
+        </div>
+        <div>
+          <div class="option-group-label">甜度 <small id="modalSugarHint">必選</small></div>
+          <div id="modalSugarChips" class="chip-grid"></div>
+        </div>
+        <div>
+          <div class="option-group-label">冰塊 / 溫度 <small id="modalIceHint">必選</small></div>
+          <div id="modalIceChips" class="chip-grid"></div>
+        </div>
+        <div id="modalToppingsSection">
+          <div class="option-group-label">加料區 <small>可複選</small></div>
+          <div id="modalToppingsChips" class="chip-grid"></div>
+        </div>
+        <div class="form-field">
+          <label for="modalNoteInput">客製備註（選填）</label>
+          <input type="text" id="modalNoteInput" class="text-input" placeholder="例：不加吸管、少珍珠…" maxlength="80" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div class="qty-stepper" style="padding: 6px 10px;">
+          <button type="button" id="modalQtyMinus">-</button>
+          <span id="modalQtyValue" class="num">1</span>
+          <button type="button" id="modalQtyPlus">+</button>
+        </div>
+        <button type="button" id="modalAddCartBtn" class="primary-btn">
+          加入購物車 · $<span id="modalSubtotalValue" class="num">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Cart Modal -->
+  <div id="mobileCartModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3>確認老師點餐內容</h3>
+          <p class="modal-sub">填寫姓名即可送出本筆訂單</p>
+        </div>
+        <button type="button" class="close-btn" id="closeMobileCartBtn">&times;</button>
+      </div>
+      <div id="mobileCartBody" class="modal-body"></div>
+      <div class="cart-footer">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="mobileOrdererName">老師姓名 *</label>
+            <input type="text" id="mobileOrdererName" class="text-input" placeholder="例：陳老師" />
+          </div>
+          <div class="form-field">
+            <label for="mobileOrdererDept">處室 / 班級</label>
+            <input type="text" id="mobileOrdererDept" class="text-input" placeholder="選填" />
+          </div>
+        </div>
+        <div class="cart-summary-row">
+          <span style="font-size:14px; color:var(--ink-secondary);">合計 <strong id="mobileModalCups" class="num">0</strong> 杯</span>
+          <span class="cart-total-value num">$<span id="mobileModalTotal">0</span></span>
+        </div>
+        <button type="button" id="mobileSubmitBtn" class="primary-btn">送出老師訂單</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    const DEFAULT_GAS_URL = '';
+
+    const STORAGE_KEYS = {
+      GAS_URL: 'drink_group_gas_url_v2',
+      DEMO_DB: 'drink_group_dual_demo_v2',
+      TEACHER_PROFILE: 'drink_group_teacher_profile_v2',
+      CART: 'drink_group_teacher_cart_v2',
+    };
+
+    const DEFAULT_DEMO_DATA = {
+      settings: {
+        groupTitle: '校園下午茶揪團訂飲料',
+        storeName: '茶韻手作茶飲',
+        storePhone: '02-2345-6789',
+        deadline: '今日 14:30 收單',
+        teacherAnnouncement: '老師您好！全菜單皆可自由客製甜度、冰塊與加料，送出後可於即時名單查看。',
+        studentAnnouncement: '同學請注意：請先填寫班級、座號與姓名，並從老師指定的固定品項中選擇喔！',
+        teacherIsOpen: true,
+        studentIsOpen: true,
+        sweetnessOptions: ['正常糖', '少糖', '半糖', '微糖', '二分糖', '一分糖', '無糖'],
+        iceOptions: ['正常冰', '少冰', '微冰', '去冰', '完全去冰', '常溫', '溫', '熱'],
+        studentMaxCups: 1,
+        studentAllowCustomSugarIce: false,
+        studentSweetnessOptions: ['微糖', '無糖'],
+        studentIceOptions: ['微冰', '去冰'],
+        studentAllowNote: false,
+        studentClassList: ['三年一班', '三年二班', '三年三班'],
+        adminPin: '1234',
+      },
+      teacherMenu: [
+        { id: 'd01', name: '高山四季春青茶', category: '原茶系列', priceM: 35, priceL: 40, description: '南投名間高山春茶，清香回甘不苦澀', tag: '推薦', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 1 },
+        { id: 'd02', name: '熟成錫蘭紅茶', category: '原茶系列', priceM: 35, priceL: 40, description: '斯里蘭卡莊園紅茶，尾韻帶淡雅果香', tag: '', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 2 },
+        { id: 'd03', name: '炭焙鐵觀音', category: '原茶系列', priceM: 40, priceL: 45, description: '中重焙火韻味醇厚，茶香濃郁持久', tag: '', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 3 },
+        { id: 'd04', name: '琥珀珍珠鮮奶茶', category: '鮮奶拿鐵', priceM: 60, priceL: 70, description: '小農鮮乳搭配手炒黑糖慢熬波霸珍珠', tag: '熱門', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 4 },
+        { id: 'd05', name: '焙茶拿鐵', category: '鮮奶拿鐵', priceM: 65, priceL: 75, description: '日本靜岡深焙茶粉融合香醇鮮奶', tag: '新品', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 5 },
+        { id: 'd06', name: '觀音拿鐵', category: '鮮奶拿鐵', priceM: 55, priceL: 65, description: '炭焙茶韻與絲滑鮮乳的經典平衡', tag: '', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 6 },
+        { id: 'd07', name: '鮮榨柳橙綠茶', category: '水果特調', priceM: 60, priceL: 70, description: '每日現榨台灣柳丁汁，酸甜清爽解膩', tag: '熱門', tempLimit: 'ice_only', sugarLimit: 'custom', available: true, sortOrder: 7 },
+        { id: 'd08', name: '翡翠檸檬青', category: '水果特調', priceM: 55, priceL: 65, description: '屏東九如新鮮檸檬搭清香青茶', tag: '', tempLimit: 'ice_only', sugarLimit: 'custom', available: true, sortOrder: 8 },
+        { id: 'd09', name: '黑糖薑母鮮奶', category: '暖心特調', priceM: 65, priceL: null, description: '老薑慢熬黑糖漿，微辣暖胃（僅中杯熱飲）', tag: '', tempLimit: 'hot_only', sugarLimit: 'fixed', available: true, sortOrder: 9 },
+      ],
+      toppings: [
+        { id: 't01', name: '黑糖波霸珍珠', price: 10, available: true },
+        { id: 't02', name: '手工白玉珍珠', price: 10, available: true },
+        { id: 't03', name: 'Q彈椰果', price: 10, available: true },
+        { id: 't04', name: '嫩仙草凍', price: 10, available: true },
+        { id: 't05', name: '統一布丁', price: 15, available: true },
+        { id: 't06', name: '海鹽芝士奶蓋', price: 20, available: true },
+      ],
+      studentMenu: [
+        { id: 's01', name: '古早味冬瓜茶', size: 'M', price: 30, fixedSugar: '微糖', fixedIce: '去冰', description: '無咖啡因，清爽甘甜', available: true, sortOrder: 1 },
+        { id: 's02', name: '養樂多綠茶', size: 'M', price: 45, fixedSugar: '微糖', fixedIce: '去冰', description: '酸甜乳酸多多搭配清香綠茶', available: true, sortOrder: 2 },
+        { id: 's03', name: '熟成錫蘭紅茶', size: 'M', price: 35, fixedSugar: '半糖', fixedIce: '去冰', description: '經典原茶微甜不苦澀', available: true, sortOrder: 3 },
+        { id: 's04', name: '鮮奶茶', size: 'M', price: 50, fixedSugar: '微糖', fixedIce: '去冰', description: '香醇鮮奶調和紅茶', available: true, sortOrder: 4 },
+        { id: 's05', name: '蜂蜜檸檬', size: 'M', price: 45, fixedSugar: '微糖', fixedIce: '去冰', description: '無咖啡因，天然蜂蜜加新鮮檸檬', available: true, sortOrder: 5 },
+      ],
+      teacherOrders: [],
+      studentOrders: [],
+    };
+
+    const state = {
+      gasUrl: '',
+      data: null,
+      activeTab: 'menu',
+      activeCategory: '全部',
+      searchQuery: '',
+      cart: [],
+      modalDrink: null,
+      modalSelection: { size: 'M', basePrice: 0, sugar: '', ice: '', toppings: [], qty: 1, note: '' },
+      submitting: false,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      $('toastStack').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 3000);
+    }
+
+    function resolveGasUrl() {
+      const q = (new URLSearchParams(window.location.search).get('gas') || '').trim();
+      if (q) { localStorage.setItem(STORAGE_KEYS.GAS_URL, q); return q; }
+      return (localStorage.getItem(STORAGE_KEYS.GAS_URL) || '').trim() || DEFAULT_GAS_URL.trim();
+    }
+
+    function getDemoDb() {
+      const raw = localStorage.getItem(STORAGE_KEYS.DEMO_DB);
+      if (!raw) { localStorage.setItem(STORAGE_KEYS.DEMO_DB, JSON.stringify(DEFAULT_DEMO_DATA)); return JSON.parse(JSON.stringify(DEFAULT_DEMO_DATA)); }
+      try { return JSON.parse(raw); } catch { localStorage.setItem(STORAGE_KEYS.DEMO_DB, JSON.stringify(DEFAULT_DEMO_DATA)); return JSON.parse(JSON.stringify(DEFAULT_DEMO_DATA)); }
+    }
+
+    function saveDemoDb(db) { localStorage.setItem(STORAGE_KEYS.DEMO_DB, JSON.stringify(db)); }
+    function saveCart() { localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart)); }
+    function loadCart() { try { state.cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || '[]'); } catch { state.cart = []; } }
+
+    function loadProfile() {
+      try {
+        const p = JSON.parse(localStorage.getItem(STORAGE_KEYS.TEACHER_PROFILE) || '{}');
+        if (p.orderer) { $('ordererNameInput').value = p.orderer; $('mobileOrdererName').value = p.orderer; }
+        if (p.department) { $('ordererDeptInput').value = p.department; $('mobileOrdererDept').value = p.department; }
+      } catch {}
+    }
+
+    function saveProfile(orderer, department) {
+      localStorage.setItem(STORAGE_KEYS.TEACHER_PROFILE, JSON.stringify({ orderer, department }));
+    }
+
+    async function fetchTeacherData(silent = false) {
+      const qs = state.gasUrl ? `?gas=${encodeURIComponent(state.gasUrl)}` : '';
+      $('portalLink').href = `index.html${qs}`;
+      $('adminLink').href = `admin.html${qs}`;
+
+      if (!state.gasUrl) {
+        const db = getDemoDb();
+        state.data = { settings: db.settings, menu: db.teacherMenu || [], toppings: db.toppings || [], orders: db.teacherOrders || [] };
+        renderAll();
+        return;
+      }
+
+      try {
+        const sep = state.gasUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${state.gasUrl}${sep}action=getTeacherData&_t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || '讀取失敗');
+        state.data = json.data;
+        renderAll();
+      } catch (err) {
+        if (!silent) showToast(`連線失敗：${err.message}`, 'error');
+      }
+    }
+
+    async function submitTeacherOrder(orderer, department, items) {
+      if (!state.gasUrl) {
+        const db = getDemoDb();
+        if (!db.settings.teacherIsOpen) throw new Error('老師點餐目前已經收單！');
+        const nowIso = new Date().toISOString();
+        const created = items.map((item, idx) => ({
+          id: `tord_${Date.now()}_${idx}_${Math.floor(Math.random() * 1000)}`,
+          role: 'teacher',
+          timestamp: nowIso,
+          orderer,
+          department,
+          drinkId: item.drinkId,
+          drinkName: item.drinkName,
+          size: item.size,
+          sugar: item.sugar,
+          ice: item.ice,
+          toppings: item.toppings,
+          toppingsText: item.toppings.map((t) => t.name).join('、'),
+          qty: item.qty,
+          unitPrice: item.unitPrice,
+          subtotal: item.unitPrice * item.qty,
+          note: item.note,
+          paid: false,
+        }));
+        db.teacherOrders = (db.teacherOrders || []).concat(created);
+        saveDemoDb(db);
+        return created;
+      }
+
+      const res = await fetch(state.gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify({ action: 'submitTeacherOrder', orderer, department, items }),
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || '送出失敗');
+      return json.orders;
+    }
+
+    function renderAll() {
+      if (!state.data) return;
+      renderHeader();
+      renderCategories();
+      renderMenu();
+      renderCart();
+      renderBoard();
+    }
+
+    function renderHeader() {
+      const s = state.data.settings;
+      document.title = `老師點餐 — ${s.groupTitle || '揪團訂飲料'}`;
+      $('groupTitleText').textContent = `${s.groupTitle || '揪團訂飲料'}（老師區）`;
+      $('storeNameText').textContent = s.storeName || '自訂店家';
+
+      const phoneEl = $('storePhoneLink');
+      if (s.storePhone) { phoneEl.textContent = `☎ ${s.storePhone}`; phoneEl.href = `tel:${s.storePhone}`; phoneEl.classList.remove('hidden'); }
+      else phoneEl.classList.add('hidden');
+
+      const chip = $('openStatusChip');
+      if (s.teacherIsOpen) { chip.className = 'status-chip open'; $('openStatusLabel').textContent = '老師區開放點餐中'; }
+      else { chip.className = 'status-chip closed'; $('openStatusLabel').textContent = '老師區已收單'; }
+
+      if (s.teacherAnnouncement) { $('announcementText').textContent = s.teacherAnnouncement; $('announcementBox').classList.remove('hidden'); }
+      else $('announcementBox').classList.add('hidden');
+
+      if (s.deadline) { $('deadlineTag').textContent = `⏰ ${s.deadline}`; $('deadlineTag').classList.remove('hidden'); }
+      else $('deadlineTag').classList.add('hidden');
+    }
+
+    function renderCategories() {
+      const cats = ['全部'];
+      (state.data.menu || []).forEach((d) => { if (d.category && !cats.includes(d.category)) cats.push(d.category); });
+      if (!cats.includes(state.activeCategory)) state.activeCategory = '全部';
+      $('categoryBar').innerHTML = cats.map((c) => `<button type="button" class="cat-pill ${c === state.activeCategory ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
+      $('categoryBar').querySelectorAll('.cat-pill').forEach((b) => {
+        b.addEventListener('click', () => { state.activeCategory = b.dataset.cat; renderCategories(); renderMenu(); });
+      });
+    }
+
+    function getTagClass(tag) {
+      if (tag.includes('熱') || tag.includes('人')) return 'hot';
+      if (tag.includes('新') || tag.includes('限')) return 'new';
+      return 'rec';
+    }
+
+    function renderMenu() {
+      const menu = state.data.menu || [];
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = menu.filter((d) => {
+        if (state.activeCategory !== '全部' && d.category !== state.activeCategory) return false;
+        if (q && !`${d.name} ${d.description || ''} ${d.category || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) { $('menuContainer').innerHTML = '<div class="loading-bar">找不到符合條件的飲料品項。</div>'; return; }
+
+      const groups = new Map();
+      filtered.forEach((d) => { const c = d.category || '精選飲品'; if (!groups.has(c)) groups.set(c, []); groups.get(c).push(d); });
+      const isOpen = state.data.settings.teacherIsOpen;
+
+      let html = '';
+      groups.forEach((items, cat) => {
+        html += `<div class="category-section"><h2 class="category-heading">${escapeHtml(cat)} <span class="count num">${items.length}</span></h2><div class="menu-grid">` +
+          items.map((d) => {
+            const soldOut = !d.available;
+            const prices = [];
+            if (d.priceM !== null && d.priceM !== '') prices.push(`<span class="price-item num"><small>M</small>$${Number(d.priceM)}</span>`);
+            if (d.priceL !== null && d.priceL !== '') prices.push(`<span class="price-item num"><small>L</small>$${Number(d.priceL)}</span>`);
+            const badges = [];
+            if (d.tempLimit === 'ice_only') badges.push('限冰飲');
+            if (d.tempLimit === 'hot_only') badges.push('限熱飲');
+            if (d.sugarLimit === 'fixed') badges.push('甜度固定');
+            if (soldOut) badges.push('已售完');
+
+            return `<button type="button" class="drink-card ${soldOut ? 'sold-out' : ''}" data-drink-id="${escapeHtml(d.id)}" ${soldOut ? 'disabled' : ''}>
+              <div>
+                <div class="drink-title-row">
+                  <span class="drink-name">${escapeHtml(d.name)}</span>
+                  ${d.tag ? `<span class="drink-tag ${getTagClass(d.tag)}">${escapeHtml(d.tag)}</span>` : ''}
+                </div>
+                ${d.description ? `<p class="drink-desc">${escapeHtml(d.description)}</p>` : ''}
+                ${badges.length ? `<div class="drink-badges">${badges.map((b) => `<span class="mini-badge">${escapeHtml(b)}</span>`).join('')}</div>` : ''}
+              </div>
+              <div class="drink-card-bottom">
+                <div class="price-group">${prices.join('')}</div>
+                <span class="add-icon-btn">${soldOut ? '×' : isOpen ? '+' : '檢'}</span>
+              </div>
+            </button>`;
+          }).join('') + '</div></div>';
+      });
+
+      $('menuContainer').innerHTML = html;
+      $('menuContainer').querySelectorAll('.drink-card:not(.sold-out)').forEach((c) => {
+        c.addEventListener('click', () => {
+          const drink = menu.find((d) => d.id === c.dataset.drinkId);
+          if (drink) openDrinkModal(drink);
+        });
+      });
+    }
+
+    function filterIceOptions(all, limit) {
+      const hotWords = ['溫', '熱'];
+      if (limit === 'ice_only') { const f = all.filter((o) => !hotWords.some((w) => o.includes(w))); return f.length ? f : ['正常冰', '少冰', '微冰', '去冰']; }
+      if (limit === 'hot_only') { const f = all.filter((o) => hotWords.some((w) => o.includes(w))); return f.length ? f : ['溫', '熱']; }
+      return all.length ? all : ['正常冰', '少冰', '微冰', '去冰', '熱'];
+    }
+
+    function openDrinkModal(drink) {
+      if (!state.data.settings.teacherIsOpen) { showToast('老師區目前已經收單囉！', 'error'); return; }
+      state.modalDrink = drink;
+      const sizes = [];
+      if (drink.priceM !== null && drink.priceM !== '') sizes.push({ label: 'M 中杯', code: 'M', price: Number(drink.priceM) });
+      if (drink.priceL !== null && drink.priceL !== '') sizes.push({ label: 'L 大杯', code: 'L', price: Number(drink.priceL) });
+      if (sizes.length === 0) sizes.push({ label: '單一規格', code: 'M', price: 0 });
+
+      const sugars = drink.sugarLimit === 'fixed' ? ['固定甜度'] : (state.data.settings.sweetnessOptions?.length ? state.data.settings.sweetnessOptions : ['正常糖', '半糖', '微糖', '無糖']);
+      const ices = filterIceOptions(state.data.settings.iceOptions || [], drink.tempLimit);
+
+      state.modalSelection = {
+        size: sizes[0].code,
+        basePrice: sizes[0].price,
+        sugar: sugars.includes('微糖') ? '微糖' : sugars[0],
+        ice: ices.includes('微冰') ? '微冰' : ices[0],
+        toppings: [],
+        qty: 1,
+        note: '',
+      };
+
+      $('modalDrinkName').textContent = drink.name;
+      $('modalDrinkDesc').textContent = drink.description || drink.category;
+      $('modalNoteInput').value = '';
+      $('modalSugarHint').textContent = drink.sugarLimit === 'fixed' ? '此飲品甜度固定' : '必選';
+      $('modalIceHint').textContent = drink.tempLimit === 'ice_only' ? '限冰飲' : drink.tempLimit === 'hot_only' ? '限熱飲' : '必選';
+
+      const sizeGrid = $('modalSizeGrid');
+      sizeGrid.innerHTML = sizes.map((s) => `<button type="button" class="size-card ${state.modalSelection.size === s.code ? 'selected' : ''}" data-size="${s.code}" data-price="${s.price}"><span>${escapeHtml(s.label)}</span><span class="num">$${s.price}</span></button>`).join('');
+      sizeGrid.querySelectorAll('.size-card').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.modalSelection.size = b.dataset.size;
+          state.modalSelection.basePrice = Number(b.dataset.price);
+          sizeGrid.querySelectorAll('.size-card').forEach((x) => x.classList.toggle('selected', x === b));
+          updateModalPrice();
+        });
+      });
+
+      const sugarWrap = $('modalSugarChips');
+      sugarWrap.innerHTML = sugars.map((v) => `<button type="button" class="choice-chip ${state.modalSelection.sugar === v ? 'selected' : ''}" data-val="${escapeHtml(v)}">${escapeHtml(v)}</button>`).join('');
+      sugarWrap.querySelectorAll('.choice-chip').forEach((b) => {
+        b.addEventListener('click', () => { state.modalSelection.sugar = b.dataset.val; sugarWrap.querySelectorAll('.choice-chip').forEach((x) => x.classList.toggle('selected', x === b)); });
+      });
+
+      const iceWrap = $('modalIceChips');
+      iceWrap.innerHTML = ices.map((v) => `<button type="button" class="choice-chip ${state.modalSelection.ice === v ? 'selected' : ''}" data-val="${escapeHtml(v)}">${escapeHtml(v)}</button>`).join('');
+      iceWrap.querySelectorAll('.choice-chip').forEach((b) => {
+        b.addEventListener('click', () => { state.modalSelection.ice = b.dataset.val; iceWrap.querySelectorAll('.choice-chip').forEach((x) => x.classList.toggle('selected', x === b)); });
+      });
+
+      const availTop = (state.data.toppings || []).filter((t) => t.available !== false);
+      $('modalToppingsSection').classList.toggle('hidden', availTop.length === 0);
+      const topWrap = $('modalToppingsChips');
+      topWrap.innerHTML = availTop.map((t) => `<button type="button" class="choice-chip" data-tid="${escapeHtml(t.id)}"><span>${escapeHtml(t.name)}</span><span class="num" style="opacity:0.78;">+$${Number(t.price)}</span></button>`).join('');
+      topWrap.querySelectorAll('.choice-chip').forEach((b) => {
+        b.addEventListener('click', () => {
+          const top = availTop.find((t) => t.id === b.dataset.tid);
+          if (!top) return;
+          const idx = state.modalSelection.toppings.findIndex((t) => t.id === top.id);
+          if (idx >= 0) { state.modalSelection.toppings.splice(idx, 1); b.classList.remove('selected'); }
+          else { state.modalSelection.toppings.push({ id: top.id, name: top.name, price: Number(top.price) }); b.classList.add('selected'); }
+          updateModalPrice();
+        });
+      });
+
+      updateModalPrice();
+      $('drinkModal').classList.add('open');
+    }
+
+    function updateModalPrice() {
+      const sel = state.modalSelection;
+      const unit = sel.basePrice + sel.toppings.reduce((s, t) => s + Number(t.price || 0), 0);
+      $('modalQtyValue').textContent = sel.qty;
+      $('modalSubtotalValue').textContent = unit * sel.qty;
+    }
+
+    function addItemToCart(newItem) {
+      const sig = JSON.stringify([newItem.drinkId, newItem.size, newItem.sugar, newItem.ice, newItem.toppings.map((t) => t.name).sort(), newItem.note]);
+      const exist = state.cart.find((c) => c._sig === sig);
+      if (exist) exist.qty += newItem.qty;
+      else state.cart.push({ ...newItem, _sig: sig, _cid: `c_${Date.now()}_${Math.random()}` });
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalCups = state.cart.reduce((s, i) => s + i.qty, 0);
+      const totalAmt = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const html = state.cart.length === 0
+        ? '<div class="cart-empty">尚未加入飲料<br />點選左側品項即可客製甜度與加料</div>'
+        : state.cart.map((i) => {
+            const specs = [i.size, i.sugar, i.ice];
+            if (i.toppings?.length) specs.push('加料：' + i.toppings.map((t) => t.name).join('、'));
+            if (i.note) specs.push('備註：' + i.note);
+            return `<div class="cart-item">
+              <div class="cart-item-head"><span class="cart-item-title">${escapeHtml(i.drinkName)}</span><span class="cart-item-price num">$${i.unitPrice * i.qty}</span></div>
+              <div class="cart-item-spec">${escapeHtml(specs.join(' · '))}</div>
+              <div class="cart-item-controls">
+                <div class="qty-stepper"><button type="button" class="js-dec" data-cid="${escapeHtml(i._cid)}">-</button><span class="num">${i.qty}</span><button type="button" class="js-inc" data-cid="${escapeHtml(i._cid)}">+</button></div>
+                <button type="button" class="remove-item-btn js-del" data-cid="${escapeHtml(i._cid)}">移除</button>
+              </div>
+            </div>`;
+          }).join('');
+
+      [$('desktopCartBody'), $('mobileCartBody')].forEach((root) => {
+        root.innerHTML = html;
+        root.querySelectorAll('.js-dec').forEach((b) => b.addEventListener('click', () => {
+          const idx = state.cart.findIndex((x) => x._cid === b.dataset.cid);
+          if (idx >= 0) { if (state.cart[idx].qty > 1) state.cart[idx].qty--; else state.cart.splice(idx, 1); saveCart(); renderCart(); }
+        }));
+        root.querySelectorAll('.js-inc').forEach((b) => b.addEventListener('click', () => {
+          const item = state.cart.find((x) => x._cid === b.dataset.cid);
+          if (item) { item.qty++; saveCart(); renderCart(); }
+        }));
+        root.querySelectorAll('.js-del').forEach((b) => b.addEventListener('click', () => {
+          state.cart = state.cart.filter((x) => x._cid !== b.dataset.cid); saveCart(); renderCart();
+        }));
+      });
+
+      $('desktopCartBadge').textContent = totalCups;
+      $('desktopCartCups').textContent = totalCups;
+      $('desktopCartTotal').textContent = totalAmt;
+      $('mobileCartCount').textContent = totalCups;
+      $('mobileCartTotal').textContent = totalAmt;
+      $('mobileModalCups').textContent = totalCups;
+      $('mobileModalTotal').textContent = totalAmt;
+
+      const isOpen = state.data ? state.data.settings.teacherIsOpen : true;
+      const canSubmit = totalCups > 0 && isOpen && !state.submitting;
+      $('desktopSubmitBtn').disabled = !canSubmit;
+      $('mobileSubmitBtn').disabled = !canSubmit;
+      $('desktopSubmitBtn').textContent = state.submitting ? '送出中…' : isOpen ? '送出老師訂單' : '老師區已收單';
+      $('mobileSubmitBtn').textContent = state.submitting ? '送出中…' : isOpen ? '送出老師訂單' : '老師區已收單';
+      $('mobileCartBar').classList.toggle('visible', totalCups > 0 && state.activeTab === 'menu');
+    }
+
+    function renderBoard() {
+      const orders = state.data.orders || [];
+      const cups = orders.reduce((s, o) => s + Number(o.qty || 1), 0);
+      const amt = orders.reduce((s, o) => s + Number(o.subtotal || 0), 0);
+      const people = new Set(orders.map((o) => `${o.orderer}|${o.department || ''}`)).size;
+
+      $('boardCupBadge').textContent = `${cups} 杯`;
+      $('boardPeopleCount').textContent = people;
+      $('boardTotalCups').textContent = cups;
+      $('boardTotalAmount').textContent = amt;
+
+      if (orders.length === 0) {
+        $('boardOrderList').innerHTML = '<div class="loading-bar" style="grid-column: 1 / -1;">目前還沒有老師點餐紀錄。</div>';
+        return;
+      }
+
+      const isOpen = state.data.settings.teacherIsOpen;
+      $('boardOrderList').innerHTML = [...orders].reverse().map((o) => {
+        const specs = [o.size, o.sugar, o.ice];
+        if (o.toppingsText) specs.push('加料：' + o.toppingsText);
+        if (o.note) specs.push('備註：' + o.note);
+        return `<div class="order-record-card">
+          <div class="order-record-top">
+            <div style="display:flex; align-items:center; gap:6px; font-weight:700; font-size:14px;">
+              <span>${escapeHtml(o.orderer)}</span>
+              ${o.department ? `<span class="dept-tag">${escapeHtml(o.department)}</span>` : ''}
+            </div>
+            <span class="paid-tag ${o.paid ? 'yes' : 'no'}">${o.paid ? '已付款' : '未付款'}</span>
+          </div>
+          <div style="font-size:15px; font-weight:700;">${escapeHtml(o.drinkName)} <span class="num" style="color:var(--accent);">×${o.qty}</span></div>
+          <div style="font-size:13px; color:var(--ink-secondary);">${escapeHtml(specs.filter(Boolean).join(' · '))}</div>
+          <div class="order-record-foot">
+            <span class="num">$${o.subtotal}</span>
+            ${isOpen ? `<button type="button" class="follow-btn js-follow" data-oid="${escapeHtml(o.id)}">+1 跟單</button>` : '<span style="font-size:12px;color:var(--ink-tertiary);">已收單</span>'}
+          </div>
+        </div>`;
+      }).join('');
+
+      $('boardOrderList').querySelectorAll('.js-follow').forEach((b) => {
+        b.addEventListener('click', () => {
+          const o = orders.find((x) => x.id === b.dataset.oid);
+          if (!o) return;
+          addItemToCart({ drinkId: o.drinkId, drinkName: o.drinkName, size: o.size, sugar: o.sugar, ice: o.ice, toppings: o.toppings || [], qty: 1, unitPrice: Number(o.unitPrice || 0), note: o.note || '' });
+          showToast(`已跟單「${o.drinkName}」`, 'success');
+          switchTab('menu');
+        });
+      });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const isMenu = tab === 'menu';
+      $('tabMenuBtn').classList.toggle('active', isMenu);
+      $('tabBoardBtn').classList.toggle('active', !isMenu);
+      $('viewMenuSection').classList.toggle('hidden', !isMenu);
+      $('viewBoardSection').classList.toggle('hidden', isMenu);
+      $('menuSearchWrap').classList.toggle('hidden', !isMenu);
+      renderCart();
+    }
+
+    async function handleCheckout(isMobile) {
+      if (state.submitting) return;
+      const orderer = (isMobile ? $('mobileOrdererName') : $('ordererNameInput')).value.trim();
+      const department = (isMobile ? $('mobileOrdererDept') : $('ordererDeptInput')).value.trim();
+      if (!orderer) { showToast('請填寫老師姓名！', 'error'); return; }
+      if (state.cart.length === 0) return;
+
+      $('ordererNameInput').value = orderer; $('mobileOrdererName').value = orderer;
+      $('ordererDeptInput').value = department; $('mobileOrdererDept').value = department;
+      saveProfile(orderer, department);
+
+      state.submitting = true;
+      renderCart();
+      try {
+        await submitTeacherOrder(orderer, department, state.cart.map(({ _sig, _cid, ...r }) => r));
+        state.cart = [];
+        saveCart();
+        $('mobileCartModal').classList.remove('open');
+        showToast(`${orderer}，您的訂單已成功送出！`, 'success');
+        await fetchTeacherData(true);
+        switchTab('board');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        state.submitting = false;
+        renderCart();
+      }
+    }
+
+    function bindEvents() {
+      $('tabMenuBtn').addEventListener('click', () => switchTab('menu'));
+      $('tabBoardBtn').addEventListener('click', () => switchTab('board'));
+      $('menuSearchInput').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderMenu(); });
+      $('btnRefreshData').addEventListener('click', async () => { await fetchTeacherData(true); showToast('已重新同步最新資料'); });
+
+      $('closeDrinkModalBtn').addEventListener('click', () => $('drinkModal').classList.remove('open'));
+      $('drinkModal').addEventListener('click', (e) => { if (e.target === $('drinkModal')) $('drinkModal').classList.remove('open'); });
+      $('modalQtyMinus').addEventListener('click', () => { if (state.modalSelection.qty > 1) { state.modalSelection.qty--; updateModalPrice(); } });
+      $('modalQtyPlus').addEventListener('click', () => { if (state.modalSelection.qty < 20) { state.modalSelection.qty++; updateModalPrice(); } });
+      $('modalAddCartBtn').addEventListener('click', () => {
+        if (!state.modalDrink) return;
+        const sel = state.modalSelection;
+        const unitPrice = sel.basePrice + sel.toppings.reduce((s, t) => s + Number(t.price || 0), 0);
+        addItemToCart({ drinkId: state.modalDrink.id, drinkName: state.modalDrink.name, size: sel.size, sugar: sel.sugar, ice: sel.ice, toppings: [...sel.toppings], qty: sel.qty, unitPrice, note: $('modalNoteInput').value.trim() });
+        $('drinkModal').classList.remove('open');
+        showToast(`已加入「${state.modalDrink.name}」`, 'success');
+      });
+
+      $('desktopClearCartBtn').addEventListener('click', () => { state.cart = []; saveCart(); renderCart(); });
+      $('desktopSubmitBtn').addEventListener('click', () => handleCheckout(false));
+      $('mobileSubmitBtn').addEventListener('click', () => handleCheckout(true));
+      $('openMobileCartBtn').addEventListener('click', () => $('mobileCartModal').classList.add('open'));
+      $('closeMobileCartBtn').addEventListener('click', () => $('mobileCartModal').classList.remove('open'));
+      $('mobileCartModal').addEventListener('click', (e) => { if (e.target === $('mobileCartModal')) $('mobileCartModal').classList.remove('open'); });
+
+      $('ordererNameInput').addEventListener('input', (e) => ($('mobileOrdererName').value = e.target.value));
+      $('mobileOrdererName').addEventListener('input', (e) => ($('ordererNameInput').value = e.target.value));
+      $('ordererDeptInput').addEventListener('input', (e) => ($('mobileOrdererDept').value = e.target.value));
+      $('mobileOrdererDept').addEventListener('input', (e) => ($('ordererDeptInput').value = e.target.value));
+
+      window.addEventListener('storage', (e) => { if (e.key === STORAGE_KEYS.DEMO_DB && !state.gasUrl) fetchTeacherData(true); });
+    }
+
+    (function init() {
+      state.gasUrl = resolveGasUrl();
+      loadCart();
+      loadProfile();
+      bindEvents();
+      fetchTeacherData(false);
+    })();
+  </script>
+</body>
+</html>
