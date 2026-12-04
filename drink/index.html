@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>揪團訂飲料系統 — 老師與學生點餐入口</title>
+  <meta name="description" content="老師與學生分流揪團訂飲料入口頁，老師自由客製點餐，學生依老師設定之固定選項快速點餐，並串接 Google Apps Script 試算表。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #faf6f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f2ebe1;
+      --ink-primary: #221a14;
+      --ink-secondary: #62544a;
+      --ink-tertiary: #8f8277;
+      --border-soft: rgba(34, 26, 20, 0.09);
+      --teacher: #b55029;
+      --teacher-soft: #f9ebe4;
+      --student: #2a6b4f;
+      --student-soft: #e3f2ea;
+      --danger: #b83b3b;
+      --danger-soft: #fbeaea;
+      --shadow-md: 0 12px 32px rgba(34, 26, 20, 0.08);
+      --shadow-lg: 0 20px 44px rgba(34, 26, 20, 0.13);
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top center, #f4ece0 0%, #faf6f0 58%);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .portal-wrap {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .portal-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .store-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teacher);
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4.2vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 520px;
+    }
+
+    .deadline-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .role-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 28px 26px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .role-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .role-card.teacher:hover { border-color: rgba(181, 80, 41, 0.45); }
+    .role-card.student:hover { border-color: rgba(42, 107, 79, 0.45); }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .role-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .role-card.teacher .role-icon {
+      background: var(--teacher);
+      box-shadow: 0 6px 16px rgba(181, 80, 41, 0.28);
+    }
+
+    .role-card.student .role-icon {
+      background: var(--student);
+      box-shadow: 0 6px 16px rgba(42, 107, 79, 0.28);
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .status-pill.open-t { background: var(--teacher-soft); color: var(--teacher); }
+    .status-pill.open-s { background: var(--student-soft); color: var(--student); }
+    .status-pill.closed { background: var(--danger-soft); color: var(--danger); }
+
+    .role-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .role-desc {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .role-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-top: 14px;
+    }
+
+    .role-features li::before {
+      content: '✓ ';
+      font-weight: 700;
+    }
+
+    .role-card.teacher .role-features li::before { color: var(--teacher); }
+    .role-card.student .role-features li::before { color: var(--student); }
+
+    .role-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .role-card.teacher .role-cta { background: var(--teacher); }
+    .role-card.student .role-cta { background: var(--student); }
+
+    .portal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      font-size: 13px;
+      color: var(--ink-tertiary);
+    }
+
+    .admin-entry {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .admin-entry:hover {
+      background: var(--bg-subtle);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 680px) {
+      .role-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="portal-wrap">
+    <section class="portal-hero">
+      <div id="storeNameText" class="store-label">茶韻手作茶飲</div>
+      <h1 id="groupTitleText">校園下午茶揪團訂飲料</h1>
+      <p class="hero-sub">請依照您的身分選擇點餐入口，老師訂單與學生訂單將自動分開統計。</p>
+      <div id="deadlineChip" class="deadline-chip">⏰ 今日 14:30 收單</div>
+    </section>
+
+    <section class="role-grid">
+      <a id="teacherCardLink" href="teacher.html" class="role-card teacher">
+        <div>
+          <div class="card-top">
+            <div class="role-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+            </div>
+            <span id="teacherStatusPill" class="status-pill open-t">開放點餐中</span>
+          </div>
+          <div style="margin-top: 18px;">
+            <h2 class="role-title">老師點餐入口</h2>
+            <p class="role-desc">完整飲料菜單自由挑選，支援客製容量、甜度、冰塊、加料與備註。</p>
+            <ul class="role-features">
+              <li>全品項與加料自由搭配</li>
+              <li>可查看老師即時名單並「+1 跟單」</li>
+              <li>獨立紀錄於「老師訂單」</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role-cta">
+          <span>進入老師點餐區</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <a id="studentCardLink" href="student.html" class="role-card student">
+        <div>
+          <div class="card-top">
+            <div class="role-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <span id="studentStatusPill" class="status-pill open-s">開放點餐中</span>
+          </div>
+          <div style="margin-top: 18px;">
+            <h2 class="role-title">學生點餐入口</h2>
+            <p class="role-desc">專為同學設計的快速點餐頁，僅供點選老師設定的固定飲品選項。</p>
+            <ul class="role-features">
+              <li>依班級、座號、姓名快速登記</li>
+              <li>固定品項與規格，點選零出錯</li>
+              <li>獨立紀錄於「學生訂單」</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role-cta">
+          <span>進入學生點餐區</span>
+          <span>→</span>
+        </div>
+      </a>
+    </section>
+
+    <footer class="portal-footer">
+      <span id="connStatusText">連線模式：本地預覽模式</span>
+      <a id="adminEntryLink" href="admin.html" class="admin-entry">⚙ 團主管理後台（設定菜單與固定選項）</a>
+    </footer>
+  </main>
+
+  <script>
+    const DEFAULT_GAS_URL = '';
+    const STORAGE_KEYS = {
+      GAS_URL: 'drink_group_gas_url_v2',
+      DEMO_DB: 'drink_group_dual_demo_v2',
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function resolveGasUrl() {
+      const q = (new URLSearchParams(window.location.search).get('gas') || '').trim();
+      if (q) { localStorage.setItem(STORAGE_KEYS.GAS_URL, q); return q; }
+      return (localStorage.getItem(STORAGE_KEYS.GAS_URL) || '').trim() || DEFAULT_GAS_URL.trim();
+    }
+
+    function applyPortalInfo(info) {
+      if (info.groupTitle) {
+        $('groupTitleText').textContent = info.groupTitle;
+        document.title = `${info.groupTitle} — 老師與學生點餐入口`;
+      }
+      if (info.storeName) $('storeNameText').textContent = info.storeName;
+      if (info.deadline) {
+        $('deadlineChip').textContent = `⏰ ${info.deadline}`;
+        $('deadlineChip').style.display = 'inline-flex';
+      } else {
+        $('deadlineChip').style.display = 'none';
+      }
+
+      const tPill = $('teacherStatusPill');
+      if (info.teacherIsOpen !== false) {
+        tPill.className = 'status-pill open-t';
+        tPill.textContent = '開放點餐中';
+      } else {
+        tPill.className = 'status-pill closed';
+        tPill.textContent = '已收單';
+      }
+
+      const sPill = $('studentStatusPill');
+      if (info.studentIsOpen !== false) {
+        sPill.className = 'status-pill open-s';
+        sPill.textContent = '開放點餐中';
+      } else {
+        sPill.className = 'status-pill closed';
+        sPill.textContent = '已收單';
+      }
+    }
+
+    (async function init() {
+      const gasUrl = resolveGasUrl();
+      const qs = gasUrl ? `?gas=${encodeURIComponent(gasUrl)}` : '';
+      $('teacherCardLink').href = `teacher.html${qs}`;
+      $('studentCardLink').href = `student.html${qs}`;
+      $('adminEntryLink').href = `admin.html${qs}`;
+      $('connStatusText').textContent = gasUrl ? '連線狀態：GAS 試算表即時同步' : '連線狀態：本地預覽模式（可於後台綁定 GAS）';
+
+      if (!gasUrl) {
+        try {
+          const db = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEMO_DB) || 'null');
+          if (db && db.settings) applyPortalInfo(db.settings);
+        } catch {}
+        return;
+      }
+
+      try {
+        const sep = gasUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${gasUrl}${sep}action=getPortalData&_t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
+        const json = await res.json();
+        if (json.ok && json.data) applyPortalInfo(json.data);
+      } catch {}
+    })();
+  </script>
+</body>
+</html>
