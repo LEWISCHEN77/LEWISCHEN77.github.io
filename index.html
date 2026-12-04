@@ -1043,6 +1043,7 @@
         keywords: "Muse AI Gemini Spark 焊接 電子焊接 烙鐵 焊錫 中暑 熱傷害 健康教育 急救 搶答 排行榜 學生按鈕 buzzer soldering /3 /hj",
         visualType: "play",
         quickLinks: [
+          { label: "課堂樣態與進度紀錄", path: "classroom-tracker.html" },
           { label: "電子焊接教學", path: "dian-zi-han-jie-jiao-xue.html" },
           { label: "國中中暑教學", path: "zhong-shu.html" },
           { label: "搶答排行榜（老師）", path: "buzzer-host.html" },
@@ -1080,6 +1081,22 @@
         keywords: "EEE 串聯 並聯 混聯 串並聯 電路 電學 電阻 電壓 電流 電池 series parallel circuit chuan-bing-lian-hun-lian /5",
         visualType: "circuit",
         quickLinks: []
+      },
+      {
+        id: "classroom-tracker",
+        folder: "play1",
+        badgeLabel: "play1/classroom-tracker",
+        indexFile: "classroom-tracker.html",
+        shortPath: "/6",
+        title: "課堂樣態與進度紀錄系統",
+        category: "tool",
+        categoryLabel: "課堂工具 · 班級經營",
+        description:
+          "依 18 班週課表自動對齊與 3×2 分組座位排布（6-5-4／3-2-1），整合正向加分、負面樣態自動排掃地、衛生紙借還追蹤、大螢幕觸控作品進度與旋轉輪盤抽籤，支援一鍵顯示／隱藏姓名與 GAS 試算表同步。",
+        tags: ["分組座位與正向加分", "掃地順序", "衛生紙借還", "大螢幕觸控＆輪盤"],
+        keywords: "課堂 樣態 紀錄 進度 加分 踴躍回答 掃地 衛生紙 濕紙巾 觸控 剪裁 花紋 上色 輪盤 抽籤 分組 座位 表 班級 801 816 918 classroom tracker /6",
+        visualType: "tracker",
+        quickLinks: []
       }
     ];
 
@@ -1087,6 +1104,16 @@
      * 延伸單元與獨立頁直達列表（列出非 index.html 的教材與工具，讓老師不必進層層選單）
      */
     const DIRECT_PAGES = [
+      {
+        folder: "play1",
+        file: "classroom-tracker.html",
+        shortPath: "/6",
+        title: "課堂樣態與進度紀錄系統（18 班分組座位・加分・掃地・衛生紙・輪盤）",
+        category: "tool",
+        categoryLabel: "課堂工具 · 班級經營",
+        description: "整合 18 班週課表對齊、6 組座位排布、正向加分與樣態登記、負面樣態排掃地、大/小包衛生紙與濕紙巾借還、大螢幕觸控進度及抽過不再抽／一直抽旋轉輪盤。",
+        keywords: "課堂 樣態 紀錄 進度 加分 掃地 衛生紙 觸控 輪盤 抽籤 分組 座位 classroom tracker /6"
+      },
       {
         folder: "tx4",
         file: "remaining-classes.html",
@@ -1302,6 +1329,76 @@
         `;
       }
 
+      if (type === "tracker") {
+        return `
+          <svg class="visual-art" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg-tracker" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1f4439" />
+                <stop offset="58%" stop-color="#2e5e50" />
+                <stop offset="100%" stop-color="#417764" />
+              </linearGradient>
+            </defs>
+            <rect width="600" height="180" fill="url(#bg-tracker)" />
+            <!-- Subtle decorative grid -->
+            <g opacity="0.12" stroke="#e9f6ee" stroke-width="1">
+              <line x1="0" y1="60" x2="600" y2="60" />
+              <line x1="0" y1="120" x2="600" y2="120" />
+              <line x1="200" y1="0" x2="200" y2="180" />
+              <line x1="400" y1="0" x2="400" y2="180" />
+            </g>
+            <!-- Left label & feature pills -->
+            <text x="28" y="42" fill="rgba(244, 249, 246, 0.92)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="2">CLASSROOM TRACKER · 18 CLASSES</text>
+            <g opacity="0.9">
+              <rect x="28" y="58" width="76" height="22" rx="11" fill="rgba(167, 233, 195, 0.22)" stroke="rgba(167, 233, 195, 0.45)" />
+              <text x="41" y="73" fill="#e9f6ee" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">+ 正向加分</text>
+              <rect x="112" y="58" width="72" height="22" rx="11" fill="rgba(255, 255, 255, 0.14)" />
+              <text x="125" y="73" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">掃地順序</text>
+              <rect x="192" y="58" width="72" height="22" rx="11" fill="rgba(255, 255, 255, 0.14)" />
+              <text x="205" y="73" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">旋轉輪盤</text>
+            </g>
+            <!-- Right miniature 3x2 classroom group seating (6-5-4 / 3-2-1) -->
+            <g transform="translate(324, 18)">
+              <!-- Top row: Group 6, 5, 4 -->
+              <rect x="0" y="0" width="74" height="44" rx="9" fill="rgba(252, 250, 246, 0.14)" stroke="rgba(252, 250, 246, 0.34)" />
+              <text x="10" y="16" fill="#f6f3ec" font-family="Noto Sans TC, sans-serif" font-size="10" font-weight="700">第 6 組</text>
+              <rect x="10" y="24" width="24" height="12" rx="4" fill="#6ee7b7" opacity="0.88" />
+              <rect x="39" y="24" width="24" height="12" rx="4" fill="rgba(255,255,255,0.28)" />
+
+              <rect x="84" y="0" width="74" height="44" rx="9" fill="rgba(252, 250, 246, 0.14)" stroke="rgba(252, 250, 246, 0.34)" />
+              <text x="94" y="16" fill="#f6f3ec" font-family="Noto Sans TC, sans-serif" font-size="10" font-weight="700">第 5 組</text>
+              <rect x="94" y="24" width="24" height="12" rx="4" fill="rgba(255,255,255,0.28)" />
+              <rect x="123" y="24" width="24" height="12" rx="4" fill="#f2b880" opacity="0.9" />
+
+              <rect x="168" y="0" width="74" height="44" rx="9" fill="rgba(252, 250, 246, 0.14)" stroke="rgba(252, 250, 246, 0.34)" />
+              <text x="178" y="16" fill="#f6f3ec" font-family="Noto Sans TC, sans-serif" font-size="10" font-weight="700">第 4 組</text>
+              <rect x="178" y="24" width="24" height="12" rx="4" fill="rgba(255,255,255,0.28)" />
+              <rect x="207" y="24" width="24" height="12" rx="4" fill="#6ee7b7" opacity="0.88" />
+
+              <!-- Bottom row: Group 3, 2, 1 -->
+              <rect x="0" y="54" width="74" height="44" rx="9" fill="rgba(252, 250, 246, 0.14)" stroke="rgba(252, 250, 246, 0.34)" />
+              <text x="10" y="70" fill="#f6f3ec" font-family="Noto Sans TC, sans-serif" font-size="10" font-weight="700">第 3 組</text>
+              <rect x="10" y="78" width="24" height="12" rx="4" fill="#ea9085" opacity="0.9" />
+              <rect x="39" y="78" width="24" height="12" rx="4" fill="rgba(255,255,255,0.28)" />
+
+              <rect x="84" y="54" width="74" height="44" rx="9" fill="rgba(252, 250, 246, 0.14)" stroke="rgba(252, 250, 246, 0.34)" />
+              <text x="94" y="70" fill="#f6f3ec" font-family="Noto Sans TC, sans-serif" font-size="10" font-weight="700">第 2 組</text>
+              <rect x="94" y="78" width="24" height="12" rx="4" fill="#6ee7b7" opacity="0.88" />
+              <rect x="123" y="78" width="24" height="12" rx="4" fill="#6ee7b7" opacity="0.88" />
+
+              <rect x="168" y="54" width="74" height="44" rx="9" fill="rgba(252, 250, 246, 0.14)" stroke="rgba(252, 250, 246, 0.34)" />
+              <text x="178" y="70" fill="#f6f3ec" font-family="Noto Sans TC, sans-serif" font-size="10" font-weight="700">第 1 組</text>
+              <rect x="178" y="78" width="24" height="12" rx="4" fill="rgba(255,255,255,0.28)" />
+              <rect x="207" y="78" width="24" height="12" rx="4" fill="rgba(255,255,255,0.28)" />
+
+              <!-- Podium indicator -->
+              <rect x="52" y="106" width="138" height="14" rx="7" fill="rgba(252, 250, 246, 0.18)" />
+              <text x="121" y="116" text-anchor="middle" fill="#e9f6ee" font-family="Noto Sans TC, sans-serif" font-size="8.5" font-weight="600">▲ 講台與黑板方向 ▲</text>
+            </g>
+          </svg>
+        `;
+      }
+
       return `
         <svg class="visual-art" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -1463,7 +1560,7 @@
               <div class="card-visual">
                 ${renderVisualArt(item.visualType)}
                 <div class="card-visual-overlay">
-                  <span class="folder-path-badge">${item.folder}/</span>
+                  <span class="folder-path-badge">${item.badgeLabel || `${item.folder}/`}</span>
                   <span class="category-badge">${item.categoryLabel}</span>
                 </div>
               </div>
