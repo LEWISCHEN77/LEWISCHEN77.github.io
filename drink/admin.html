@@ -291,7 +291,7 @@
                 <button type="button" id="sViewTallyBtn">學生品項彙總表</button>
               </div>
               <select id="sOrderClassFilter" class="select input-sm" style="min-width: 130px;"></select>
-              <input type="search" id="sOrderSearch" class="input input-sm" placeholder="搜尋姓名、座號或飲料…" style="width: 185px;" />
+              <input type="search" id="sOrderSearch" class="input input-sm" placeholder="搜尋班級、座號或飲料…" style="width: 190px;" />
               <label style="display:inline-flex; align-items:center; gap:5px; font-size:13px; cursor:pointer;">
                 <input type="checkbox" id="sUnpaidOnly" /> 只看未繳費
               </label>
@@ -363,7 +363,7 @@
           <div class="panel-head">
             <div>
               <h2 class="panel-title" style="color: var(--student);">學生點餐限制規則</h2>
-              <p class="panel-desc">控制學生能點的杯數上限、班級下拉選項，以及是否完全鎖定甜度冰塊。</p>
+              <p class="panel-desc">學生端已固定使用藥丸按鈕選取 7～9 年級、1～18 班、1～38 號（免填姓名）；您可於此控制杯數上限與甜冰鎖定模式。</p>
             </div>
             <button type="button" id="btnSaveStudentRules" class="btn btn-student">儲存學生規則</button>
           </div>
@@ -373,9 +373,9 @@
               <label for="ruleMaxCups">每位學生限點杯數（填 0 表示不限）</label>
               <input type="number" id="ruleMaxCups" class="input num" min="0" value="1" />
             </div>
-            <div class="form-field">
-              <label for="ruleClassList">學生班級下拉選單（以逗號分隔，留空則讓學生手動輸入）</label>
-              <input type="text" id="ruleClassList" class="input" placeholder="例：三年一班,三年二班,三年三班" />
+            <div class="form-field hidden">
+              <label for="ruleClassList">班級設定（已改由藥丸按鈕固定 7～9 年級 1～18 班）</label>
+              <input type="text" id="ruleClassList" class="input" />
             </div>
             <div class="form-field">
               <label>甜度與冰塊控制模式</label>
@@ -1102,6 +1102,27 @@
       $('tabTeacherMenuCount').textContent = (state.data.teacherMenu || []).length;
     }
 
+    function compareClassNames(a, b) {
+      const parse = (s) => {
+        const m = String(s || '').match(/(\d+)\D+(\d+)/);
+        return m ? [Number(m[1]), Number(m[2])] : [999, 999];
+      };
+      const pa = parse(a);
+      const pb = parse(b);
+      if (pa[0] !== pb[0]) return pa[0] - pb[0];
+      if (pa[1] !== pb[1]) return pa[1] - pb[1];
+      return String(a || '').localeCompare(String(b || ''), 'zh-Hant');
+    }
+
+    function formatStudentLabel(o) {
+      const base = `${o.className || ''}${o.seatNo ? ` ${o.seatNo}號` : ''}`.trim();
+      const extra = String(o.orderer || '').trim();
+      if (extra && extra !== base && extra !== `${o.className}${o.seatNo}號`) {
+        return `${base} ${extra}`.trim();
+      }
+      return base || extra;
+    }
+
     function buildTally(orders) {
       const map = new Map();
       orders.forEach((o) => {
@@ -1116,9 +1137,7 @@
         const g = map.get(key);
         g.qty += Number(o.qty || 1);
         g.subtotal += Number(o.subtotal || 0);
-        const label = o.role === 'student'
-          ? `${o.className}${o.seatNo ? o.seatNo + '號' : ''}${o.orderer}`
-          : o.orderer;
+        const label = o.role === 'student' ? formatStudentLabel(o) : o.orderer;
         g.people.push(`${label}${o.qty > 1 ? `×${o.qty}` : ''}`);
       });
       return Array.from(map.values()).sort((a, b) => a.drinkName.localeCompare(b.drinkName, 'zh-Hant'));
@@ -1130,7 +1149,7 @@
       const cups = orders.reduce((s, o) => s + Number(o.qty || 1), 0);
       const total = orders.reduce((s, o) => s + Number(o.subtotal || 0), 0);
       const paid = orders.filter((o) => o.paid).reduce((s, o) => s + Number(o.subtotal || 0), 0);
-      const people = new Set(orders.map((o) => `${o.className}|${o.seatNo}|${o.orderer}`)).size;
+      const people = new Set(orders.map((o) => `${o.className}|${o.seatNo}`)).size;
 
       $('sKpiCups').textContent = cups;
       $('sKpiRows').textContent = orders.length;
@@ -1140,8 +1159,9 @@
       $('sKpiPeople').textContent = people;
       $('sKpiStatus').textContent = state.data.settings.studentIsOpen ? '學生區開放點餐中' : '學生區已收單';
 
-      const classes = ['全部'];
-      orders.forEach((o) => { if (o.className && !classes.includes(o.className)) classes.push(o.className); });
+      const classSet = new Set();
+      orders.forEach((o) => { if (o.className) classSet.add(o.className); });
+      const classes = ['全部', ...Array.from(classSet).sort(compareClassNames)];
       if (!classes.includes(state.sClassFilter)) state.sClassFilter = '全部';
       $('sOrderClassFilter').innerHTML = classes.map((c) => `<option value="${escapeHtml(c)}" ${c === state.sClassFilter ? 'selected' : ''}>班級：${escapeHtml(c)}</option>`).join('');
 
@@ -1153,9 +1173,9 @@
         return true;
       });
 
-      // Sort by className then numeric seatNo
+      // Sort by numeric grade -> class -> seatNo
       const sorted = [...filtered].sort((a, b) => {
-        const c = String(a.className || '').localeCompare(String(b.className || ''), 'zh-Hant');
+        const c = compareClassNames(a.className, b.className);
         if (c !== 0) return c;
         return (parseInt(a.seatNo, 10) || 999) - (parseInt(b.seatNo, 10) || 999);
       });
@@ -1165,10 +1185,10 @@
         personEl.innerHTML = '<div class="empty-state">目前尚無符合條件的學生訂單。</div>';
       } else {
         personEl.innerHTML = `<div class="table-wrap"><table><thead><tr>
-          <th>班級 / 座號</th><th>學生姓名</th><th>固定飲品與規格</th><th>杯數</th><th>金額</th><th>繳費狀態</th><th style="text-align:right;">操作</th>
+          <th>班級</th><th>座號</th><th>固定飲品與規格</th><th>杯數</th><th>金額</th><th>繳費狀態</th><th style="text-align:right;">操作</th>
         </tr></thead><tbody>` + sorted.map((o) => `<tr>
-          <td><span class="badge badge-student">${escapeHtml(o.className)}</span> <span class="num" style="font-weight:700; margin-left:4px;">${o.seatNo ? escapeHtml(o.seatNo) + '號' : '-'}</span></td>
-          <td style="font-weight:700;">${escapeHtml(o.orderer)}</td>
+          <td><span class="badge badge-student">${escapeHtml(o.className)}</span></td>
+          <td class="num" style="font-weight:700;">${o.seatNo ? escapeHtml(o.seatNo) + ' 號' : '-'}</td>
           <td>
             <div style="font-weight:700;">${escapeHtml(o.drinkName)}</div>
             <div style="font-size:12px; color:var(--ink-secondary);">${escapeHtml([o.size, o.sugar, o.ice].filter(Boolean).join(' · '))}</div>
@@ -1572,7 +1592,7 @@
       if (roleLabel) {
         lines.push('', `--- ${roleLabel}名單 ---`);
         orders.forEach((o) => {
-          const who = o.role === 'student' ? `${o.className} ${o.seatNo ? o.seatNo + '號 ' : ''}${o.orderer}` : `${o.orderer}${o.department ? `(${o.department})` : ''}`;
+          const who = o.role === 'student' ? formatStudentLabel(o) : `${o.orderer}${o.department ? `(${o.department})` : ''}`;
           lines.push(`• ${who}：${o.drinkName} ×${o.qty} ($${o.subtotal}) ${o.paid ? '[已付]' : '[未付]'}`);
         });
       }
@@ -1665,9 +1685,13 @@
         copyToClipboard(formatLineText('學生訂單', orders, '學生'), '已複製學生點餐清單！');
       });
       $('btnExportStudentCsv').addEventListener('click', () => {
-        const orders = state.data.studentOrders || [];
-        exportCsv('學生飲料訂單', ['時間', '班級', '座號', '姓名', '飲品', '容量', '甜度', '冰塊', '數量', '單價', '小計', '備註', '繳費'],
-          orders.map((o) => [o.timestamp, o.className, o.seatNo, o.orderer, o.drinkName, o.size, o.sugar, o.ice, o.qty, o.unitPrice, o.subtotal, o.note, o.paid ? '已繳費' : '未繳費']));
+        const orders = [...(state.data.studentOrders || [])].sort((a, b) => {
+          const c = compareClassNames(a.className, b.className);
+          if (c !== 0) return c;
+          return (parseInt(a.seatNo, 10) || 999) - (parseInt(b.seatNo, 10) || 999);
+        });
+        exportCsv('學生飲料訂單', ['時間', '班級', '座號', '飲品', '容量', '甜度', '冰塊', '數量', '單價', '小計', '備註', '繳費'],
+          orders.map((o) => [o.timestamp, o.className, o.seatNo, o.drinkName, o.size, o.sugar, o.ice, o.qty, o.unitPrice, o.subtotal, o.note, o.paid ? '已繳費' : '未繳費']));
       });
       $('btnClearStudentOrders').addEventListener('click', async () => {
         if (!confirm('確定要封存並清空「學生訂單」嗎？（老師訂單不受影響）')) return;
