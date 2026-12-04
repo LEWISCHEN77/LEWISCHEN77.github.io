@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>學生飲料點餐專區 — 固定品項快速點餐</title>
-  <meta name="description" content="學生專用飲料點餐頁，提供老師指定之固定飲品選項，填寫班級、座號與姓名即可快速送出訂單。" />
+  <meta name="description" content="學生專用飲料點餐頁，使用藥丸按鈕點選年級、班級、座號與老師指定之固定飲品選項。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -22,8 +22,6 @@
       --brand: #2a6b4f;
       --brand-hover: #20543e;
       --brand-soft: #e3f2ea;
-      --amber: #9e6514;
-      --amber-soft: #fcf3e1;
       --danger: #b83b3b;
       --danger-soft: #fbeaea;
       --shadow-sm: 0 2px 8px rgba(26, 38, 31, 0.05);
@@ -131,7 +129,6 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-soft);
       color: var(--ink-secondary);
-      text-decoration: none;
       transition: all 0.15s ease;
     }
 
@@ -251,7 +248,8 @@
       gap: 10px;
       font-size: 16px;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
     .step-num {
@@ -267,10 +265,104 @@
       flex-shrink: 0;
     }
 
-    .student-info-grid {
+    .identity-preview {
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .identity-preview.ready {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    /* Pill Selector Sections */
+    .pill-section {
+      margin-bottom: 18px;
+    }
+
+    .pill-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .pill-section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-section-label span.val {
+      color: var(--brand);
+    }
+
+    .grade-pill-row {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr 1.2fr;
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grade-pill {
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #fbfdfb;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      transition: all 0.14s ease;
+      text-align: center;
+    }
+
+    .grade-pill:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .grade-pill.selected {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(42, 107, 79, 0.24);
+    }
+
+    .num-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 8px;
+    }
+
+    .num-pill {
+      padding: 8px 6px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background: #fbfdfb;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-align: center;
+      transition: all 0.13s ease;
+    }
+
+    .num-pill:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .num-pill.selected {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(42, 107, 79, 0.22);
     }
 
     .form-field { display: flex; flex-direction: column; gap: 5px; }
@@ -283,7 +375,6 @@
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       font-size: 14px;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .input:focus, .select:focus {
@@ -310,7 +401,6 @@
       gap: 12px;
       text-align: left;
       transition: all 0.16s ease;
-      position: relative;
     }
 
     .option-card:not(.sold-out):hover {
@@ -402,7 +492,7 @@
       place-items: center;
     }
 
-    /* Optional Restricted Sugar/Ice Panel */
+    /* Restricted Sugar/Ice Panel */
     .restricted-panel {
       margin-top: 16px;
       padding: 16px;
@@ -417,7 +507,7 @@
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .choice-chip {
       padding: 7px 14px;
-      border-radius: 10px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       border: 1px solid var(--border-strong);
@@ -480,7 +570,7 @@
 
     .order-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 12px;
     }
 
@@ -536,7 +626,9 @@
     }
 
     @media (max-width: 640px) {
-      .student-info-grid { grid-template-columns: 1fr; }
+      .container { padding: 14px; }
+      .num-pill-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+      .num-pill { padding: 8px 2px; font-size: 13px; }
       .fixed-grid { grid-template-columns: 1fr; }
       .submit-box { flex-direction: column; align-items: stretch; }
       .primary-btn { width: 100%; }
@@ -567,7 +659,6 @@
             <span id="openStatusLabel">開放點餐中</span>
           </span>
           <button type="button" id="btnRefresh" class="pill-btn">重新整理</button>
-          <a id="portalLink" href="index.html" class="pill-btn">回入口頁</a>
         </div>
       </div>
 
@@ -595,21 +686,34 @@
     <!-- Ordering View -->
     <section id="orderSection">
       <div class="step-card">
-        <h2 class="step-title"><span class="step-num">1</span> 填寫同學資料</h2>
-        <div class="student-info-grid">
-          <div class="form-field">
-            <label for="studentClassInput">班級 *</label>
-            <select id="studentClassSelect" class="select hidden"></select>
-            <input type="text" id="studentClassInput" class="input" placeholder="例：三年一班" />
+        <h2 class="step-title">
+          <span class="step-num">1</span>
+          <span>點選年級、班級與座號</span>
+          <span id="identityPreview" class="identity-preview num">尚未選完</span>
+        </h2>
+
+        <div class="pill-section">
+          <div class="pill-section-label">
+            <span>年級（7、8、9 年級）*</span>
+            <span id="selectedGradeText" class="val">未選擇</span>
           </div>
-          <div class="form-field">
-            <label for="studentSeatInput">座號</label>
-            <input type="text" id="studentSeatInput" class="input num" placeholder="例：12" />
+          <div id="gradePillRow" class="grade-pill-row"></div>
+        </div>
+
+        <div class="pill-section">
+          <div class="pill-section-label">
+            <span>班級（1～18 班）*</span>
+            <span id="selectedClassText" class="val">未選擇</span>
           </div>
-          <div class="form-field">
-            <label for="studentNameInput">姓名 *</label>
-            <input type="text" id="studentNameInput" class="input" placeholder="請填寫真實姓名" />
+          <div id="classPillGrid" class="num-pill-grid"></div>
+        </div>
+
+        <div class="pill-section">
+          <div class="pill-section-label">
+            <span>座號（1～38 號）*</span>
+            <span id="selectedSeatText" class="val">未選擇</span>
           </div>
+          <div id="seatPillGrid" class="num-pill-grid"></div>
         </div>
       </div>
 
@@ -659,7 +763,7 @@
       <div class="board-head">
         <div>
           <h2 style="font-size: 17px; font-weight: 700;">學生點餐即時名單</h2>
-          <p style="font-size: 13px; color: var(--ink-secondary);">僅顯示學生訂單紀錄，送出後可在此確認是否登記成功。</p>
+          <p style="font-size: 13px; color: var(--ink-secondary);">送出後可在此依班級座號確認是否登記成功。</p>
         </div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           <select id="boardClassFilter" class="select" style="width: auto; padding: 7px 12px; font-size: 13px;"></select>
@@ -678,8 +782,12 @@
     const STORAGE_KEYS = {
       GAS_URL: 'drink_group_gas_url_v2',
       DEMO_DB: 'drink_group_dual_demo_v2',
-      STUDENT_PROFILE: 'drink_group_student_profile_v2',
+      STUDENT_PROFILE: 'drink_group_student_pill_profile_v3',
     };
+
+    const GRADES = [7, 8, 9];
+    const CLASS_NUMS = Array.from({ length: 18 }, (_, i) => i + 1);
+    const SEAT_NUMS = Array.from({ length: 38 }, (_, i) => i + 1);
 
     const DEFAULT_DEMO_DATA = {
       settings: {
@@ -688,7 +796,7 @@
         storePhone: '02-2345-6789',
         deadline: '今日 14:30 收單',
         teacherAnnouncement: '老師您好！全菜單皆可自由客製甜度、冰塊與加料，送出後可於即時名單查看。',
-        studentAnnouncement: '同學請注意：請先填寫班級、座號與姓名，並從老師指定的固定品項中選擇喔！',
+        studentAnnouncement: '同學請注意：請先點選年級、班級與座號，再挑選老師指定的固定飲品送出喔！',
         teacherIsOpen: true,
         studentIsOpen: true,
         sweetnessOptions: ['正常糖', '少糖', '半糖', '微糖', '二分糖', '一分糖', '無糖'],
@@ -698,7 +806,7 @@
         studentSweetnessOptions: ['微糖', '無糖'],
         studentIceOptions: ['微冰', '去冰'],
         studentAllowNote: false,
-        studentClassList: ['三年一班', '三年二班', '三年三班'],
+        studentClassList: [],
         adminPin: '1234',
       },
       teacherMenu: [
@@ -735,7 +843,9 @@
       gasUrl: '',
       data: null,
       activeTab: 'order',
-      // Map of optionId -> qty
+      selectedGrade: null,
+      selectedClass: null,
+      selectedSeat: null,
       selectedMap: new Map(),
       chosenSugar: '',
       chosenIce: '',
@@ -791,34 +901,107 @@
       localStorage.setItem(STORAGE_KEYS.DEMO_DB, JSON.stringify(db));
     }
 
-    function getStudentClassValue() {
-      const list = state.data?.settings?.studentClassList || [];
-      if (list.length > 0) return $('studentClassSelect').value.trim();
-      return $('studentClassInput').value.trim();
-    }
-
     function loadProfile() {
       try {
         const p = JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENT_PROFILE) || '{}');
-        if (p.className) {
-          $('studentClassInput').value = p.className;
-          $('studentClassSelect').value = p.className;
-        }
-        if (p.seatNo) $('studentSeatInput').value = p.seatNo;
-        if (p.orderer) $('studentNameInput').value = p.orderer;
+        if (GRADES.includes(Number(p.grade))) state.selectedGrade = Number(p.grade);
+        if (CLASS_NUMS.includes(Number(p.classNum))) state.selectedClass = Number(p.classNum);
+        if (SEAT_NUMS.includes(Number(p.seatNum))) state.selectedSeat = Number(p.seatNum);
       } catch {}
     }
 
-    function saveProfile(className, seatNo, orderer) {
-      localStorage.setItem(STORAGE_KEYS.STUDENT_PROFILE, JSON.stringify({ className, seatNo, orderer }));
+    function saveProfile() {
+      localStorage.setItem(
+        STORAGE_KEYS.STUDENT_PROFILE,
+        JSON.stringify({
+          grade: state.selectedGrade,
+          classNum: state.selectedClass,
+          seatNum: state.selectedSeat,
+        })
+      );
+    }
+
+    function formatClassName(grade, cls) {
+      return `${grade}年${cls}班`;
+    }
+
+    function compareClassNames(a, b) {
+      const parse = (s) => {
+        const m = String(s || '').match(/(\d+)\D+(\d+)/);
+        return m ? [Number(m[1]), Number(m[2])] : [999, 999];
+      };
+      const pa = parse(a);
+      const pb = parse(b);
+      if (pa[0] !== pb[0]) return pa[0] - pb[0];
+      if (pa[1] !== pb[1]) return pa[1] - pb[1];
+      return String(a || '').localeCompare(String(b || ''), 'zh-Hant');
+    }
+
+    // ============================================================
+    // 藥丸選擇器渲染 (年級 7~9 / 班級 1~18 / 座號 1~38)
+    // ============================================================
+    function renderIdentityPills() {
+      $('gradePillRow').innerHTML = GRADES.map(
+        (g) => `<button type="button" class="grade-pill num ${state.selectedGrade === g ? 'selected' : ''}" data-grade="${g}">${g} 年級</button>`
+      ).join('');
+
+      $('classPillGrid').innerHTML = CLASS_NUMS.map(
+        (c) => `<button type="button" class="num-pill num ${state.selectedClass === c ? 'selected' : ''}" data-cls="${c}">${c}班</button>`
+      ).join('');
+
+      $('seatPillGrid').innerHTML = SEAT_NUMS.map(
+        (s) => `<button type="button" class="num-pill num ${state.selectedSeat === s ? 'selected' : ''}" data-seat="${s}">${s}</button>`
+      ).join('');
+
+      $('gradePillRow').querySelectorAll('.grade-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedGrade = Number(btn.dataset.grade);
+          saveProfile();
+          renderIdentityPills();
+          renderSummary();
+        });
+      });
+
+      $('classPillGrid').querySelectorAll('.num-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedClass = Number(btn.dataset.cls);
+          saveProfile();
+          renderIdentityPills();
+          renderSummary();
+        });
+      });
+
+      $('seatPillGrid').querySelectorAll('.num-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedSeat = Number(btn.dataset.seat);
+          saveProfile();
+          renderIdentityPills();
+          renderSummary();
+        });
+      });
+
+      $('selectedGradeText').textContent = state.selectedGrade ? `${state.selectedGrade} 年級` : '未選擇';
+      $('selectedClassText').textContent = state.selectedClass ? `${state.selectedClass} 班` : '未選擇';
+      $('selectedSeatText').textContent = state.selectedSeat ? `${state.selectedSeat} 號` : '未選擇';
+
+      const preview = $('identityPreview');
+      if (state.selectedGrade && state.selectedClass && state.selectedSeat) {
+        preview.textContent = `已選：${state.selectedGrade}年${state.selectedClass}班 ${state.selectedSeat}號`;
+        preview.classList.add('ready');
+      } else {
+        const missing = [];
+        if (!state.selectedGrade) missing.push('年級');
+        if (!state.selectedClass) missing.push('班級');
+        if (!state.selectedSeat) missing.push('座號');
+        preview.textContent = `請選擇：${missing.join('、')}`;
+        preview.classList.remove('ready');
+      }
     }
 
     // ============================================================
     // 資料讀取與送出
     // ============================================================
     async function fetchStudentData() {
-      $('portalLink').href = state.gasUrl ? `index.html?gas=${encodeURIComponent(state.gasUrl)}` : 'index.html';
-
       if (!state.gasUrl) {
         const db = getDemoDb();
         state.data = {
@@ -905,7 +1088,7 @@
     function renderAll() {
       if (!state.data) return;
       renderHeader();
-      renderClassInput();
+      renderIdentityPills();
       renderFixedOptions();
       renderCustomSugarIce();
       renderSummary();
@@ -949,23 +1132,6 @@
       $('studentNoteWrap').classList.toggle('hidden', !s.studentAllowNote);
     }
 
-    function renderClassInput() {
-      const list = state.data.settings.studentClassList || [];
-      const selectEl = $('studentClassSelect');
-      const inputEl = $('studentClassInput');
-
-      if (list.length > 0) {
-        const prev = selectEl.value || inputEl.value;
-        selectEl.innerHTML = `<option value="">請選擇班級</option>` + list.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-        if (prev && list.includes(prev)) selectEl.value = prev;
-        selectEl.classList.remove('hidden');
-        inputEl.classList.add('hidden');
-      } else {
-        selectEl.classList.add('hidden');
-        inputEl.classList.remove('hidden');
-      }
-    }
-
     function getTotalSelectedCups() {
       let sum = 0;
       state.selectedMap.forEach((q) => { sum += q; });
@@ -977,7 +1143,6 @@
       const s = state.data.settings;
       const grid = $('fixedOptionsGrid');
 
-      // Clean up unavailable selections
       const availIds = new Set(options.filter((o) => o.available !== false).map((o) => o.id));
       Array.from(state.selectedMap.keys()).forEach((id) => {
         if (!availIds.has(id)) state.selectedMap.delete(id);
@@ -1128,8 +1293,8 @@
     }
 
     function renderSummary() {
-      const options = state.data.studentMenu || [];
-      const s = state.data.settings;
+      const options = state.data?.studentMenu || [];
+      const s = state.data?.settings || { studentIsOpen: true };
       let totalCups = 0;
       let totalAmt = 0;
       const descParts = [];
@@ -1144,12 +1309,17 @@
         descParts.push(`${opt.name} (${opt.size}/${sugar}/${ice}) ×${qty}`);
       });
 
-      $('selectedSummaryText').textContent = descParts.length ? descParts.join('、') : '請先從上方點選想喝的固定飲品';
+      const idReady = Boolean(state.selectedGrade && state.selectedClass && state.selectedSeat);
+      const idPrefix = idReady ? `${formatClassName(state.selectedGrade, state.selectedClass)} ${state.selectedSeat}號 · ` : '';
+
+      $('selectedSummaryText').textContent = descParts.length
+        ? `${idPrefix}${descParts.join('、')}`
+        : '請先點選年級、班級、座號與想喝的固定飲品';
       $('totalCupsText').textContent = totalCups;
       $('totalPriceText').textContent = totalAmt;
 
       const btn = $('submitStudentBtn');
-      const canSubmit = totalCups > 0 && s.studentIsOpen && !state.submitting;
+      const canSubmit = totalCups > 0 && idReady && s.studentIsOpen && !state.submitting;
       btn.disabled = !canSubmit;
       btn.textContent = state.submitting ? '送出中…' : s.studentIsOpen ? '送出學生訂單' : '學生區已收單';
     }
@@ -1159,10 +1329,9 @@
       const totalAllCups = orders.reduce((s, o) => s + Number(o.qty || 1), 0);
       $('boardBadge').textContent = `${totalAllCups} 杯`;
 
-      const classes = ['全部'];
-      orders.forEach((o) => {
-        if (o.className && !classes.includes(o.className)) classes.push(o.className);
-      });
+      const classSet = new Set();
+      orders.forEach((o) => { if (o.className) classSet.add(o.className); });
+      const classes = ['全部', ...Array.from(classSet).sort(compareClassNames)];
       if (!classes.includes(state.boardClassFilter)) state.boardClassFilter = '全部';
       $('boardClassFilter').innerHTML = classes.map((c) => `<option value="${escapeHtml(c)}" ${c === state.boardClassFilter ? 'selected' : ''}>班級：${escapeHtml(c)}</option>`).join('');
 
@@ -1178,15 +1347,19 @@
         return;
       }
 
-      const sorted = [...filtered].reverse();
+      const sorted = [...filtered].sort((a, b) => {
+        const c = compareClassNames(a.className, b.className);
+        if (c !== 0) return c;
+        return (parseInt(a.seatNo, 10) || 999) - (parseInt(b.seatNo, 10) || 999);
+      });
+
       grid.innerHTML = sorted
         .map((o) => `
           <div class="order-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <div style="font-weight:700; font-size:14px;">
+              <div style="font-weight:700; font-size:15px;">
                 <span style="color:var(--brand);">${escapeHtml(o.className)}</span>
-                ${o.seatNo ? `<span class="num" style="margin:0 4px; color:var(--ink-secondary);">${escapeHtml(o.seatNo)}號</span>` : ''}
-                <span>${escapeHtml(o.orderer)}</span>
+                ${o.seatNo ? `<span class="num" style="margin-left:6px;">${escapeHtml(o.seatNo)} 號</span>` : ''}
               </div>
               <span class="paid-tag ${o.paid ? 'yes' : 'no'}">${o.paid ? '已繳費' : '未繳費'}</span>
             </div>
@@ -1216,17 +1389,8 @@
 
     async function handleSubmit() {
       if (state.submitting) return;
-      const className = getStudentClassValue();
-      const seatNo = $('studentSeatInput').value.trim();
-      const orderer = $('studentNameInput').value.trim();
-
-      if (!className) {
-        showToast('請選擇或填寫班級！', 'error');
-        return;
-      }
-      if (!orderer) {
-        showToast('請填寫學生姓名！', 'error');
-        $('studentNameInput').focus();
+      if (!state.selectedGrade || !state.selectedClass || !state.selectedSeat) {
+        showToast('請完整點選年級、班級與座號！', 'error');
         return;
       }
       if (state.selectedMap.size === 0) {
@@ -1234,7 +1398,11 @@
         return;
       }
 
-      saveProfile(className, seatNo, orderer);
+      const className = formatClassName(state.selectedGrade, state.selectedClass);
+      const seatNo = String(state.selectedSeat);
+      const orderer = `${className} ${seatNo}號`;
+
+      saveProfile();
       const s = state.data.settings;
       const note = s.studentAllowNote ? $('studentNoteInput').value.trim() : '';
       const items = [];
@@ -1254,7 +1422,7 @@
         await submitStudentOrder({ className, seatNo, orderer, items });
         state.selectedMap.clear();
         $('studentNoteInput').value = '';
-        showToast(`${className} ${orderer}，您的飲料已登記成功！`, 'success');
+        showToast(`${className} ${seatNo}號，您的飲料已登記成功！`, 'success');
         await fetchStudentData();
         switchTab('board');
       } catch (err) {
@@ -1284,8 +1452,9 @@
 
     (function init() {
       state.gasUrl = resolveGasUrl();
+      loadProfile();
       bindEvents();
-      fetchStudentData().then(loadProfile);
+      fetchStudentData();
     })();
   </script>
 </body>

@@ -35,7 +35,7 @@ const DEFAULT_SETTINGS = {
   storePhone: '02-2345-6789',
   deadline: '今日 14:30 收單',
   teacherAnnouncement: '老師您好！全菜單皆可自由客製甜度、冰塊與加料，送出後可於即時名單查看。',
-  studentAnnouncement: '同學請注意：請先填寫班級、座號與姓名，並從老師指定的固定品項中選擇喔！',
+  studentAnnouncement: '同學請注意：請先點選年級、班級與座號，再挑選老師指定的固定飲品送出喔！',
   teacherIsOpen: 'true',
   studentIsOpen: 'true',
   sweetnessOptions: '正常糖,少糖,半糖,微糖,二分糖,一分糖,無糖',
@@ -46,7 +46,7 @@ const DEFAULT_SETTINGS = {
   studentSweetnessOptions: '微糖,無糖',
   studentIceOptions: '微冰,去冰',
   studentAllowNote: 'false',
-  studentClassList: '三年一班,三年二班,三年三班',
+  studentClassList: '',
   adminPin: '1234',
 };
 
@@ -586,11 +586,12 @@ function handleSubmitStudentOrder_(payload) {
 
   const className = String(payload.className || '').trim();
   const seatNo = String(payload.seatNo || '').trim();
-  const orderer = String(payload.orderer || '').trim();
+  const rawOrderer = String(payload.orderer || '').trim();
+  const orderer = rawOrderer || (className + (seatNo ? ' ' + seatNo + '號' : ''));
   const items = payload.items || [];
 
-  if (!className) throw new Error('請選擇或填寫班級');
-  if (!orderer) throw new Error('請填寫學生姓名');
+  if (!className) throw new Error('請點選年級與班級');
+  if (!seatNo) throw new Error('請點選座號');
   if (!Array.isArray(items) || items.length === 0) throw new Error('請先選擇想喝的飲料');
 
   // 後端強制驗證學生固定品項與規則
