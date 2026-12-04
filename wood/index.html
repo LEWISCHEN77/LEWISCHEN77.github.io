@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>生活科技作業｜TT 馬達小方盒木板裁切圖（5mm 四邊 ＋ 3mm 上方）</title>
-  <meta name="description" content="生活科技作業：可容納 TT 馬達的小方盒木板裁切圖，四邊採用 5mm 木板（95×30 ×2 ＋ 85×30 ×2）、上方採用 3mm 木板（95×95 ×1），支援單張 A5 線路切割圖、5mm/3mm 分板雷切 SVG 匯出、1:1 列印與 3D 預覽。" />
+  <title>生活科技作業｜TT 馬達旋轉展示盤裁切圖（5mm 四邊 ＋ 3mm 上方置中）</title>
+  <meta name="description" content="生活科技作業：TT 馬達置於 95×95mm 正中央的旋轉展示盤木板裁切圖。四邊 5mm（95×30×2 ＋ 85×30×2）、上方 3mm（95×95×1，正中央 Ø8 軸孔＋M3 鎖孔），支援單張 A5 線路切割圖、5mm/3mm 分板雷切 SVG 與 3D 旋轉展示盤預覽。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -31,7 +31,6 @@
       --dim-blue: #225468;
       --warn-bg: #fdf2e3;
       --warn-ink: #8f4a16;
-      --motor-yellow: #eab308;
       --motor-stroke: #854d0e;
       --radius-lg: 16px;
       --radius-md: 10px;
@@ -43,13 +42,8 @@
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -64,13 +58,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input, select {
-      font-family: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; }
 
     /* Header */
     .topbar {
@@ -94,22 +83,11 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fffdf9;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--accent); color: #fffdf9;
+      display: grid; place-items: center; flex-shrink: 0;
       box-shadow: var(--shadow-sm);
     }
 
@@ -129,56 +107,26 @@
       font-family: var(--font-mono);
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--ink); font-size: 13px; font-weight: 600;
       transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
       white-space: nowrap;
     }
-
-    .btn:hover {
-      background: var(--surface-alt);
-      border-color: var(--ink-2);
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
+    .btn:hover { background: var(--surface-alt); border-color: var(--ink-2); }
+    .btn:active { transform: translateY(1px); }
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fffdf9;
+      background: var(--accent); border-color: var(--accent); color: #fffdf9;
       box-shadow: 0 2px 8px rgba(29, 84, 65, 0.2);
     }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12.5px;
-    }
-
-    /* Mode switcher strip */
+    /* Mode Bar */
     .mode-bar {
       max-width: 1340px;
       margin: 16px auto 0;
@@ -191,71 +139,27 @@
     }
 
     .mode-tabs {
-      display: inline-flex;
-      background: var(--bg-warm);
-      padding: 4px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      gap: 4px;
-      flex-wrap: wrap;
+      display: inline-flex; background: var(--bg-warm); padding: 4px;
+      border-radius: 11px; border: 1px solid var(--border); gap: 4px; flex-wrap: wrap;
     }
 
     .mode-tab {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.15s ease;
+      border: none; background: transparent; color: var(--ink-2);
+      font-size: 13.5px; font-weight: 700; padding: 8px 14px; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
     }
-
-    .mode-tab:hover {
-      color: var(--ink);
-    }
-
-    .mode-tab.active {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: var(--shadow-sm);
-    }
+    .mode-tab:hover { color: var(--ink); }
+    .mode-tab.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
 
     .mode-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      padding: 1px 6px; border-radius: 5px;
+      background: var(--accent-soft); color: var(--accent);
     }
 
-    .thickness-legend {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 12.5px;
-      color: var(--ink-2);
-      flex-wrap: wrap;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-    }
-
-    .swatch {
-      width: 14px;
-      height: 14px;
-      border-radius: 3px;
-      display: inline-block;
-    }
+    .thickness-legend { display: flex; align-items: center; gap: 14px; font-size: 12.5px; color: var(--ink-2); flex-wrap: wrap; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    .swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
 
     /* Main Workspace */
     .workspace {
@@ -269,12 +173,9 @@
     }
 
     @media (max-width: 1040px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
+      .workspace { grid-template-columns: 1fr; }
     }
 
-    /* Drafting Sheet Panel */
     .sheet-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -287,984 +188,259 @@
       padding: 12px 16px;
       background: var(--surface-alt);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
 
     .segmented {
-      display: inline-flex;
-      background: var(--bg-warm);
-      padding: 3px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      gap: 2px;
-      flex-wrap: wrap;
+      display: inline-flex; background: var(--bg-warm); padding: 3px;
+      border-radius: 9px; border: 1px solid var(--border); gap: 2px; flex-wrap: wrap;
     }
 
     .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 6px;
+      border: none; background: transparent; color: var(--ink-2);
+      font-size: 12.5px; font-weight: 600; padding: 6px 10px; border-radius: 6px;
       transition: all 0.15s ease;
     }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
 
-    .seg-btn:hover {
-      color: var(--ink);
-    }
-
-    .seg-btn.active {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .toolbar-right {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+    .toolbar-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
     .toggle-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 12px;
-      font-weight: 500;
-      user-select: none;
-      transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink-2);
+      font-size: 12px; font-weight: 500; user-select: none; transition: all 0.15s ease;
     }
-
-    .toggle-chip input {
-      accent-color: var(--accent);
-      margin: 0;
-    }
-
-    .toggle-chip.checked {
-      border-color: rgba(29, 84, 65, 0.45);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .toggle-chip input { accent-color: var(--accent); margin: 0; }
+    .toggle-chip.checked { border-color: rgba(29, 84, 65, 0.45); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
     .warning-banner {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      border-bottom: 1px solid #efd3ad;
-      font-size: 13px;
-      font-weight: 500;
+      display: none; align-items: center; gap: 10px;
+      padding: 10px 16px; background: var(--warn-bg); color: var(--warn-ink);
+      border-bottom: 1px solid #efd3ad; font-size: 13px; font-weight: 500;
     }
-
-    .warning-banner.show {
-      display: flex;
-    }
+    .warning-banner.show { display: flex; }
 
     .info-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 16px;
-      background: #f1f6f3;
-      color: #194535;
-      border-bottom: 1px solid #d2e4db;
-      font-size: 12.5px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 16px; background: #f1f6f3; color: #194535;
+      border-bottom: 1px solid #d2e4db; font-size: 12.5px; flex-wrap: wrap;
+    }
+    .info-banner.alert-mode {
+      background: #fef3c7; color: #92400e; border-bottom-color: #fde68a;
     }
 
-    /* SVG Stage */
+    /* Stage */
     .stage-wrap {
       position: relative;
       padding: 16px 14px 10px;
       background: #fdfbf6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      display: flex; flex-direction: column; align-items: center;
     }
 
     .stage-canvas-box {
-      width: 100%;
-      overflow: auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 430px;
-      padding: 6px;
+      width: 100%; overflow: auto;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 430px; padding: 6px;
     }
 
-    #cuttingSvg {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      transition: width 0.2s ease;
-    }
-
-    .piece-group {
-      cursor: pointer;
-    }
-
-    .piece-group:hover .piece-rect {
-      filter: brightness(0.96);
-    }
+    #cuttingSvg { display: block; max-width: 100%; height: auto; transition: width 0.2s ease; }
+    .piece-group { cursor: pointer; }
+    .piece-group:hover .piece-rect { filter: brightness(0.96); }
 
     .stage-footer-bar {
-      width: 100%;
-      margin-top: 8px;
-      padding-top: 10px;
+      width: 100%; margin-top: 8px; padding-top: 10px;
       border-top: 1px dashed var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 12px; color: var(--muted);
     }
 
-    .zoom-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
+    .zoom-controls { display: inline-flex; align-items: center; gap: 4px; }
     .zoom-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 14px;
-      display: grid;
-      place-items: center;
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-weight: 700; font-size: 14px;
+      display: grid; place-items: center;
     }
-
-    .zoom-label {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      min-width: 44px;
-      text-align: center;
-      color: var(--ink-2);
-    }
+    .zoom-label { font-family: var(--font-mono); font-size: 12px; min-width: 44px; text-align: center; color: var(--ink-2); }
 
     /* Engineering Strip */
     .engineering-strip {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
-      gap: 16px;
-      align-items: stretch;
+      border-top: 1px solid var(--border); background: var(--surface); padding: 16px;
+      display: grid; grid-template-columns: 1.08fr 1.12fr; gap: 16px; align-items: stretch;
     }
-
-    @media (max-width: 720px) {
-      .engineering-strip {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 720px) { .engineering-strip { grid-template-columns: 1fr; } }
 
     .sub-drawing {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      background: var(--surface-alt);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 12px 14px; background: var(--surface-alt);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
     }
-
-    .sub-drawing-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .sub-drawing-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
+    .sub-drawing-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .sub-drawing-title { font-size: 13px; font-weight: 700; color: var(--ink); }
     .sub-drawing-tag {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--wood5-stroke);
-      background: #f5ebd9;
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-weight: 600;
+      font-family: var(--font-mono); font-size: 11.5px; color: var(--wood5-stroke);
+      background: #f5ebd9; padding: 2px 7px; border-radius: 5px; font-weight: 600;
     }
 
     /* Title Block */
-    .title-block {
-      border: 1.5px solid var(--ink-2);
-      border-radius: 4px;
-      overflow: hidden;
-      background: #ffffff;
-      font-size: 12.5px;
-    }
-
-    .tb-row {
-      display: grid;
-      border-bottom: 1px solid var(--border-strong);
-    }
-
-    .tb-row:last-child {
-      border-bottom: none;
-    }
-
-    .tb-row.cols-2 {
-      grid-template-columns: 1.25fr 1fr;
-    }
-
-    .tb-row.cols-3 {
-      grid-template-columns: 1fr 1fr 1fr;
-    }
-
-    .tb-cell {
-      padding: 6px 9px;
-      border-right: 1px solid var(--border-strong);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .tb-cell:last-child {
-      border-right: none;
-    }
-
-    .tb-label {
-      font-size: 10.5px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      font-weight: 600;
-    }
-
-    .tb-input {
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 1px 2px;
-      width: 100%;
-      border-radius: 3px;
-      outline: none;
-    }
-
-    .tb-input:hover {
-      background: #f6f3eb;
-    }
-
-    .tb-input:focus {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .tb-static {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-    }
+    .title-block { border: 1.5px solid var(--ink-2); border-radius: 4px; overflow: hidden; background: #ffffff; font-size: 12.5px; }
+    .tb-row { display: grid; border-bottom: 1px solid var(--border-strong); }
+    .tb-row:last-child { border-bottom: none; }
+    .tb-row.cols-2 { grid-template-columns: 1.25fr 1fr; }
+    .tb-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .tb-cell { padding: 6px 9px; border-right: 1px solid var(--border-strong); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .tb-cell:last-child { border-right: none; }
+    .tb-label { font-size: 10.5px; color: var(--muted); letter-spacing: 0.04em; font-weight: 600; }
+    .tb-input { border: none; background: transparent; color: var(--ink); font-size: 13px; font-weight: 600; padding: 1px 2px; width: 100%; border-radius: 3px; outline: none; }
+    .tb-input:hover { background: #f6f3eb; }
+    .tb-input:focus { background: var(--accent-soft); color: var(--accent); }
+    .tb-static { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink); }
 
     /* Side Stack */
-    .side-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .side-stack { display: flex; flex-direction: column; gap: 16px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 16px 18px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .panel-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+    .panel-note { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      padding: 16px 18px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .kpi-value { margin-top: 2px; font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--ink); }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .panel-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .panel-note {
-      font-size: 12px;
-      color: var(--muted);
-      font-family: var(--font-mono);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .kpi {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-    }
-
-    .kpi-label {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .kpi-value {
-      margin-top: 2px;
-      font-family: var(--font-mono);
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .kpi-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .control-grid {
-      display: grid;
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-2);
-    }
-
-    .field-val {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--accent);
-    }
+    .control-grid { display: grid; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+    .field-val { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
 
     .select-control {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 500;
+      width: 100%; padding: 8px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--ink); font-size: 13px; font-weight: 500;
     }
 
-    .choice-pills {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .choice-pills.cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    .choice-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .choice-pills.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .pill-btn {
-      padding: 7px 5px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink-2);
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
-      line-height: 1.25;
+      padding: 7px 5px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--ink-2);
+      font-size: 12px; font-weight: 600; text-align: center; line-height: 1.25;
       transition: all 0.15s ease;
     }
-
-    .pill-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fffdf9;
-    }
-
-    .pill-btn small {
-      display: block;
-      font-size: 10px;
-      font-weight: 400;
-      opacity: 0.85;
-      margin-top: 2px;
-    }
+    .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fffdf9; }
+    .pill-btn small { display: block; font-size: 10px; font-weight: 400; opacity: 0.85; margin-top: 2px; }
 
     /* BOM Table */
-    .bom-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-
-    .bom-table th {
-      text-align: left;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      padding: 6px 6px;
-      border-bottom: 1.5px solid var(--border);
-    }
-
-    .bom-table td {
-      padding: 7px 6px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    .bom-table tbody tr {
-      cursor: pointer;
-    }
-
-    .bom-table tbody tr:hover {
-      background: var(--surface-alt);
-    }
-
-    .bom-table tbody tr.selected {
-      background: var(--accent-soft);
-    }
-
-    .bom-table tfoot td {
-      border-bottom: none;
-      border-top: 1.5px solid var(--border-strong);
-      font-weight: 700;
-      padding-top: 8px;
-    }
+    .bom-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .bom-table th { text-align: left; font-size: 11px; font-weight: 600; color: var(--muted); padding: 6px; border-bottom: 1.5px solid var(--border); }
+    .bom-table td { padding: 7px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .bom-table tbody tr { cursor: pointer; }
+    .bom-table tbody tr:hover { background: var(--surface-alt); }
+    .bom-table tbody tr.selected { background: var(--accent-soft); }
+    .bom-table tfoot td { border-bottom: none; border-top: 1.5px solid var(--border-strong); font-weight: 700; padding-top: 8px; }
 
     .part-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 26px;
-      height: 21px;
-      padding: 0 5px;
-      border-radius: 5px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 26px; height: 21px; padding: 0 5px; border-radius: 5px;
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
     }
-
-    .part-badge.t3 {
-      background: #e3eee9;
-      color: #164435;
-      border: 1px solid #a9cbbe;
-    }
-
-    .part-badge.t5 {
-      background: #f3dfbf;
-      color: #633a14;
-      border: 1px solid #d1a56c;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
+    .part-badge.t3 { background: #e3eee9; color: #164435; border: 1px solid #a9cbbe; }
+    .part-badge.t5 { background: #f3dfbf; color: #633a14; border: 1px solid #d1a56c; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
     .selected-detail {
-      margin-top: 10px;
-      padding: 9px 11px;
-      border-radius: var(--radius-md);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--ink-2);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      margin-top: 10px; padding: 9px 11px; border-radius: var(--radius-md);
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 12px; color: var(--ink-2);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     }
 
     /* 3D Preview */
     .iso-stage {
       background: linear-gradient(180deg, #faf7f0 0%, #f1ebe0 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 8px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-md); padding: 8px;
+      display: flex; justify-content: center; align-items: center;
     }
-
-    #isoSvg {
-      width: 100%;
-      max-width: 340px;
-      height: 230px;
-      display: block;
-    }
-
-    .iso-sliders {
-      margin-top: 10px;
-      display: grid;
-      gap: 9px;
-    }
-
-    .range-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--ink-2);
-    }
-
-    .range-row label {
-      min-width: 66px;
-      font-weight: 600;
-    }
-
-    .range-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-    }
-
-    .iso-caption {
-      margin: 10px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
+    #isoSvg { width: 100%; max-width: 340px; height: 240px; display: block; }
+    .iso-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .iso-sliders { margin-top: 10px; display: grid; gap: 9px; }
+    .range-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-2); }
+    .range-row label { min-width: 66px; font-weight: 600; }
+    .range-row input[type="range"] { flex: 1; accent-color: var(--accent); }
+    .iso-caption { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
 
     /* Steps */
-    .steps-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 8px;
-    }
-
-    .step-item {
-      display: grid;
-      grid-template-columns: 22px 1fr;
-      gap: 9px;
-      align-items: start;
-      font-size: 12.5px;
-      color: var(--ink-2);
-    }
-
+    .steps-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .step-item { display: grid; grid-template-columns: 22px 1fr; gap: 9px; align-items: start; font-size: 12.5px; color: var(--ink-2); }
     .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--cut-soft);
-      color: var(--cut-red);
-      border: 1px solid rgba(196, 50, 37, 0.28);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      margin-top: 1px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--cut-soft); color: var(--cut-red); border: 1px solid rgba(196, 50, 37, 0.28);
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      display: grid; place-items: center; margin-top: 1px;
     }
+    .tip-box { margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--accent-soft); color: #164032; font-size: 12px; line-height: 1.55; }
 
-    .tip-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--accent-soft);
-      color: #164032;
-      font-size: 12px;
-      line-height: 1.55;
-    }
-
-    /* Analysis & TT Motor Fit Section */
-    .analysis-wrap {
-      max-width: 1340px;
-      margin: 0 auto;
-      padding: 0 20px 56px;
-    }
-
-    .analysis-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      padding: 24px 26px;
-    }
-
+    /* Analysis Section */
+    .analysis-wrap { max-width: 1340px; margin: 0 auto; padding: 0 20px 56px; }
+    .analysis-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 24px 26px; }
     .analysis-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding-bottom: 15px;
-      border-bottom: 1.5px solid var(--border);
-      margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap;
+      padding-bottom: 15px; border-bottom: 1.5px solid var(--border); margin-bottom: 20px;
     }
+    .analysis-header h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(18px, 2.2vw, 22px); color: var(--ink); }
+    .analysis-header p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
 
-    .analysis-header h2 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(18px, 2.2vw, 22px);
-      color: var(--ink);
-    }
+    .diagram-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+    @media (max-width: 920px) { .diagram-trio { grid-template-columns: 1fr; } }
 
-    .analysis-header p {
-      margin: 4px 0 0;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
+    .diag-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .diag-box-title { font-size: 13.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .diag-badge { font-size: 11px; font-family: var(--font-mono); font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--cut-soft); color: var(--cut-red); }
+    .diag-badge.ok { background: var(--accent-soft); color: var(--accent); }
+    .diag-badge.warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .diag-box p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
 
-    .diagram-trio {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
+    .findings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    @media (max-width: 820px) { .findings-grid { grid-template-columns: 1fr; } }
+    .finding-item { background: #fcfaf5; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px 16px; }
+    .finding-item h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .finding-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); color: #fffdf9; font-family: var(--font-mono); font-size: 12px; font-weight: 700; flex-shrink: 0; }
+    .finding-item p, .finding-item ul { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+    .finding-item ul { padding-left: 18px; margin-top: 6px; }
 
-    @media (max-width: 920px) {
-      .diagram-trio {
-        grid-template-columns: 1fr;
-      }
-    }
+    .fix-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .fix-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+    .fix-table th { background: var(--surface-alt); color: var(--ink-2); font-weight: 700; text-align: left; padding: 10px 12px; border-bottom: 1.5px solid var(--border); white-space: nowrap; }
+    .fix-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--ink); vertical-align: top; }
+    .fix-table tbody tr:last-child td { border-bottom: none; }
 
-    .diag-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    /* Modal & Toast */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 28, 24, 0.5); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 390px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22); padding: 22px; text-align: center; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-head h2 { margin: 0; font-size: 17px; font-weight: 700; }
+    .icon-close { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink); font-size: 18px; line-height: 1; }
+    .qr-frame { display: inline-flex; padding: 14px; background: #ffffff; border: 1px solid var(--border); border-radius: 12px; margin: 4px auto 12px; }
+    .qr-url { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); background: var(--accent-soft); padding: 8px 10px; border-radius: 8px; word-break: break-all; margin-bottom: 14px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: center; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #fffdf9; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 120; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .diag-box-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .diag-badge {
-      font-size: 11px;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--cut-soft);
-      color: var(--cut-red);
-    }
-
-    .diag-badge.ok {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .diag-badge.warn {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-    }
-
-    .diag-box p {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--ink-2);
-      line-height: 1.55;
-    }
-
-    .findings-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 820px) {
-      .findings-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .finding-item {
-      background: #fcfaf5;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
-    }
-
-    .finding-item h3 {
-      margin: 0 0 6px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .finding-num {
-      display: inline-grid;
-      place-items: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #fffdf9;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .finding-item p, .finding-item ul {
-      margin: 0;
-      font-size: 13px;
-      color: var(--ink-2);
-      line-height: 1.65;
-    }
-
-    .finding-item ul {
-      padding-left: 18px;
-      margin-top: 6px;
-    }
-
-    .fix-table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
-
-    .fix-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      background: #ffffff;
-    }
-
-    .fix-table th {
-      background: var(--surface-alt);
-      color: var(--ink-2);
-      font-weight: 700;
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1.5px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .fix-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      color: var(--ink);
-      vertical-align: top;
-    }
-
-    .fix-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* QR Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 28, 24, 0.5);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
-      padding: 22px;
-      text-align: center;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .modal-head h2 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .icon-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .qr-frame {
-      display: inline-flex;
-      padding: 14px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin: 4px auto 12px;
-    }
-
-    .qr-url {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 8px 10px;
-      border-radius: 8px;
-      word-break: break-all;
-      margin-bottom: 14px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--ink);
-      color: #fffdf9;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 120;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* 1:1 Print Layer */
-    #printSheet {
-      display: none;
-    }
-
+    #printSheet { display: none; }
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 8mm;
-      }
-
-      body {
-        background: #ffffff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      .topbar, .mode-bar, .workspace, .analysis-wrap, .modal-backdrop, .toast {
-        display: none !important;
-      }
-
-      #printSheet {
-        display: block !important;
-        width: 100%;
-        color: #000000;
-      }
-
-      .print-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        border-bottom: 1.5px solid #222;
-        padding-bottom: 3mm;
-        margin-bottom: 4mm;
-      }
-
-      .print-title {
-        font-family: var(--font-serif);
-        font-size: 14pt;
-        font-weight: 700;
-        margin: 0;
-      }
-
-      .print-meta {
-        font-size: 8.8pt;
-        font-family: var(--font-mono);
-        color: #333;
-      }
-
-      .print-svg-host {
-        display: flex;
-        justify-content: center;
-        margin: 2mm 0 4mm;
-      }
-
-      .print-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-top: 1px solid #888;
-        padding-top: 3mm;
-        font-size: 8.5pt;
-        color: #222;
-      }
+      @page { size: A4 portrait; margin: 8mm; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .topbar, .mode-bar, .workspace, .analysis-wrap, .modal-backdrop, .toast { display: none !important; }
+      #printSheet { display: block !important; width: 100%; color: #000000; }
+      .print-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5px solid #222; padding-bottom: 3mm; margin-bottom: 4mm; }
+      .print-title { font-family: var(--font-serif); font-size: 14pt; font-weight: 700; margin: 0; }
+      .print-meta { font-size: 8.8pt; font-family: var(--font-mono); color: #333; }
+      .print-svg-host { display: flex; justify-content: center; margin: 2mm 0 4mm; }
+      .print-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #888; padding-top: 3mm; font-size: 8.5pt; color: #222; }
     }
   </style>
 </head>
@@ -1274,31 +450,31 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="12" y1="12" x2="12" y2="21"></line>
+            <circle cx="12" cy="12" r="8"></circle>
+            <circle cx="12" cy="12" r="2.2"></circle>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2"></path>
           </svg>
         </div>
         <div class="brand-text">
-          <h1 id="headerTitle">生活科技作業｜TT 馬達小方盒裁切圖</h1>
-          <p id="headerSub" class="brand-sub">四邊 5mm（95×30 ×2 ＋ 85×30 ×2）＋ 上方 3mm（95×95 ×1）｜ 內徑 85×85×30 mm</p>
+          <h1 id="headerTitle">生活科技作業｜TT 馬達旋轉展示盤裁切圖</h1>
+          <p id="headerSub" class="brand-sub">軸心置中 (47.5, 47.5) ｜ 上方 3mm（穿軸剩 5.5mm）＋ 四邊 5mm（內徑 85×85×30 mm）</p>
         </div>
       </div>
 
       <div class="top-actions">
-        <button id="btnPrint" class="btn btn-primary" type="button" title="以真實 1:1 毫米尺寸列印於 A5 / A4 紙張">
+        <button id="btnPrint" class="btn btn-primary" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
           列印 1:1 圖紙
         </button>
-        <button id="btnSvg" class="btn" type="button" title="下載真實 mm 單位向量 SVG（可用於雷射切割）">
+        <button id="btnSvg" class="btn" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           下載雷切 SVG
         </button>
-        <button id="btnPng" class="btn" type="button" title="下載高解析度 PNG 圖片">
+        <button id="btnPng" class="btn" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
           下載 PNG
         </button>
-        <button id="btnQr" class="btn" type="button" title="顯示此頁連結與 QR Code">
+        <button id="btnQr" class="btn" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3z"></path><path d="M20 14v3h-3"></path><path d="M14 20h7"></path></svg>
           QR Code
         </button>
@@ -1309,9 +485,9 @@
   <!-- Project Mode Bar -->
   <div class="mode-bar">
     <div class="mode-tabs" role="tablist" aria-label="設計版本切換">
-      <button class="mode-tab active" type="button" data-mode="ttbox" role="tab" aria-selected="true">
-        TT 馬達專用盒（四邊 5mm ＋ 上方 3mm）
-        <span class="mode-tag">修正版</span>
+      <button class="mode-tab active" type="button" data-mode="turntable" role="tab" aria-selected="true">
+        旋轉展示盤（TT 馬達置中・5mm 四邊＋3mm 上方）
+        <span class="mode-tag">最新</span>
       </button>
       <button class="mode-tab" type="button" data-mode="orig3mm" role="tab" aria-selected="false">
         原始規格（全 3mm：95×95 ＋ 95×30 ×4）
@@ -1319,9 +495,9 @@
     </div>
 
     <div class="thickness-legend" id="thicknessLegend">
-      <span class="legend-item"><span class="swatch" style="background:var(--wood5-fill);border:1.5px solid var(--wood5-stroke);"></span> 5 mm 木板（四邊側板）</span>
-      <span class="legend-item"><span class="swatch" style="background:var(--wood3-fill);border:1.5px solid var(--wood3-stroke);"></span> 3 mm 木板（上方頂板）</span>
-      <span class="legend-item"><span class="swatch" style="background:#fef08a;border:1.5px solid var(--motor-stroke);"></span> TT 馬達空間參考</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--wood5-fill);border:1.5px solid var(--wood5-stroke);"></span> 5 mm 四邊側板</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--wood3-fill);border:1.5px solid var(--wood3-stroke);"></span> 3 mm 上方頂板（中心開軸孔）</span>
+      <span class="legend-item"><span class="swatch" style="background:#fef08a;border:1.5px solid var(--motor-stroke);"></span> 置中 TT 馬達投影</span>
     </div>
   </div>
 
@@ -1337,7 +513,7 @@
             <button class="seg-btn" type="button" data-style="blueprint">工程線稿</button>
           </div>
           <label class="toggle-chip checked" id="chipHoles">
-            <input type="checkbox" id="chkHoles" checked /> TT 馬達孔位
+            <input type="checkbox" id="chkHoles" checked /> 中心軸孔＆馬達投影
           </label>
           <label class="toggle-chip checked" id="chipDims">
             <input type="checkbox" id="chkDims" checked /> 尺寸標註
@@ -1351,9 +527,7 @@
         </div>
       </div>
 
-      <div id="splitNotice" class="info-banner">
-        <span><strong>分板提醒：</strong>四邊側板為 <strong>5 mm</strong>、上方頂板為 <strong>3 mm</strong>，實際雷切或鋸切時需分成兩片不同厚度的木板施工；上方可一鍵切換「僅 5mm 側板」或「僅 3mm 上板」獨立匯出 SVG！</span>
-      </div>
+      <div id="motorNotice" class="info-banner"></div>
 
       <div id="overflowWarning" class="warning-banner" role="alert">
         <span>⚠</span>
@@ -1362,11 +536,11 @@
 
       <div class="stage-wrap">
         <div class="stage-canvas-box">
-          <svg id="cuttingSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="木板裁切圖"></svg>
+          <svg id="cuttingSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="旋轉展示盤木板裁切圖"></svg>
         </div>
 
         <div class="stage-footer-bar">
-          <span>點選圖面上任一片木板可高亮並檢視座標與開孔位置 · 單位：公釐 (mm)</span>
+          <span>點選圖面零件可高亮檢視座標與孔位 · 上板正中央軸孔 (47.5, 47.5) mm</span>
           <div class="zoom-controls" aria-label="縮放控制">
             <button id="zoomOut" class="zoom-btn" type="button" aria-label="縮小">−</button>
             <span id="zoomLabel" class="zoom-label">100%</span>
@@ -1376,21 +550,21 @@
         </div>
       </div>
 
-      <!-- Bottom Engineering Strip: Dual Thickness Profile + Title Block -->
+      <!-- Bottom Engineering Strip: Turntable Vertical Section + Editable Title Block -->
       <div class="engineering-strip">
         <div class="sub-drawing">
           <div class="sub-drawing-head">
-            <span class="sub-drawing-title">盒體側視剖面圖（Side Cross-Section）</span>
-            <span class="sub-drawing-tag" id="profileBadge">四邊 5mm ＋ 上方 3mm</span>
+            <span class="sub-drawing-title">旋轉展示盤剖面圖（Vertical Section）</span>
+            <span class="sub-drawing-tag" id="profileBadge">3mm 上板穿軸剩 5.5mm ✓</span>
           </div>
-          <svg id="profileSvg" viewBox="0 0 340 104" width="100%" height="104" xmlns="http://www.w3.org/2000/svg" aria-label="側視剖面圖與 TT 馬達高度對照"></svg>
+          <svg id="profileSvg" viewBox="0 0 340 112" width="100%" height="112" xmlns="http://www.w3.org/2000/svg" aria-label="旋轉展示盤垂直剖面圖"></svg>
         </div>
 
-        <div class="title-block" aria-label="工程圖作業標題欄（可點擊編輯）">
+        <div class="title-block" aria-label="工程圖作業標題欄">
           <div class="tb-row cols-2">
             <div class="tb-cell">
               <span class="tb-label">作業名稱 TITLE</span>
-              <input id="tbTitle" class="tb-input" type="text" value="生活科技｜TT 馬達小方盒裁切圖" />
+              <input id="tbTitle" class="tb-input" type="text" value="生活科技｜TT 馬達旋轉展示盤裁切圖" />
             </div>
             <div class="tb-cell">
               <span class="tb-label">日期 DATE</span>
@@ -1429,29 +603,41 @@
       </div>
     </section>
 
-    <!-- Right Column: Controls, BOM, 3D Preview, Steps -->
+    <!-- Right Column -->
     <aside class="side-stack">
-      <!-- Material & Kerf Settings -->
-      <section class="panel" aria-label="木板與鋸路參數">
+      <!-- TT Motor Mounting Option & Board Settings -->
+      <section class="panel" aria-label="馬達型式與板材參數">
         <div class="panel-head">
-          <h2 class="panel-title">板材與裁切參數</h2>
+          <h2 class="panel-title">馬達置中方案與板材設定</h2>
           <span class="panel-note" id="minSizeBadge">最小 135×195 mm</span>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi">
-            <div class="kpi-label">盒內淨空（可放 TT 馬達）</div>
-            <div class="kpi-value" id="kpiCavity">85 × 85 × 30</div>
-            <div class="kpi-sub" id="kpiCavitySub">TT 馬達 70×23×19 mm ✓</div>
+            <div class="kpi-label">3mm 上板穿軸餘長</div>
+            <div class="kpi-value" id="kpiShaft">5.5 mm ✓</div>
+            <div class="kpi-sub">TT 軸 8.5 − 3mm 上板</div>
           </div>
           <div class="kpi">
-            <div class="kpi-label">板材利用率 / 總面積</div>
-            <div class="kpi-value" id="kpiUsage">63.8%</div>
-            <div class="kpi-sub" id="kpiBoardDim">板材 148 × 210 mm</div>
+            <div class="kpi-label">中心到內牆距離</div>
+            <div class="kpi-value" id="kpiHalf">42.5 mm</div>
+            <div class="kpi-sub" id="kpiFitStatus">L 型馬達 34mm 可藏入 ✓</div>
           </div>
         </div>
 
         <div class="control-grid">
+          <div class="field" id="motorTypeField">
+            <div class="field-row">
+              <span>TT 馬達型式（軸鎖在 47.5, 47.5）</span>
+              <span class="field-val" id="motorTypeVal">L 型免開側槽</span>
+            </div>
+            <div class="choice-pills cols-3" role="group" aria-label="TT 馬達型式">
+              <button class="pill-btn active" type="button" data-motor="ltype">L 型 TT<small>尾 34mm ✓ 完美</small></button>
+              <button class="pill-btn" type="button" data-motor="straight0">直型 0°<small>側牆開尾槽</small></button>
+              <button class="pill-btn" type="button" data-motor="straight45">直型 45°<small>角落差 2.8mm</small></button>
+            </div>
+          </div>
+
           <div class="field">
             <div class="field-row">
               <label for="stockSelect">紙張／原料木板規格</label>
@@ -1462,7 +648,6 @@
               <option value="a5l">A5 橫式紙張／木板（210 × 148 mm）</option>
               <option value="fit">最小所需木板（自動貼合）</option>
               <option value="a4p">A4 直式圖紙／木板（210 × 297 mm）</option>
-              <option value="a4l">A4 橫式圖紙／木板（297 × 210 mm）</option>
               <option value="300x200">市售合板（300 × 200 mm）</option>
             </select>
           </div>
@@ -1494,18 +679,18 @@
         </div>
       </section>
 
-      <!-- BOM Parts List -->
+      <!-- BOM Table -->
       <section class="panel" aria-label="零件規格明細表">
         <div class="panel-head">
           <h2 class="panel-title">零件規格明細表（BOM）</h2>
-          <span class="panel-note" id="bomCount">共 5 片</span>
+          <span class="panel-note" id="bomCount">顯示 5 片</span>
         </div>
 
         <table class="bom-table">
           <thead>
             <tr>
               <th>編號</th>
-              <th>名稱與用途</th>
+              <th>名稱與孔位</th>
               <th>板厚</th>
               <th>尺寸 (mm)</th>
             </tr>
@@ -1521,26 +706,26 @@
         </table>
 
         <div id="selectedDetail" class="selected-detail">
-          <span>點選上方表格或圖紙零件，可高亮檢視該片座標與孔位。</span>
+          <span>點選表格或圖紙任一片木板，可高亮檢視座標與孔位。</span>
         </div>
       </section>
 
-      <!-- Interactive 3D Isometric Preview with TT Motor inside -->
-      <section class="panel" aria-label="3D 小方盒與 TT 馬達組裝預覽">
+      <!-- Interactive 3D Rotating Display Turntable Preview -->
+      <section class="panel" aria-label="3D 旋轉展示盤立體預覽">
         <div class="panel-head">
-          <h2 class="panel-title">3D 小方盒 ＋ TT 馬達預覽</h2>
-          <span class="panel-note" id="isoNote">外徑 95×95×33 mm</span>
+          <h2 class="panel-title">3D 旋轉展示盤預覽</h2>
+          <button id="btnSpin" class="btn btn-sm" type="button">▶ 試轉展示盤</button>
         </div>
 
         <div class="iso-stage">
-          <svg id="isoSvg" viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg" aria-label="TT 馬達小方盒 3D 立體組裝預覽"></svg>
+          <svg id="isoSvg" viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg" aria-label="TT 馬達置中旋轉展示盤 3D 預覽"></svg>
         </div>
 
         <div class="iso-sliders">
           <div class="range-row">
             <label for="explodeRange">組裝狀態</label>
-            <input id="explodeRange" type="range" min="0" max="100" value="58" />
-            <span id="explodeLabel" class="mono" style="min-width:54px;text-align:right;font-size:12px;">展開 42%</span>
+            <input id="explodeRange" type="range" min="0" max="100" value="55" />
+            <span id="explodeLabel" class="mono" style="min-width:54px;text-align:right;font-size:12px;">展開 45%</span>
           </div>
           <div class="range-row">
             <label for="yawRange">觀察視角</label>
@@ -1549,198 +734,158 @@
           </div>
         </div>
         <p class="iso-caption" id="isoCaption">
-          黃色為標準 <strong>TT 直流減速馬達（70×23×19 mm）</strong>。四邊改用 <strong>5 mm 木板</strong>（前後 95×30、左右 85×30）並蓋上 <strong>3 mm 頂板（95×95）</strong>，盒內淨空達 <strong>85×85×30 mm</strong>，可輕鬆容納馬達與走線。
+          TT 馬達平貼鎖在 <strong>3 mm 上板正中央</strong>，輸出軸垂直往上穿出 <strong>5.5 mm</strong> 驅動上方圓盤旋轉；四邊採 <strong>5 mm 木板</strong> 形成穩固低重心底座。
         </p>
       </section>
 
-      <!-- Cutting Steps -->
-      <section class="panel" aria-label="建議裁切步驟">
+      <!-- Steps -->
+      <section class="panel" aria-label="建議裁切與組裝步驟">
         <div class="panel-head">
-          <h2 class="panel-title">建議裁切步驟</h2>
-          <span class="panel-note" id="cutTotalLen">總切長 —</span>
+          <h2 class="panel-title">裁切與組裝步驟</h2>
+          <span class="panel-note" id="cutTotalLen">總周長 —</span>
         </div>
         <ol id="stepsList" class="steps-list"></ol>
         <div class="tip-box" id="tipBox">
-          <strong>5mm 側板實作提醒：</strong>TT 馬達單側輸出軸伸出僅約 <strong>8.5 mm</strong>，穿過 5 mm 木板後只剩約 <strong>3.5 mm</strong> 可插車輪；若要外接輪子，建議在側板開「輪轂避讓槽」或加裝聯軸器，避免輪子卡到木板！
+          <strong>展示盤轉動順暢秘訣：</strong>3mm 上板的中心軸孔請鑽 <strong>Ø8 mm</strong>（比 TT 軸 Ø5.4mm 大一圈），避免馬達軸旋轉時摩擦木板產生異音；展示盤圓盤底面和 3mm 上板之間也建議留 <strong>1～2 mm</strong> 間隙！
         </div>
       </section>
     </aside>
   </main>
 
-  <!-- Engineering Analysis Section (TT Motor 5mm+3mm Box & Original Problem Comparison) -->
-  <section class="analysis-wrap" aria-label="TT 馬達小方盒工程設計與問題分析">
+  <!-- Critical Engineering Findings Section for Centered TT Motor Turntable -->
+  <section class="analysis-wrap" aria-label="TT 馬達置於 95x95 正中央的關鍵問題與發現">
     <div class="analysis-card">
       <div class="analysis-header">
         <div>
-          <h2>TT 馬達小方盒設計解析（四邊 5mm ＋ 上方 3mm）與實作注意事項</h2>
-          <p>將原本全 3mm 方案升級為「四邊 5mm 強化側板 ＋ 上方 3mm 輕量頂板」，並納入 TT 直流減速馬達實尺寸檢核</p>
+          <h2>旋轉展示盤工程檢核：TT 馬達放 95×95 正中央會發現什麼？</h2>
+          <p>將 TT 馬達輸出軸精準置中於 (47.5, 47.5) mm（3mm 上板）並搭配 5mm 四邊底座（內徑 85×85×30 mm）的關鍵幾何發現</p>
         </div>
-        <span class="sub-drawing-tag">外徑 95×95×33 mm ｜ 內徑 85×85×30 mm</span>
+        <span class="sub-drawing-tag">中心到內牆 = 42.5 mm ｜ 軸穿出 3mm 板 = 5.5 mm</span>
       </div>
 
-      <!-- Visual Comparison Trio -->
       <div class="diagram-trio">
-        <!-- Card 1: Top-down TT motor inside 85x85 cavity -->
+        <!-- Diagram 1: Straight TT collision at 0° -->
         <div class="diag-box">
           <div class="diag-box-title">
-            <span>圖 1｜盒內俯視配置（含 5mm 牆厚）</span>
-            <span class="diag-badge ok">空間充裕 ✓</span>
+            <span>發現 1｜直型 TT 置中會撞牆！</span>
+            <span class="diag-badge">超牆 11.5 mm</span>
           </div>
-          <svg viewBox="0 0 280 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" aria-label="TT 馬達放入 85x85mm 盒內俯視圖">
+          <svg viewBox="0 0 280 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" aria-label="直型 TT 馬達置中撞到 5mm 內牆示意圖">
             <rect width="280" height="165" rx="6" fill="#ffffff" />
-            <!-- Outer 95x95 walls (scaled 1.25x -> 118.75px, 5mm -> 6.25px) -->
-            <rect x="74" y="24" width="119" height="119" fill="#f9f5eb" stroke="#6b421c" stroke-width="1" />
-            <!-- Front/Back 95x5 walls -->
-            <rect x="74" y="24" width="119" height="7" fill="#ddb885" stroke="#6b421c" stroke-width="1" />
-            <rect x="74" y="136" width="119" height="7" fill="#ddb885" stroke="#6b421c" stroke-width="1" />
-            <!-- Left/Right 85x5 walls -->
-            <rect x="74" y="31" width="7" height="105" fill="#cfa46a" stroke="#6b421c" stroke-width="1" />
-            <rect x="186" y="31" width="7" height="105" fill="#cfa46a" stroke="#6b421c" stroke-width="1" />
-            <!-- TT Motor body (65x19 -> 81x24 px) inside near front wall -->
-            <rect x="90" y="34" width="81" height="24" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="1.2" />
-            <rect x="148" y="37" width="23" height="18" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="0.9" />
-            <!-- Output shaft protruding through front 5mm wall! -->
-            <rect x="102" y="17" width="7" height="17" rx="1" fill="#ffffff" stroke="#374151" stroke-width="1" />
-            <rect x="102" y="58" width="7" height="11" rx="1" fill="#ffffff" stroke="#374151" stroke-width="1" />
-            <!-- Labels -->
-            <text x="133" y="15" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1d5441">外徑 95 mm（內淨寬 85 mm）</text>
-            <text x="131" y="50" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="8.5" font-weight="700" fill="#713f12">TT 馬達 70×19</text>
-            <text x="133" y="102" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9" fill="#43504a">剩餘空間可放電池／走線</text>
-            <text x="133" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#1d5441">或並排 2 顆 TT 馬達</text>
-            <text x="10" y="30" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#6b421c">牆厚 5mm</text>
-            <line x1="56" y1="27" x2="74" y2="27" stroke="#6b421c" stroke-width="0.8" />
-            <text x="200" y="24" font-family="Noto Sans TC, sans-serif" font-size="8.5" font-weight="700" fill="#c43225">軸穿出僅剩</text>
-            <text x="200" y="36" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#c43225">~3.5 mm！</text>
-            <line x1="110" y1="20" x2="198" y2="20" stroke="#c43225" stroke-width="0.8" stroke-dasharray="2 2" />
+            <!-- 95x95 outer box centered at (125, 84) -> scale 1.2 -> 114px -->
+            <rect x="68" y="27" width="114" height="114" fill="#f9f5eb" stroke="#6b421c" stroke-width="1" />
+            <rect x="68" y="27" width="114" height="6" fill="#ddb885" stroke="#6b421c" stroke-width="0.9" />
+            <rect x="68" y="135" width="114" height="6" fill="#ddb885" stroke="#6b421c" stroke-width="0.9" />
+            <rect x="68" y="33" width="6" height="102" fill="#cfa46a" stroke="#6b421c" stroke-width="0.9" />
+            <rect x="176" y="33" width="6" height="102" fill="#cfa46a" stroke="#6b421c" stroke-width="0.9" />
+            <!-- Center crosshair (125, 84) -->
+            <line x1="125" y1="33" x2="125" y2="135" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2 2" />
+            <line x1="74" y1="84" x2="176" y2="84" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2 2" />
+            <!-- Straight TT motor centered at shaft (125, 84): nose -11 (-13px), gearbox +34 (+41px), dc +54 (+65px) -->
+            <rect x="112" y="70.5" width="54" height="27" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="1.1" />
+            <rect x="166" y="72" width="24" height="24" rx="2" fill="#ef4444" fill-opacity="0.35" stroke="#c43225" stroke-width="1.2" />
+            <circle cx="125" cy="84" r="4.5" fill="#ffffff" stroke="#c43225" stroke-width="1.2" />
+            <text x="125" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1d5441">中心到內牆僅 42.5 mm</text>
+            <text x="200" y="78" font-family="Noto Sans TC, sans-serif" font-size="9" font-weight="700" fill="#c43225">直型馬達尾端</text>
+            <text x="200" y="91" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#c43225">54 &gt; 42.5 mm</text>
+            <text x="200" y="104" font-family="Noto Sans TC, sans-serif" font-size="8.5" fill="#c43225">需開側牆穿槽！</text>
           </svg>
-          <p>內徑為 <strong>95 − 5×2 = 85 mm</strong>（85×85×30 mm），標準 TT 馬達（70×23×19 mm）可完整放入，尾端還留有 13～15 mm 焊點與排線空間。</p>
+          <p>常見的「直型 TT 馬達」從軸心到尾端長達 <strong>54 mm</strong>（含焊點 59 mm），但 95×95 盒內半寬只有 <strong>42.5 mm</strong>：正放會超牆 <strong>11.5 mm</strong>，連 45° 斜放也會卡到角落 <strong>2.8 mm</strong>！</p>
         </div>
 
-        <!-- Card 2: 5mm wall vs TT motor shaft length warning -->
+        <!-- Diagram 2: L-Type TT motor fits cleanly inside! -->
         <div class="diag-box">
           <div class="diag-box-title">
-            <span>圖 2｜5mm 側板的軸長關鍵問題</span>
-            <span class="diag-badge warn">注意軸長</span>
+            <span>發現 2｜改用「L 型 TT 馬達」完美藏入</span>
+            <span class="diag-badge ok">餘裕 8.5 mm ✓</span>
           </div>
-          <svg viewBox="0 0 280 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" aria-label="TT 馬達軸穿過 5mm 側板剩餘長度示意圖">
+          <svg viewBox="0 0 280 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" aria-label="L 型 TT 馬達置中完美放入 85x85 盒內示意圖">
             <rect width="280" height="165" rx="6" fill="#ffffff" />
-            <!-- TT Motor cross section on left -->
-            <rect x="26" y="42" width="76" height="84" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="1.3" />
-            <text x="64" y="81" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="10" font-weight="700" fill="#713f12">TT 馬達</text>
-            <text x="64" y="95" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#713f12">寬 19 mm</text>
-            <!-- 5mm Wood Side Wall -->
-            <rect x="106" y="24" width="32" height="122" fill="#ddb885" stroke="#6b421c" stroke-width="1.3" />
-            <text x="122" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#6b421c">5 mm</text>
-            <!-- Shaft opening cutout -->
-            <rect x="106" y="72" width="32" height="24" fill="#ffffff" stroke="#c43225" stroke-width="1" stroke-dasharray="3 2" />
-            <!-- White output shaft (total ~8.5mm -> 55px) -->
-            <rect x="102" y="78" width="58" height="12" rx="1.5" fill="#f8fafc" stroke="#1f2937" stroke-width="1.2" />
-            <!-- Dimension callouts -->
-            <line x1="106" y1="62" x2="138" y2="62" stroke="#6b421c" stroke-width="1" />
-            <text x="122" y="57" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#6b421c">板厚 5mm</text>
-            <line x1="138" y1="62" x2="160" y2="62" stroke="#c43225" stroke-width="1.2" />
-            <text x="152" y="57" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c43225">剩 3.5mm</text>
-            <!-- Total shaft 8.5mm below -->
-            <line x1="102" y1="106" x2="160" y2="106" stroke="#225468" stroke-width="1" />
-            <text x="131" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#225468">總軸伸出 ≈ 8.5 mm</text>
-            <!-- Wheel hint on right -->
-            <rect x="172" y="44" width="22" height="80" rx="4" fill="#e5e7eb" stroke="#6b7280" stroke-width="1" stroke-dasharray="3 2" />
-            <text x="234" y="78" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9" font-weight="700" fill="#43504a">外接車輪／轉盤</text>
-            <text x="234" y="92" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="8.5" fill="#c43225">咬合較淺易脫落</text>
+            <rect x="83" y="27" width="114" height="114" fill="#f9f5eb" stroke="#6b421c" stroke-width="1" />
+            <rect x="83" y="27" width="114" height="6" fill="#ddb885" stroke="#6b421c" stroke-width="0.9" />
+            <rect x="83" y="135" width="114" height="6" fill="#ddb885" stroke="#6b421c" stroke-width="0.9" />
+            <rect x="83" y="33" width="6" height="102" fill="#cfa46a" stroke="#6b421c" stroke-width="0.9" />
+            <rect x="191" y="33" width="6" height="102" fill="#cfa46a" stroke="#6b421c" stroke-width="0.9" />
+            <!-- Center crosshair (140, 84) -->
+            <line x1="140" y1="33" x2="140" y2="135" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2 2" />
+            <line x1="89" y1="84" x2="191" y2="84" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2 2" />
+            <!-- L-type TT gearbox (-11..+34 -> -13..+41px) + side DC motor (+14..+34, +11..+31 -> +17..+41, +13..+37) -->
+            <rect x="127" y="70.5" width="54" height="27" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="1.1" />
+            <rect x="157" y="97.5" width="24" height="24" rx="2" fill="#e5e7eb" stroke="#475569" stroke-width="1" />
+            <circle cx="140" cy="84" r="4.5" fill="#ffffff" stroke="#1d5441" stroke-width="1.2" />
+            <text x="140" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1d5441">L 型馬達：右 34mm · 下 31.3mm ≤ 42.5mm</text>
+            <text x="140" y="55" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9" font-weight="700" fill="#1d5441">不改 95×95、不撞牆 ✓</text>
           </svg>
-          <p>改用 5mm 側板後結構更堅固，但 TT 馬達單側軸僅長約 <strong>8.5 mm</strong>，穿出 5mm 板後只剩 <strong>3.5 mm</strong>；若要裝輪子需加大避讓孔或使用聯軸器。</p>
+          <p><strong>L 型（90° 轉角型）TT 馬達</strong>的馬達尾端折向側面，距軸心最遠僅 <strong>34 mm</strong>（≤ 42.5 mm），四面牆完全不必挖洞就能把整顆馬達藏在正中央！</p>
         </div>
 
-        <!-- Card 3: 5mm walls + 3mm top lid vertical section -->
+        <!-- Diagram 3: Why 3mm top plate + 5mm walls is ideal for turntable -->
         <div class="diag-box">
           <div class="diag-box-title">
-            <span>圖 3｜上下結構（3mm 上蓋 ＋ 5mm 四邊）</span>
-            <span class="diag-badge ok">總高 33 mm</span>
+            <span>發現 3｜上方改 3mm 的絕妙好處</span>
+            <span class="diag-badge ok">軸長剛好 ✓</span>
           </div>
-          <svg viewBox="0 0 280 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" aria-label="3mm 頂板與 5mm 側板組合剖面圖">
+          <svg viewBox="0 0 280 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" aria-label="上方 3mm 頂板穿軸 5.5mm 驅動旋轉展示盤剖面圖">
             <rect width="280" height="165" rx="6" fill="#ffffff" />
-            <!-- 3mm Top Lid (95 wide) -->
-            <rect x="52" y="34" width="152" height="10" fill="#f0e1c6" stroke="#1d5441" stroke-width="1.3" />
-            <!-- Left & Right 5mm Walls (30 tall) -->
-            <rect x="52" y="44" width="14" height="86" fill="#ddb885" stroke="#6b421c" stroke-width="1.3" />
-            <rect x="190" y="44" width="14" height="86" fill="#ddb885" stroke="#6b421c" stroke-width="1.3" />
-            <!-- TT Motor standing inside (23mm tall -> 66px) -->
-            <rect x="82" y="64" width="92" height="62" rx="3" fill="#facc15" stroke="#854d0e" stroke-width="1.2" />
-            <text x="128" y="93" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9.5" font-weight="700" fill="#713f12">TT 馬達高 23mm</text>
-            <text x="128" y="107" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#1d5441">上方餘裕 7 mm ✓</text>
+            <!-- Rotating Display Disc on top -->
+            <rect x="52" y="24" width="144" height="9" rx="3" fill="#e6f0ec" stroke="#1d5441" stroke-width="1.2" />
+            <text x="124" y="17" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9" font-weight="700" fill="#1d5441">上方旋轉展示圓盤</text>
+            <!-- Shaft going up through 3mm top -->
+            <rect x="119" y="33" width="10" height="26" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" />
+            <!-- 3mm top plate -->
+            <rect x="48" y="47" width="152" height="9" fill="#f0e1c6" stroke="#1d5441" stroke-width="1.2" />
+            <!-- 5mm walls -->
+            <rect x="48" y="56" width="13" height="84" fill="#ddb885" stroke="#6b421c" stroke-width="1.2" />
+            <rect x="187" y="56" width="13" height="84" fill="#ddb885" stroke="#6b421c" stroke-width="1.2" />
+            <!-- TT motor mounted flat against underside of 3mm top (19mm tall -> 53px) -->
+            <rect x="92" y="56" width="84" height="53" rx="3" fill="#facc15" stroke="#854d0e" stroke-width="1.2" />
+            <!-- Optional lower shaft on dual-shaft TT -->
+            <rect x="119" y="109" width="10" height="22" fill="#f8fafc" stroke="#64748b" stroke-width="1" stroke-dasharray="2 1" />
+            <text x="134" y="85" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9" font-weight="700" fill="#713f12">TT 馬達平貼上板</text>
+            <text x="134" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#713f12">厚 19mm (雙軸 27.5)</text>
             <!-- Callouts -->
-            <text x="128" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">上方 3 mm 頂板（95×95）</text>
-            <text x="212" y="42" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1d5441">3 mm</text>
-            <text x="212" y="90" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#6b421c">側板高</text>
-            <text x="212" y="103" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#6b421c">30 mm</text>
-            <text x="128" y="146" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9" fill="#5e6b64">底部開放好裝馬達（若需封底可另加 3mm 底板）</text>
+            <text x="206" y="42" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#c43225">穿出 5.5mm</text>
+            <text x="206" y="55" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#1d5441">上板 3mm</text>
+            <text x="206" y="98" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#6b421c">內高 30mm</text>
+            <text x="206" y="111" font-family="Noto Sans TC, sans-serif" font-size="8.5" fill="#1d5441">雙軸也放得下</text>
           </svg>
-          <p>上方 3mm 頂板直接平蓋於 5mm 四邊上（總高 <strong>33 mm</strong>），盒內淨高完整維持 <strong>30 mm</strong>，馬達高 23 mm 還有 7 mm 上方走線空間。</p>
+          <p>上方改 <strong>3mm</strong> 讓 TT 馬達輸出軸穿出後保有 <strong>5.5 mm</strong> 咬合圓盤（比 5mm 板多 2 mm 穩定度！）；馬達平放總高含下軸也僅 <strong>27.5 mm ≤ 30 mm</strong>，底部完全不頂桌！</p>
         </div>
       </div>
 
-      <!-- Detailed Findings -->
-      <div class="findings-grid">
-        <article class="finding-item">
-          <h3><span class="finding-num">1</span>四邊改 5mm 後的尺寸修正：左右側板縮短為 85 mm</h3>
-          <p>為了讓小方盒外徑維持 <strong>95 × 95 mm</strong> 並與上方 <strong>3mm 頂板（95×95）</strong>四邊齊平，必須扣除前後兩片 5mm 側板的厚度：<strong>95 − 5 − 5 = 85 mm</strong>。因此四邊側板改為 <strong>前後 95×30×5 mm（×2）＋ 左右 85×30×5 mm（×2）</strong>，組裝後無突出、無縫隙。</p>
-        </article>
-
-        <article class="finding-item">
-          <h3><span class="finding-num">2</span>結構強度大升級，但「分板裁切」是必要條件</h3>
-          <p>四邊改用 5 mm 木板後，直角膠合面積從 3 mm 提升至 <strong>5 mm（增加 67%）</strong>，盒身剛性與鎖螺絲穩定度大幅提升，上方改用 3 mm 則兼顧輕量化與易開走線孔。但因材料厚度不同，<strong>實作時必須拆成「5mm 板（4 片側板）」與「3mm 板（1 片頂板）」分別裁切</strong>，不可在同一片木板上一次切完。</p>
-        </article>
-
-        <article class="finding-item">
-          <h3><span class="finding-num">3</span>TT 馬達實裝檢核：軸長、固定孔與走線空間</h3>
-          <ul>
-            <li><strong>空間檢核</strong>：內徑 <strong>85×85×30 mm</strong> ＞ TT 馬達 <strong>70×23×19 mm</strong>，放 1 顆超寬裕（尾端餘 15 mm 走線），甚至可放 2 顆並排。</li>
-            <li><strong>固定與開孔</strong>：前側板 B1 已標註 <strong>Ø8 mm 輸出軸孔</strong>（距左緣 23 mm）與兩顆 <strong>Ø3.2 mm M3 螺絲孔</strong>（孔距 17.5 mm）；上方 3mm 蓋板預留 <strong>12×6 mm 出線孔</strong>。</li>
-            <li><strong>5mm 板厚陷阱</strong>：TT 馬達軸伸出僅約 8.5 mm，穿過 5 mm 木板後只剩 <strong>3.5 mm</strong>，裝輪胎時須注意輪轂干涉。</li>
-          </ul>
-        </article>
-
-        <article class="finding-item">
-          <h3><span class="finding-num">4</span>單張 A5（148×210 mm）排版與鋸路（Kerf）提醒</h3>
-          <p>五片零件（95×95 ＋ 95×30×2 ＋ 85×30×2）在單張 A5 上可用<strong>直式混排（125×185 mm）</strong>或<strong>橫式雙欄（190×125 mm）</strong>完整畫出（含 5mm 邊距與 1.5mm 鋸路皆不超界）。手鋸施工請將上方「鋸路寬度」切至 <strong>1.5 mm</strong> 避免零件縮水；若使用雷射切割則切換為「僅 5mm 側板」與「僅 3mm 上板」分開匯出 SVG。</p>
-        </article>
-      </div>
-
-      <!-- Comparison Table -->
+      <!-- Summary Table -->
       <div class="fix-table-wrap">
         <table class="fix-table">
           <thead>
             <tr>
-              <th>項目比較</th>
-              <th>原始作業規格（全 3mm）</th>
-              <th>升級版：TT 馬達專用盒（5mm 四邊 ＋ 3mm 上方）</th>
+              <th>實作方案（皆為 5mm 四邊 ＋ 3mm 上方）</th>
+              <th>盒體外徑 ／ 內徑</th>
+              <th>適用馬達</th>
+              <th>側板加工需求</th>
+              <th>優缺點比較</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>上方／底板（×1）</strong></td>
-              <td class="mono">95 × 95 × 3 mm</td>
-              <td class="mono"><strong>95 × 95 × 3 mm</strong>（上方頂板，可開 12×6 出線槽）</td>
+              <td><strong>方案 1（最推薦）：95×95 ＋ L 型 TT 馬達</strong></td>
+              <td class="mono">95×95 ／ 85×85 mm</td>
+              <td><strong>L 型（轉角型）TT 馬達</strong></td>
+              <td>僅後板開 10×6 出線槽</td>
+              <td>外觀完整無突出、不需放大盒體，單張 A5 可畫全圖。</td>
             </tr>
             <tr>
-              <td><strong>四邊側板（×4）</strong></td>
-              <td class="mono">95 × 30 × 3 mm（×4）<span style="color:var(--cut-red);">⚠ 對接差 6mm</span></td>
-              <td class="mono"><strong>95 × 30 × 5 mm（×2）＋ 85 × 30 × 5 mm（×2）</strong> ✓</td>
+              <td><strong>方案 2（沿用直型馬達）：95×95 ＋ 側牆開尾槽</strong></td>
+              <td class="mono">95×95 ／ 85×85 mm</td>
+              <td>常見 <strong>直型（I 型）TT 馬達</strong></td>
+              <td>右側板 B4 開 <strong>22×20 mm</strong> 穿槽</td>
+              <td>直接用手邊直型馬達，但馬達尾端會微伸出側板 11.5 mm。</td>
             </tr>
             <tr>
-              <td><strong>盒體外徑 ／ 內淨空</strong></td>
-              <td class="mono">尺寸干涉（未扣板厚）</td>
-              <td class="mono">外徑 <strong>95 × 95 × 33 mm</strong> ／ 內空 <strong>85 × 85 × 30 mm</strong></td>
-            </tr>
-            <tr>
-              <td><strong>容納 TT 馬達（70×23×19）</strong></td>
-              <td>3mm 側板較薄，受力易晃</td>
-              <td><strong>完全可放入 ✓</strong>（長餘 15mm、高餘 7mm；須留意 5mm 牆穿軸餘長 3.5mm）</td>
-            </tr>
-            <tr>
-              <td><strong>單張 A5 紙（148×210）</strong></td>
-              <td>一字直排 215mm 超界，須改混排／雙欄</td>
-              <td>直式混排 <strong>125×185 mm</strong> 或橫式雙欄 <strong>190×125 mm</strong> 皆輕鬆放入；實切須分 5mm／3mm 兩板</td>
+              <td><strong>方案 3（直型完全內藏）：放大至 105×105 斜擺</strong></td>
+              <td class="mono"><strong>105×105</strong> ／ 95×95 mm</td>
+              <td>常見 <strong>直型 TT（45° 斜擺）</strong></td>
+              <td>僅開出線孔，無須尾槽</td>
+              <td>直型馬達可完全藏進盒內不露出，外徑僅多 10 mm。</td>
             </tr>
           </tbody>
         </table>
@@ -1764,7 +909,7 @@
     </div>
   </div>
 
-  <!-- Dedicated 1:1 Physical Print Sheet -->
+  <!-- Dedicated 1:1 Print Sheet -->
   <div id="printSheet" aria-hidden="true"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1772,23 +917,19 @@
     (() => {
       'use strict';
 
-      /* ============================================================
-       * 1. Specifications for Both Modes (TT Motor 5+3mm & Orig 3mm)
-       * ============================================================ */
       const STOCK_PRESETS = {
         'a5p':     { label: 'A5 直式 (148×210)', w: 148, h: 210 },
         'a5l':     { label: 'A5 橫式 (210×148)', w: 210, h: 148 },
         'fit':     { label: '最小所需木板',       w: null, h: null },
         'a4p':     { label: 'A4 直式 (210×297)', w: 210, h: 297 },
-        'a4l':     { label: 'A4 橫式 (297×210)', w: 297, h: 210 },
         '300x200': { label: '合板 (300×200)',    w: 300, h: 200 }
       };
 
       const MODE_LAYOUTS = {
-        ttbox: [
+        turntable: [
           { id: 'a5mix',    label: 'A5 總圖 (125×185)' },
           { id: 'compact',  label: 'A5 橫式雙欄 (190×125)' },
-          { id: 'sheet5mm', label: '僅 5mm 側板 (95×120)' },
+          { id: 'sheet5mm', label: '僅 5mm 四邊 (95×120)' },
           { id: 'sheet3mm', label: '僅 3mm 上板 (95×95)' }
         ],
         orig3mm: [
@@ -1800,9 +941,10 @@
       };
 
       const state = {
-        mode: 'ttbox',        // 'ttbox' | 'orig3mm'
+        mode: 'turntable',    // 'turntable' | 'orig3mm'
+        motor: 'ltype',       // 'ltype' | 'straight0' | 'straight45'
         layout: 'a5mix',
-        style: 'wood',        // 'wood' | 'blueprint'
+        style: 'wood',
         stock: 'a5p',
         kerf: 0,
         margin: 5,
@@ -1812,22 +954,29 @@
         showGrid: false,
         selectedId: null,
         zoom: 1,
-        explode: 58,
-        yaw: 32
+        explode: 55,
+        yaw: 32,
+        spinning: false,
+        spinAngle: 0
       };
+
+      let spinRaf = null;
 
       function fmtNum(n) {
         return Number.isInteger(n) ? String(n) : Number(n.toFixed(2)).toString();
       }
 
       function getPartDefs() {
-        if (state.mode === 'ttbox') {
+        if (state.mode === 'turntable') {
+          const b4Desc = state.motor === 'straight0'
+            ? '右側板（扣板厚＋22×20尾槽）'
+            : '右側板（扣板厚 85mm）';
           return [
-            { id: 'A',  name: '上方頂板（正方形）',     shortName: '上方頂板 A',  w: 95, h: 95, t: 3, role: 'top' },
-            { id: 'B1', name: '前側板（馬達軸孔面）',   shortName: '前側板 B1',   w: 95, h: 30, t: 5, role: 'front' },
-            { id: 'B2', name: '後側板（5mm 側牆）',     shortName: '後側板 B2',   w: 95, h: 30, t: 5, role: 'back' },
-            { id: 'B3', name: '左側板（扣板厚 85mm）',  shortName: '左側板 B3',   w: 85, h: 30, t: 5, role: 'left' },
-            { id: 'B4', name: '右側板（扣板厚 85mm）',  shortName: '右側板 B4',   w: 85, h: 30, t: 5, role: 'right' }
+            { id: 'A',  name: '上方頂板（中心 Ø8 軸孔＋M3×2）', shortName: '上方頂板 A', w: 95, h: 95, t: 3, role: 'top' },
+            { id: 'B1', name: '前側板（5mm 底座牆）',          shortName: '前側板 B1',  w: 95, h: 30, t: 5, role: 'front' },
+            { id: 'B2', name: '後側板（底部 10×6 出線孔）',    shortName: '後側板 B2',  w: 95, h: 30, t: 5, role: 'back' },
+            { id: 'B3', name: '左側板（扣板厚 85mm）',         shortName: '左側板 B3',  w: 85, h: 30, t: 5, role: 'left' },
+            { id: 'B4', name: b4Desc,                          shortName: '右側板 B4',  w: 85, h: 30, t: 5, role: 'right' }
           ];
         }
         return [
@@ -1843,16 +992,10 @@
         const defs = getPartDefs();
         const k = state.kerf;
         const m = state.margin;
-        let placements = [];
-        let reqW = 0;
-        let reqH = 0;
-        let cuts = [];
-        let grainDir = 'horizontal';
-
         const [A, B1, B2, B3, B4] = defs;
+        let placements = [], reqW = 0, reqH = 0, cuts = [], grainDir = 'horizontal';
 
-        if (state.layout === 'sheet5mm' && state.mode === 'ttbox') {
-          grainDir = 'horizontal';
+        if (state.layout === 'sheet5mm' && state.mode === 'turntable') {
           placements = [
             { ...B1, x: m, y: m,               pw: B1.w, ph: B1.h, rotated: false },
             { ...B2, x: m, y: m + 30 + k,      pw: B2.w, ph: B2.h, rotated: false },
@@ -1862,27 +1005,18 @@
           reqW = 95 + 2 * m;
           reqH = 120 + 3 * k + 2 * m;
           cuts = [
-            { num: 1, x1: m, y1: m + 30 + k / 2, x2: m + 95, y2: m + 30 + k / 2,
-              desc: `於 y = ${fmtNum(m + 30)} mm 橫切出前側板 B1（95×30×5 mm）` },
-            { num: 2, x1: m, y1: m + 60 + 1.5 * k, x2: m + 95, y2: m + 60 + 1.5 * k,
-              desc: `於 y = ${fmtNum(m + 60 + k)} mm 橫切出後側板 B2（95×30×5 mm）` },
-            { num: 3, x1: m, y1: m + 90 + 2.5 * k, x2: m + 85, y2: m + 90 + 2.5 * k,
-              desc: `於 y = ${fmtNum(m + 90 + 2 * k)} mm 橫切出左側板 B3 與右側板 B4（各 85×30×5 mm）` },
-            { num: 4, x1: m + 85, y1: m + 60 + 2 * k, x2: m + 85, y2: m + 120 + 3 * k,
-              desc: `於 x = ${fmtNum(m + 85)} mm 縱切修短 B3、B4 為 85 mm（扣除前後兩側 5mm 板厚）` }
+            { num: 1, x1: m, y1: m + 30 + k / 2, x2: m + 95, y2: m + 30 + k / 2, desc: `5mm 板橫切出前側板 B1（95×30×5）` },
+            { num: 2, x1: m, y1: m + 60 + 1.5 * k, x2: m + 95, y2: m + 60 + 1.5 * k, desc: `橫切出後側板 B2（95×30×5，底緣開 10×6 出線槽）` },
+            { num: 3, x1: m, y1: m + 90 + 2.5 * k, x2: m + 85, y2: m + 90 + 2.5 * k, desc: `橫切出左側板 B3 與右側板 B4（85×30×5）` },
+            { num: 4, x1: m + 85, y1: m + 60 + 2 * k, x2: m + 85, y2: m + 120 + 3 * k, desc: `於 x = ${fmtNum(m + 85)} mm 切齊 B3、B4 為 85 mm（扣除前後 5mm 牆厚）` }
           ];
-        } else if (state.layout === 'sheet3mm' && state.mode === 'ttbox') {
-          grainDir = 'horizontal';
-          placements = [
-            { ...A, x: m, y: m, pw: A.w, ph: A.h, rotated: false }
-          ];
+        } else if (state.layout === 'sheet3mm' && state.mode === 'turntable') {
+          placements = [{ ...A, x: m, y: m, pw: A.w, ph: A.h, rotated: false }];
           reqW = 95 + 2 * m;
           reqH = 95 + 2 * m;
           cuts = [
-            { num: 1, x1: m, y1: m + 95, x2: m + 95, y2: m + 95,
-              desc: `於 3 mm 木板裁切出 95 × 95 mm 上方頂板 A` },
-            { num: 2, x1: m + 95, y1: m, x2: m + 95, y2: m + 95,
-              desc: `依需求於頂板後方開出 12 × 6 mm 馬達出線槽孔` }
+            { num: 1, x1: m, y1: m + 95, x2: m + 95, y2: m + 95, desc: `於 3 mm 木板裁切 95 × 95 mm 上方頂板 A` },
+            { num: 2, x1: m + 95, y1: m, x2: m + 95, y2: m + 95, desc: `於正中央 (47.5, 47.5) 鑽出 Ø8 mm 馬達軸孔與兩顆 Ø3.2 mm M3 螺絲孔` }
           ];
         } else if (state.layout === 'a5mix') {
           grainDir = 'mixed';
@@ -1896,17 +1030,12 @@
           reqW = 125 + k + 2 * m;
           reqH = 185 + 3 * k + 2 * m;
           cuts = [
-            { num: 1, x1: m, y1: m + 95 + k / 2, x2: m + 125 + k, y2: m + 95 + k / 2,
-              desc: `於 y = ${fmtNum(m + 95)} mm 橫切，分開上半部（A ＋ B3）與下半部（B1、B2、B4）` },
-            { num: 2, x1: m + 95 + k / 2, y1: m, x2: m + 95 + k / 2, y2: m + 95,
-              desc: `上半部於 x = ${fmtNum(m + 95)} mm 縱切，分開 ${A.t}mm 頂板 A（95×95）與轉向側板 B3（${B3.w}×30）` },
-            { num: 3, x1: m, y1: m + 125 + 1.5 * k, x2: m + 95, y2: m + 125 + 1.5 * k,
-              desc: `下半部於 y = ${fmtNum(m + 125 + k)} mm 橫切出前側板 B1（95×30）` },
-            { num: 4, x1: m, y1: m + 155 + 2.5 * k, x2: m + 95, y2: m + 155 + 2.5 * k,
-              desc: `於 y = ${fmtNum(m + 155 + 2 * k)} mm 橫切出後側板 B2（95×30）與右側板 B4（${B4.w}×30）` }
+            { num: 1, x1: m, y1: m + 95 + k / 2, x2: m + 125 + k, y2: m + 95 + k / 2, desc: `橫切分開上半部（3mm 頂板 A ＋ 側板 B3）與下半部（B1、B2、B4）` },
+            { num: 2, x1: m + 95 + k / 2, y1: m, x2: m + 95 + k / 2, y2: m + 95, desc: `縱切分開 3mm 上板 A（95×95）與轉向 5mm 左側板 B3（${B3.w}×30）` },
+            { num: 3, x1: m, y1: m + 125 + 1.5 * k, x2: m + 95, y2: m + 125 + 1.5 * k, desc: `橫切出前側板 B1（95×30）` },
+            { num: 4, x1: m, y1: m + 155 + 2.5 * k, x2: m + 95, y2: m + 155 + 2.5 * k, desc: `橫切出後側板 B2（95×30）與右側板 B4（${B4.w}×30）` }
           ];
         } else if (state.layout === 'compact') {
-          grainDir = 'horizontal';
           const col2X = m + 95 + k;
           placements = [
             { ...A,  x: m,     y: m,               pw: A.w,  ph: A.h,  rotated: false },
@@ -1918,19 +1047,13 @@
           reqW = 190 + k + 2 * m;
           reqH = Math.max(125 + k, 90 + 2 * k) + 2 * m;
           cuts = [
-            { num: 1, x1: m + 95 + k / 2, y1: m, x2: m + 95 + k / 2, y2: reqH - m,
-              desc: `沿中線 x = ${fmtNum(m + 95)} mm 縱切為左右兩欄（五片木紋方向一致）` },
-            { num: 2, x1: m, y1: m + 95 + k / 2, x2: m + 95, y2: m + 95 + k / 2,
-              desc: `左欄於 y = ${fmtNum(m + 95)} mm 橫切，得 A（95×95）與前側板 B1（95×30）` },
-            { num: 3, x1: col2X, y1: m + 30 + k / 2, x2: col2X + 95, y2: m + 30 + k / 2,
-              desc: `右欄於 y = ${fmtNum(m + 30)} mm 橫切出後側板 B2（95×30）` },
-            { num: 4, x1: col2X, y1: m + 60 + 1.5 * k, x2: col2X + B3.w, y2: m + 60 + 1.5 * k,
-              desc: `右欄於 y = ${fmtNum(m + 60 + k)} mm 橫切出左側板 B3（${B3.w}×30）` },
-            { num: 5, x1: col2X, y1: m + 90 + 2.5 * k, x2: col2X + B4.w, y2: m + 90 + 2.5 * k,
-              desc: `右欄於 y = ${fmtNum(m + 90 + 2 * k)} mm 橫切出右側板 B4（${B4.w}×30）` }
+            { num: 1, x1: m + 95 + k / 2, y1: m, x2: m + 95 + k / 2, y2: reqH - m, desc: `沿中線縱切為左右兩欄（五片木紋方向一致）` },
+            { num: 2, x1: m, y1: m + 95 + k / 2, x2: m + 95, y2: m + 95 + k / 2, desc: `左欄橫切出 A（95×95）與 B1（95×30）` },
+            { num: 3, x1: col2X, y1: m + 30 + k / 2, x2: col2X + 95, y2: m + 30 + k / 2, desc: `右欄橫切出 B2（95×30）` },
+            { num: 4, x1: col2X, y1: m + 60 + 1.5 * k, x2: col2X + B3.w, y2: m + 60 + 1.5 * k, desc: `右欄橫切出 B3（${B3.w}×30）` },
+            { num: 5, x1: col2X, y1: m + 90 + 2.5 * k, x2: col2X + B4.w, y2: m + 90 + 2.5 * k, desc: `右欄橫切出 B4（${B4.w}×30）` }
           ];
         } else if (state.layout === 'vertical') {
-          grainDir = 'horizontal';
           placements = [
             { ...A,  x: m, y: m,               pw: A.w,  ph: A.h,  rotated: false },
             { ...B1, x: m, y: m + 95 + k,      pw: B1.w, ph: B1.h, rotated: false },
@@ -1941,17 +1064,12 @@
           reqW = 95 + 2 * m;
           reqH = 215 + 4 * k + 2 * m;
           cuts = [
-            { num: 1, x1: m, y1: m + 95 + k / 2, x2: m + 95, y2: m + 95 + k / 2,
-              desc: `於 y = ${fmtNum(m + 95)} mm 橫切分離 A（95×95）` },
-            { num: 2, x1: m, y1: m + 125 + 1.5 * k, x2: m + 95, y2: m + 125 + 1.5 * k,
-              desc: `於 y = ${fmtNum(m + 125 + k)} mm 橫切出 B1` },
-            { num: 3, x1: m, y1: m + 155 + 2.5 * k, x2: m + 95, y2: m + 155 + 2.5 * k,
-              desc: `於 y = ${fmtNum(m + 155 + 2 * k)} mm 橫切出 B2` },
-            { num: 4, x1: m, y1: m + 185 + 3.5 * k, x2: m + 95, y2: m + 185 + 3.5 * k,
-              desc: `於 y = ${fmtNum(m + 185 + 3 * k)} mm 橫切出 B3 與 B4` }
+            { num: 1, x1: m, y1: m + 95 + k / 2, x2: m + 95, y2: m + 95 + k / 2, desc: `橫切分離 A（95×95）` },
+            { num: 2, x1: m, y1: m + 125 + 1.5 * k, x2: m + 95, y2: m + 125 + 1.5 * k, desc: `橫切出 B1` },
+            { num: 3, x1: m, y1: m + 155 + 2.5 * k, x2: m + 95, y2: m + 155 + 2.5 * k, desc: `橫切出 B2` },
+            { num: 4, x1: m, y1: m + 185 + 3.5 * k, x2: m + 95, y2: m + 185 + 3.5 * k, desc: `橫切出 B3 與 B4` }
           ];
         } else {
-          // horizontal
           grainDir = 'vertical';
           placements = [
             { ...A,  x: m,               y: m, pw: A.w,  ph: A.h,  rotated: false },
@@ -1963,14 +1081,10 @@
           reqW = 215 + 4 * k + 2 * m;
           reqH = 95 + 2 * m;
           cuts = [
-            { num: 1, x1: m + 95 + k / 2, y1: m, x2: m + 95 + k / 2, y2: m + 95,
-              desc: `於 x = ${fmtNum(m + 95)} mm 縱切分離 A（95×95）` },
-            { num: 2, x1: m + 125 + 1.5 * k, y1: m, x2: m + 125 + 1.5 * k, y2: m + 95,
-              desc: `於 x = ${fmtNum(m + 125 + k)} mm 縱切出 B1` },
-            { num: 3, x1: m + 155 + 2.5 * k, y1: m, x2: m + 155 + 2.5 * k, y2: m + 95,
-              desc: `於 x = ${fmtNum(m + 155 + 2 * k)} mm 縱切出 B2` },
-            { num: 4, x1: m + 185 + 3.5 * k, y1: m, x2: m + 185 + 3.5 * k, y2: m + 95,
-              desc: `於 x = ${fmtNum(m + 185 + 3 * k)} mm 縱切出 B3 與 B4` }
+            { num: 1, x1: m + 95 + k / 2, y1: m, x2: m + 95 + k / 2, y2: m + 95, desc: `縱切分離 A（95×95）` },
+            { num: 2, x1: m + 125 + 1.5 * k, y1: m, x2: m + 125 + 1.5 * k, y2: m + 95, desc: `縱切出 B1` },
+            { num: 3, x1: m + 155 + 2.5 * k, y1: m, x2: m + 155 + 2.5 * k, y2: m + 95, desc: `縱切出 B2` },
+            { num: 4, x1: m + 185 + 3.5 * k, y1: m, x2: m + 185 + 3.5 * k, y2: m + 95, desc: `縱切出 B3 與 B4` }
           ];
         }
 
@@ -1981,34 +1095,31 @@
 
         const steps = [];
         let stepCounter = 1;
-        if (state.mode === 'ttbox' && (state.layout === 'a5mix' || state.layout === 'compact')) {
-          steps.push({
-            num: stepCounter++,
-            text: `【分板注意】上板 A（3 mm）與側板 B1～B4（5 mm）厚度不同，描線後請分別放樣於 3 mm 與 5 mm 木板上施工`
-          });
+        if (state.mode === 'turntable' && (state.layout === 'a5mix' || state.layout === 'compact')) {
+          steps.push({ num: stepCounter++, text: `【分板裁切】上方頂板 A 用 3 mm 木板、四邊側板 B1～B4 用 5 mm 木板，實際加工需分兩張板材裁切` });
         }
         cuts.forEach(c => steps.push({ num: stepCounter++, text: c.desc }));
-        if (state.mode === 'ttbox' && state.showHoles && state.layout !== 'sheet3mm') {
-          steps.push({
-            num: stepCounter++,
-            text: `於前側板 B1 鑽出 TT 馬達輸出軸孔（Ø8 mm，x=23, y=15）與兩顆 M3 固定孔（Ø3.2 mm，x=43, 孔距 17.5 mm）`
-          });
+        if (state.mode === 'turntable' && state.showHoles) {
+          if (state.layout !== 'sheet5mm') {
+            steps.push({ num: stepCounter++, text: `於 3mm 上板 A 正中央 (47.5, 47.5) 鑽出 Ø8 mm 輸出軸孔與兩顆 Ø3.2 mm M3 螺絲孔（孔距 17.5 mm），將 TT 馬達由下往上鎖固` });
+          }
+          if (state.motor === 'straight0' && state.layout !== 'sheet3mm') {
+            steps.push({ num: stepCounter++, text: `【直型馬達必開】於 5mm 右側板 B4 中央挖出 22×20 mm 馬達尾端避讓槽，讓馬達尾端順利穿出` });
+          }
+          steps.push({ num: stepCounter++, text: `最後將圓形展示盤（留 1～2 mm 底部間隙）插上穿出 5.5 mm 的 TT 輸出軸即可旋轉！` });
         }
 
         const partsArea = placements.reduce((s, p) => s + p.w * p.h, 0);
         const partsVol = placements.reduce((s, p) => s + p.w * p.h * p.t, 0);
-        const boardArea = boardW * boardH;
-        const usagePct = (partsArea / boardArea) * 100;
         const totalCutLen = Math.round(placements.reduce((s, p) => s + 2 * (p.w + p.h), 0));
-
         return {
-          placements, cuts, steps, reqW, reqH, boardW, boardH,
-          overflow, grainDir, partsArea, partsVol, boardArea, usagePct, totalCutLen
+          placements, cuts, steps, reqW, reqH, boardW, boardH, overflow, grainDir,
+          partsArea, partsVol, usagePct: (partsArea / (boardW * boardH)) * 100, totalCutLen
         };
       }
 
       /* ============================================================
-       * 2. Precision 2D SVG Cutting Diagram Builder (with TT Holes!)
+       * 2. Precision 2D SVG Cutting Diagram Builder (Center Turntable!)
        * ============================================================ */
       function buildCuttingSvgContent(plan, options = {}) {
         const isPrint = Boolean(options.forPrint);
@@ -2024,35 +1135,16 @@
         const drawH = Math.max(plan.boardH, plan.reqH);
         const totalW = drawW + padLeft + padRight;
         const totalH = drawH + padTop + padBottom;
-        const ox = padLeft;
-        const oy = padTop;
+        const ox = padLeft, oy = padTop;
 
         const colors = isBlueprint ? {
-          boardFill: '#ffffff',
-          boardStroke: '#4a5550',
-          scrapStroke: '#cbd3ce',
-          fill3: '#ffffff',
-          stroke3: '#1d5441',
-          fill5: '#ffffff',
-          stroke5: '#c43225',
-          cutLine: '#c43225',
-          dim: '#1d4d5f',
-          text: '#1b2420',
-          subText: '#4f5d56',
-          grid: '#e6ece9'
+          boardFill: '#ffffff', boardStroke: '#4a5550', scrapStroke: '#cbd3ce',
+          fill3: '#ffffff', stroke3: '#1d5441', fill5: '#ffffff', stroke5: '#c43225',
+          cutLine: '#c43225', dim: '#1d4d5f', text: '#1b2420', subText: '#4f5d56', grid: '#e6ece9'
         } : {
-          boardFill: '#f3e7d1',
-          boardStroke: '#8d6b43',
-          scrapStroke: '#c8b08c',
-          fill3: '#f0e1c6',
-          stroke3: '#1d5441',
-          fill5: '#ddb885',
-          stroke5: '#6b421c',
-          cutLine: '#c43225',
-          dim: '#225468',
-          text: '#2e1d0d',
-          subText: '#5e3d1e',
-          grid: '#d7c3a3'
+          boardFill: '#f3e7d1', boardStroke: '#8d6b43', scrapStroke: '#c8b08c',
+          fill3: '#f0e1c6', stroke3: '#1d5441', fill5: '#ddb885', stroke5: '#6b421c',
+          cutLine: '#c43225', dim: '#225468', text: '#2e1d0d', subText: '#5e3d1e', grid: '#d7c3a3'
         };
 
         const parts = [];
@@ -2076,88 +1168,106 @@
           </marker>
         </defs>`);
 
-        if (!isLaser) {
-          parts.push(`<rect x="0" y="0" width="${totalW}" height="${totalH}" fill="${isBlueprint ? '#ffffff' : '#fdfbf6'}" />`);
-        }
+        if (!isLaser) parts.push(`<rect x="0" y="0" width="${totalW}" height="${totalH}" fill="${isBlueprint ? '#ffffff' : '#fdfbf6'}" />`);
 
-        // Board stock boundary
         parts.push(`<g id="board-stock">
           <rect x="${ox}" y="${oy}" width="${plan.boardW}" height="${plan.boardH}" fill="${colors.boardFill}" stroke="${colors.boardStroke}" stroke-width="${isLaser ? 0.2 : 0.75}" />
           ${!isLaser ? `<rect x="${ox}" y="${oy}" width="${plan.boardW}" height="${plan.boardH}" fill="url(#scrapHatch)" opacity="0.6" />` : ''}
         </g>`);
 
         if (state.showGrid && !isLaser) {
-          const gridLines = [];
-          for (let gx = 10; gx < plan.boardW; gx += 10) {
-            gridLines.push(`<line x1="${ox + gx}" y1="${oy}" x2="${ox + gx}" y2="${oy + plan.boardH}" stroke="${colors.grid}" stroke-width="0.35" />`);
-          }
-          for (let gy = 10; gy < plan.boardH; gy += 10) {
-            gridLines.push(`<line x1="${ox}" y1="${oy + gy}" x2="${ox + plan.boardW}" y2="${oy + gy}" stroke="${colors.grid}" stroke-width="0.35" />`);
-          }
-          parts.push(`<g id="grid-10mm">${gridLines.join('')}</g>`);
+          const gl = [];
+          for (let gx = 10; gx < plan.boardW; gx += 10) gl.push(`<line x1="${ox + gx}" y1="${oy}" x2="${ox + gx}" y2="${oy + plan.boardH}" stroke="${colors.grid}" stroke-width="0.35" />`);
+          for (let gy = 10; gy < plan.boardH; gy += 10) gl.push(`<line x1="${ox}" y1="${oy + gy}" x2="${ox + plan.boardW}" y2="${oy + gy}" stroke="${colors.grid}" stroke-width="0.35" />`);
+          parts.push(`<g id="grid-10mm">${gl.join('')}</g>`);
         }
 
         const grainUrl = plan.grainDir === 'vertical' ? 'url(#woodGrainV)' : 'url(#woodGrainH)';
 
         const piecesSvg = plan.placements.map(p => {
-          const px = ox + p.x;
-          const py = oy + p.y;
+          const px = ox + p.x, py = oy + p.y;
           const isSelected = !isPrint && !isLaser && state.selectedId === p.id;
           const is5mm = p.t === 5;
           const fill = is5mm ? colors.fill5 : colors.fill3;
           const strokeCol = isSelected ? '#0f766e' : (isLaser ? '#ff0000' : (is5mm ? colors.stroke5 : colors.stroke3));
           const strokeW = isLaser ? 0.1 : (isSelected ? 1.35 : 0.85);
-
-          const cx = px + p.pw / 2;
-          const cy = py + p.ph / 2;
+          const cx = px + p.pw / 2, cy = py + p.ph / 2;
           const isNarrowVert = p.pw < 45;
 
-          // TT Motor mounting holes & wire slot (exact mm!)
           let featuresSvg = '';
-          if (state.mode === 'ttbox' && state.showHoles) {
-            if (p.id === 'B1' && !p.rotated) {
-              // Front wall B1 (95x30): shaft hole Ø8 at (23, 15), two M3 holes Ø3.2 at (43, 6.25) & (43, 23.75)
-              const sx = px + 23, sy = py + 15;
-              const mx = px + 43, my1 = py + 6.25, my2 = py + 23.75;
-              featuresSvg = `<g id="tt-holes-b1">
-                <circle cx="${sx}" cy="${sy}" r="4" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.65}" />
-                <circle cx="${mx}" cy="${my1}" r="1.6" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.6}" />
-                <circle cx="${mx}" cy="${my2}" r="1.6" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.6}" />
-                ${!isLaser ? `
-                  <line x1="${sx - 5.5}" y1="${sy}" x2="${sx + 5.5}" y2="${sy}" stroke="${colors.cutLine}" stroke-width="0.3" opacity="0.7" />
-                  <line x1="${sx}" y1="${sy - 5.5}" x2="${sx}" y2="${sy + 5.5}" stroke="${colors.cutLine}" stroke-width="0.3" opacity="0.7" />
-                  <text x="${sx}" y="${sy - 6.2}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="3.4" font-weight="700" fill="${colors.cutLine}">Ø8 軸孔</text>
-                  <text x="${mx}" y="${sy + 1.2}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="3.2" font-weight="700" fill="${colors.cutLine}">M3×2</text>
-                ` : ''}
-              </g>`;
-            } else if (p.id === 'A') {
-              // Top plate A (95x95x3): 12x6 mm rear wire slot + faint inner cavity & TT motor reference box
-              const slotX = px + 41.5, slotY = py + 10;
-              featuresSvg = `<g id="tt-features-a">
+          if (state.mode === 'turntable' && state.showHoles) {
+            if (p.id === 'A') {
+              // Top plate A (95x95x3): EXACT CENTER (47.5, 47.5) TT shaft Ø8 + M3x2 mounting holes!
+              const sx = px + 47.5, sy = py + 47.5;
+              const angle = state.motor === 'straight45' ? 45 : 0;
+              const rad = (angle * Math.PI) / 180;
+              const rot = (dx, dy) => [sx + dx * Math.cos(rad) - dy * Math.sin(rad), sy + dx * Math.sin(rad) + dy * Math.cos(rad)];
+              const [m1x, m1y] = rot(20, -8.75);
+              const [m2x, m2y] = rot(20, 8.75);
+
+              // Faint inner cavity (85x85) + motor body outline projection under top plate
+              let motorProj = '';
+              if (!isLaser) {
+                if (state.motor === 'ltype') {
+                  motorProj = `<g transform="translate(${sx},${sy})" pointer-events="none">
+                    <rect x="-11" y="-11.25" width="45" height="22.5" rx="1.5" fill="#facc15" fill-opacity="0.32" stroke="#a16207" stroke-width="0.55" stroke-dasharray="2 1.2" />
+                    <rect x="14" y="11.25" width="20" height="20" rx="1.5" fill="#cbd5e1" fill-opacity="0.45" stroke="#475569" stroke-width="0.5" stroke-dasharray="2 1.2" />
+                  </g>`;
+                } else {
+                  const hitColor = '#c43225';
+                  motorProj = `<g transform="translate(${sx},${sy}) rotate(${angle})" pointer-events="none">
+                    <rect x="-11" y="-11.25" width="45" height="22.5" rx="1.5" fill="#facc15" fill-opacity="0.3" stroke="#a16207" stroke-width="0.55" stroke-dasharray="2 1.2" />
+                    <rect x="34" y="-10" width="20" height="20" rx="1.5" fill="${hitColor}" fill-opacity="0.22" stroke="${hitColor}" stroke-width="0.65" stroke-dasharray="2 1.2" />
+                  </g>`;
+                }
+              }
+
+              featuresSvg = `<g id="tt-center-mount">
                 ${!isLaser ? `
                   <rect x="${px + 5}" y="${py + 5}" width="85" height="85" fill="none" stroke="#1d5441" stroke-width="0.45" stroke-dasharray="2.5 2" opacity="0.55" pointer-events="none" />
-                  <rect x="${px + 12}" y="${py + 66}" width="65" height="19" rx="1.5" fill="#facc15" fill-opacity="0.25" stroke="#a16207" stroke-width="0.5" stroke-dasharray="2 1.5" pointer-events="none" />
-                  <text x="${px + 44.5}" y="${py + 77}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="4.3" font-weight="600" fill="#854d0e" pointer-events="none">TT 馬達位置參考 (65×19 mm)</text>
+                  <circle cx="${sx}" cy="${sy}" r="42" fill="none" stroke="#1d5441" stroke-width="0.35" stroke-dasharray="1.8 2" opacity="0.35" pointer-events="none" />
+                  ${motorProj}
+                  <line x1="${px + 5}" y1="${sy}" x2="${px + 90}" y2="${sy}" stroke="${colors.cutLine}" stroke-width="0.3" stroke-dasharray="3 2" opacity="0.45" pointer-events="none" />
+                  <line x1="${sx}" y1="${py + 5}" x2="${sx}" y2="${py + 90}" stroke="${colors.cutLine}" stroke-width="0.3" stroke-dasharray="3 2" opacity="0.45" pointer-events="none" />
                 ` : ''}
-                <rect x="${slotX}" y="${slotY}" width="12" height="6" rx="3" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.65}" />
-                ${!isLaser ? `<text x="${px + 47.5}" y="${slotY + 11.2}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="3.6" font-weight="600" fill="${colors.cutLine}">12×6 出線槽</text>` : ''}
+                <circle cx="${sx}" cy="${sy}" r="4" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.7}" />
+                <circle cx="${m1x}" cy="${m1y}" r="1.6" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.6}" />
+                <circle cx="${m2x}" cy="${m2y}" r="1.6" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.6}" />
+                ${!isLaser ? `
+                  <text x="${sx}" y="${sy - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="3.8" font-weight="700" fill="${colors.cutLine}">中心 Ø8 軸孔 (47.5,47.5)</text>
+                  <text x="${sx + 20}" y="${sy - 13.5}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="3.3" font-weight="600" fill="${colors.cutLine}">M3×2</text>
+                ` : ''}
+              </g>`;
+            } else if (p.id === 'B2' && !p.rotated) {
+              // Rear 5mm wall B2: bottom power wire notch 10x6 mm
+              const nx = px + (p.pw - 10) / 2, ny = py + p.ph - 6;
+              featuresSvg = `<g id="wire-notch-b2">
+                <rect x="${nx}" y="${ny}" width="10" height="6" rx="2" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.6}" />
+                ${!isLaser ? `<text x="${nx + 5}" y="${ny - 1.5}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="3.2" font-weight="600" fill="${colors.cutLine}">10×6 出線槽</text>` : ''}
+              </g>`;
+            } else if (p.id === 'B4' && state.motor === 'straight0' && !p.rotated) {
+              // Right 5mm wall B4: 22x20 mm tail clearance cutout for straight TT motor!
+              const tx = px + (p.pw - 22) / 2, ty = py + 2;
+              featuresSvg = `<g id="tail-slot-b4">
+                <rect x="${tx}" y="${ty}" width="22" height="20" rx="2" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.7}" />
+                ${!isLaser ? `<text x="${tx + 11}" y="${ty + 11.5}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="3.3" font-weight="700" fill="${colors.cutLine}">22×20 尾槽</text>` : ''}
               </g>`;
             }
           }
 
-          // Text labels shifted neatly so they don't collide with holes on B1
-          const textX = (p.id === 'B1' && state.mode === 'ttbox' && state.showHoles && !p.rotated) ? px + 70 : cx;
-          const textY = (p.id === 'A' && state.mode === 'ttbox' && state.showHoles) ? py + 45 : cy;
+          // Label positioning so it stays crisp and clear of center shaft holes
+          const labelY = (p.id === 'A' && state.mode === 'turntable' && state.showHoles) ? py + 17 : cy;
+          const labelX = (p.id === 'B4' && state.mode === 'turntable' && state.motor === 'straight0' && state.showHoles && !p.rotated) ? px + 16 : cx;
 
           const labelGroup = isLaser ? '' : (isNarrowVert ? `
             <g transform="rotate(-90 ${cx} ${cy})" pointer-events="none">
-              <text x="${cx}" y="${cy - 2.3}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="6" font-weight="700" fill="${colors.text}">${p.shortName}</text>
-              <text x="${cx}" y="${cy + 4.8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" font-weight="600" fill="${colors.subText}">${p.w}×${p.h} · t=${p.t}mm</text>
+              <text x="${cx}" y="${cy - 2.3}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="5.8" font-weight="700" fill="${colors.text}">${p.shortName}</text>
+              <text x="${cx}" y="${cy + 4.8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="4.8" font-weight="600" fill="${colors.subText}">${p.w}×${p.h} · t=${p.t}mm</text>
             </g>
           ` : `
             <g pointer-events="none">
-              <text x="${textX}" y="${textY - (p.ph > 50 ? 3.5 : 1.6)}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="${p.ph > 50 ? 7.2 : 5.8}" font-weight="700" fill="${colors.text}">${p.shortName}</text>
-              <text x="${textX}" y="${textY + (p.ph > 50 ? 5.2 : 5)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${p.ph > 50 ? 5.5 : 4.8}" font-weight="600" fill="${colors.subText}">${p.w}×${p.h} · t=${p.t}mm</text>
+              <text x="${labelX}" y="${labelY - (p.ph > 50 ? 2 : 1.5)}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="${p.ph > 50 ? 6.8 : 5.6}" font-weight="700" fill="${colors.text}">${p.shortName}</text>
+              <text x="${labelX}" y="${labelY + (p.ph > 50 ? 5.2 : 4.8)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${p.ph > 50 ? 5.2 : 4.6}" font-weight="600" fill="${colors.subText}">${p.w}×${p.h} · t=${p.t}mm</text>
             </g>
           `);
 
@@ -2172,55 +1282,30 @@
 
         parts.push(`<g id="pieces-layer">${piecesSvg.join('')}</g>`);
 
-        // Cut lines & numbers
         if (state.showCuts && !isLaser) {
-          const cutsSvg = plan.cuts.map(c => {
+          parts.push(`<g id="cuts-layer">${plan.cuts.map(c => {
             const x1 = ox + c.x1, y1 = oy + c.y1, x2 = ox + c.x2, y2 = oy + c.y2;
-            const isHoriz = Math.abs(y1 - y2) < 0.01;
-            const badgeX = isHoriz ? x2 + 5.5 : x1;
-            const badgeY = isHoriz ? y1 : y2 + 5.5;
-            return `<g class="cut-marker">
-              <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${colors.cutLine}" stroke-width="0.65" stroke-dasharray="3 1.8" />
-              <circle cx="${badgeX}" cy="${badgeY}" r="3.4" fill="#fffdf9" stroke="${colors.cutLine}" stroke-width="0.65" />
-              <text x="${badgeX}" y="${badgeY + 1.55}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="4.4" font-weight="700" fill="${colors.cutLine}">${c.num}</text>
-            </g>`;
-          });
-          parts.push(`<g id="cuts-layer">${cutsSvg.join('')}</g>`);
+            const isH = Math.abs(y1 - y2) < 0.01;
+            const bx = isH ? x2 + 5.5 : x1, by = isH ? y1 : y2 + 5.5;
+            return `<g><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${colors.cutLine}" stroke-width="0.65" stroke-dasharray="3 1.8" /><circle cx="${bx}" cy="${by}" r="3.4" fill="#fffdf9" stroke="${colors.cutLine}" stroke-width="0.65" /><text x="${bx}" y="${by + 1.55}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="4.4" font-weight="700" fill="${colors.cutLine}">${c.num}</text></g>`;
+          }).join('')}</g>`);
         }
 
-        // Dimensions Layer
         if (state.showDims && !isLaser) {
           const dims = [];
           const hDim = (x1, x2, y, extFromY, label) => {
-            const mid = (x1 + x2) / 2;
-            const labelW = Math.max(15, label.length * 3.2 + 5);
-            dims.push(`
-              <line x1="${x1}" y1="${extFromY}" x2="${x1}" y2="${y - (y < extFromY ? 2 : -2)}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" />
-              <line x1="${x2}" y1="${extFromY}" x2="${x2}" y2="${y - (y < extFromY ? 2 : -2)}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" />
-              <line x1="${x1 + 1}" y1="${y}" x2="${x2 - 1}" y2="${y}" stroke="${colors.dim}" stroke-width="0.55" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
-              <rect x="${mid - labelW / 2}" y="${y - 3.5}" width="${labelW}" height="7" rx="1.2" fill="${isBlueprint ? '#ffffff' : '#fdfbf6'}" />
-              <text x="${mid}" y="${y + 1.75}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" font-weight="600" fill="${colors.dim}">${label}</text>
-            `);
+            const mid = (x1 + x2) / 2, lw = Math.max(15, label.length * 3.2 + 5);
+            dims.push(`<line x1="${x1}" y1="${extFromY}" x2="${x1}" y2="${y - (y < extFromY ? 2 : -2)}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" /><line x1="${x2}" y1="${extFromY}" x2="${x2}" y2="${y - (y < extFromY ? 2 : -2)}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" /><line x1="${x1 + 1}" y1="${y}" x2="${x2 - 1}" y2="${y}" stroke="${colors.dim}" stroke-width="0.55" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" /><rect x="${mid - lw / 2}" y="${y - 3.5}" width="${lw}" height="7" rx="1.2" fill="${isBlueprint ? '#ffffff' : '#fdfbf6'}" /><text x="${mid}" y="${y + 1.75}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" font-weight="600" fill="${colors.dim}">${label}</text>`);
           };
           const vDim = (y1, y2, x, extFromX, label) => {
-            const mid = (y1 + y2) / 2;
-            const labelW = Math.max(15, label.length * 3.2 + 5);
-            dims.push(`
-              <line x1="${extFromX}" y1="${y1}" x2="${x - (x < extFromX ? 2 : -2)}" y2="${y1}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" />
-              <line x1="${extFromX}" y1="${y2}" x2="${x - (x < extFromX ? 2 : -2)}" y2="${y2}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" />
-              <line x1="${x}" y1="${y1 + 1}" x2="${x}" y2="${y2 - 1}" stroke="${colors.dim}" stroke-width="0.55" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
-              <g transform="rotate(-90 ${x} ${mid})">
-                <rect x="${x - labelW / 2}" y="${mid - 3.5}" width="${labelW}" height="7" rx="1.2" fill="${isBlueprint ? '#ffffff' : '#fdfbf6'}" />
-                <text x="${x}" y="${mid + 1.75}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" font-weight="600" fill="${colors.dim}">${label}</text>
-              </g>
-            `);
+            const mid = (y1 + y2) / 2, lw = Math.max(15, label.length * 3.2 + 5);
+            dims.push(`<line x1="${extFromX}" y1="${y1}" x2="${x - (x < extFromX ? 2 : -2)}" y2="${y1}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" /><line x1="${extFromX}" y1="${y2}" x2="${x - (x < extFromX ? 2 : -2)}" y2="${y2}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" /><line x1="${x}" y1="${y1 + 1}" x2="${x}" y2="${y2 - 1}" stroke="${colors.dim}" stroke-width="0.55" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" /><g transform="rotate(-90 ${x} ${mid})"><rect x="${x - lw / 2}" y="${mid - 3.5}" width="${lw}" height="7" rx="1.2" fill="${isBlueprint ? '#ffffff' : '#fdfbf6'}" /><text x="${x}" y="${mid + 1.75}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" font-weight="600" fill="${colors.dim}">${label}</text></g>`);
           };
 
           hDim(ox, ox + plan.boardW, oy - 16, oy, `總寬 ${fmtNum(plan.boardW)} mm`);
           vDim(oy, oy + plan.boardH, ox - 18, ox, `總長 ${fmtNum(plan.boardH)} mm`);
 
-          const m = state.margin;
-          const k = state.kerf;
+          const m = state.margin, k = state.kerf;
           if (state.layout === 'a5mix') {
             hDim(ox + m, ox + m + 95, oy - 7, oy, `95`);
             hDim(ox + m + 95 + k, ox + m + 125 + k, oy - 7, oy, `30`);
@@ -2237,10 +1322,7 @@
           } else if (state.layout === 'sheet5mm') {
             hDim(ox + m, ox + m + 95, oy - 7, oy, `95 (B3/B4 為 85)`);
             const segX = ox - 7.5;
-            vDim(oy + m, oy + m + 30, segX, ox, `30`);
-            vDim(oy + m + 30 + k, oy + m + 60 + k, segX, ox, `30`);
-            vDim(oy + m + 60 + 2 * k, oy + m + 90 + 2 * k, segX, ox, `30`);
-            vDim(oy + m + 90 + 3 * k, oy + m + 120 + 3 * k, segX, ox, `30`);
+            for (let i = 0; i < 4; i++) vDim(oy + m + i * (30 + k), oy + m + i * (30 + k) + 30, segX, ox, `30`);
           } else if (state.layout === 'sheet3mm') {
             hDim(ox + m, ox + m + 95, oy - 7, oy, `95`);
             vDim(oy + m, oy + m + 95, ox - 7.5, ox, `95`);
@@ -2248,35 +1330,26 @@
             hDim(ox + m, ox + m + 95, oy - 7, oy, `95`);
             const segX = ox - 7.5;
             vDim(oy + m, oy + m + 95, segX, ox, `95`);
-            for (let i = 0; i < 4; i++) {
-              vDim(oy + m + 95 + i * 30 + (i + 1) * k, oy + m + 125 + i * 30 + (i + 1) * k, segX, ox, `30`);
-            }
+            for (let i = 0; i < 4; i++) vDim(oy + m + 95 + i * 30 + (i + 1) * k, oy + m + 125 + i * 30 + (i + 1) * k, segX, ox, `30`);
           } else {
             hDim(ox + m, ox + m + 95, oy - 7, oy, `95`);
-            for (let i = 0; i < 4; i++) {
-              hDim(ox + m + 95 + i * 30 + (i + 1) * k, ox + m + 125 + i * 30 + (i + 1) * k, oy - 7, oy, `30`);
-            }
+            for (let i = 0; i < 4; i++) hDim(ox + m + 95 + i * 30 + (i + 1) * k, ox + m + 125 + i * 30 + (i + 1) * k, oy - 7, oy, `30`);
           }
 
-          // 50mm Calibration Scale Bar
-          const sbX = ox;
-          const sbY = oy + plan.boardH + 16;
-          const barLen = Math.min(50, plan.boardW);
+          const sbX = ox, sbY = oy + plan.boardH + 16, barLen = Math.min(50, plan.boardW);
           dims.push(`<g id="scale-bar">
             <rect x="${sbX}" y="${sbY}" width="${barLen}" height="2.6" fill="#ffffff" stroke="#1b2420" stroke-width="0.45" />
-            ${Array.from({ length: Math.floor(barLen / 10) }, (_, i) =>
-              i % 2 === 0 ? `<rect x="${sbX + i * 10}" y="${sbY}" width="10" height="2.6" fill="#1b2420" />` : ''
-            ).join('')}
+            ${Array.from({ length: Math.floor(barLen / 10) }, (_, i) => i % 2 === 0 ? `<rect x="${sbX + i * 10}" y="${sbY}" width="10" height="2.6" fill="#1b2420" />` : '').join('')}
             <text x="${sbX}" y="${sbY + 7.2}" font-family="JetBrains Mono, monospace" font-size="4.3" fill="#43504a">0</text>
             <text x="${sbX + barLen}" y="${sbY + 7.2}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="4.3" font-weight="600" fill="#1b2420">${barLen} mm (1:1 比例尺)</text>
           </g>`);
 
           const infoX = ox + plan.boardW;
-          const thickLabel = state.mode === 'ttbox'
+          const thickLabel = state.mode === 'turntable'
             ? (state.layout === 'sheet5mm' ? '板厚 t = 5 mm（四邊側板）' : (state.layout === 'sheet3mm' ? '板厚 t = 3 mm（上方頂板）' : '四邊 5 mm ＋ 上方 3 mm'))
             : '全板厚 t = 3 mm';
           dims.push(`<text x="${infoX}" y="${sbY + 2.5}" text-anchor="end" font-family="Noto Sans TC, sans-serif" font-size="4.7" font-weight="600" fill="#43504a">${thickLabel}${k > 0 ? ` · 鋸路 ${k} mm` : ''}</text>`);
-          dims.push(`<text x="${infoX}" y="${sbY + 8}" text-anchor="end" font-family="Noto Sans TC, sans-serif" font-size="4.3" fill="#6c7972">${state.mode === 'ttbox' ? '內徑 85×85×30 mm（可裝 TT 馬達）' : '原始全 3mm 作業規格'}</text>`);
+          dims.push(`<text x="${infoX}" y="${sbY + 8}" text-anchor="end" font-family="Noto Sans TC, sans-serif" font-size="4.3" fill="#6c7972">${state.mode === 'turntable' ? '旋轉展示盤：TT 軸置於 95×95 正中央' : '原始全 3mm 作業規格'}</text>`);
 
           parts.push(`<g id="dimensions-layer">${dims.join('')}</g>`);
         }
@@ -2285,100 +1358,97 @@
       }
 
       /* ============================================================
-       * 3. Side Cross-Section Profile Renderer (5mm + 3mm vs 3mm)
+       * 3. Vertical Cross-Section Profile (Turntable!)
        * ============================================================ */
       function renderProfileSvg() {
         const svg = document.getElementById('profileSvg');
         const badge = document.getElementById('profileBadge');
-        if (state.mode === 'ttbox') {
-          badge.textContent = '四邊 5mm ＋ 上方 3mm（總高 33mm）';
+        if (state.mode === 'turntable') {
+          badge.textContent = '3mm 上板穿軸剩 5.5mm ✓';
           svg.innerHTML = `
-            <rect x="44" y="20" width="190" height="9" fill="#f0e1c6" stroke="#1d5441" stroke-width="1.3" />
-            <rect x="44" y="29" width="14" height="58" fill="#ddb885" stroke="#6b421c" stroke-width="1.3" />
-            <rect x="220" y="29" width="14" height="58" fill="#ddb885" stroke="#6b421c" stroke-width="1.3" />
-            <rect x="74" y="42" width="130" height="44" rx="3" fill="#facc15" fill-opacity="0.82" stroke="#854d0e" stroke-width="1.1" />
-            <text x="139" y="63" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9.5" font-weight="700" fill="#713f12">TT 馬達（高 23mm · 長 65mm）</text>
-            <text x="139" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#1d5441">內徑 85 × 30 mm ✓</text>
-            <text x="139" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">上方 3 mm 蓋板（95 mm）</text>
-            <text x="242" y="28" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">← t = 3 mm</text>
-            <text x="242" y="59" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#6b421c">← 側牆 5 mm</text>
-            <text x="242" y="73" font-family="JetBrains Mono, monospace" font-size="9" fill="#43504a">側高 30 mm</text>
-            <text x="44" y="99" font-family="Noto Sans TC, sans-serif" font-size="9.5" fill="#5e6b64">外徑 95×95×33 mm（上方 3mm 輕蓋，四邊 5mm 高強度支撐）</text>
+            <rect x="64" y="10" width="144" height="8" rx="3" fill="#e6f0ec" stroke="#1d5441" stroke-width="1.2" />
+            <text x="136" y="16.5" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="7.5" font-weight="700" fill="#1d5441">上方旋轉展示盤</text>
+            <rect x="131" y="18" width="10" height="20" fill="#ffffff" stroke="#1f2937" stroke-width="1.1" />
+            <rect x="46" y="30" width="180" height="8" fill="#f0e1c6" stroke="#1d5441" stroke-width="1.2" />
+            <rect x="46" y="38" width="13" height="60" fill="#ddb885" stroke="#6b421c" stroke-width="1.2" />
+            <rect x="213" y="38" width="13" height="60" fill="#ddb885" stroke="#6b421c" stroke-width="1.2" />
+            <rect x="108" y="38" width="74" height="39" rx="2.5" fill="#facc15" fill-opacity="0.88" stroke="#854d0e" stroke-width="1.1" />
+            <rect x="131" y="77" width="10" height="16" fill="#f8fafc" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2 1" />
+            <text x="145" y="56" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="8.5" font-weight="700" fill="#713f12">TT 馬達鎖上板</text>
+            <text x="145" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#713f12">高 19mm (雙軸 27.5)</text>
+            <text x="234" y="25" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#c43225">← 穿軸 5.5mm</text>
+            <text x="234" y="38" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1d5441">← 上板 3mm</text>
+            <text x="234" y="64" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#6b421c">← 四邊 5mm</text>
+            <text x="234" y="77" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#43504a">內高 30mm ✓</text>
+            <text x="46" y="109" font-family="Noto Sans TC, sans-serif" font-size="9" fill="#5e6b64">中心對齊 (47.5, 47.5) · 5mm 四邊配重穩固、3mm 上板好穿軸</text>
           `;
         } else {
           badge.textContent = '全板厚 t = 3 mm';
           svg.innerHTML = `
-            <line x1="34" y1="18" x2="258" y2="18" stroke="#225468" stroke-width="1" />
-            <line x1="34" y1="13" x2="34" y2="36" stroke="#225468" stroke-width="0.8" />
-            <line x1="258" y1="13" x2="258" y2="36" stroke="#225468" stroke-width="0.8" />
-            <rect x="118" y="9" width="56" height="16" fill="#f9f6ef" />
-            <text x="146" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#225468">95 mm</text>
             <rect x="34" y="42" width="224" height="14" fill="#f0e1c6" stroke="#1d5441" stroke-width="1.3" />
-            <line x1="262" y1="42" x2="282" y2="42" stroke="#c43225" stroke-width="0.85" />
-            <line x1="262" y1="56" x2="282" y2="56" stroke="#c43225" stroke-width="0.85" />
-            <text x="285" y="53" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#c43225">3 mm</text>
-            <text x="34" y="82" font-family="Noto Sans TC, sans-serif" font-size="10" fill="#5e6b64">原始作業版本：5 片皆為 3 mm 木板（組裝方盒時會因板厚產生對接干涉）</text>
+            <text x="146" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#225468">95 mm</text>
+            <text x="274" y="53" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#c43225">3 mm</text>
+            <text x="34" y="84" font-family="Noto Sans TC, sans-serif" font-size="10" fill="#5e6b64">原始全 3mm 版本（供對照）</text>
           `;
         }
       }
 
       /* ============================================================
-       * 4. Interactive 3D Isometric Preview (5mm Walls + 3mm Top + TT Motor!)
+       * 4. Interactive 3D Rotating Turntable Preview
        * ============================================================ */
       function renderIso3D() {
         const svg = document.getElementById('isoSvg');
-        const t = (100 - state.explode) / 100; // 0 = assembled, 1 = exploded
+        const t = (100 - state.explode) / 100;
         const yawRad = (state.yaw * Math.PI) / 180;
-        const pitchRad = (32 * Math.PI) / 180;
-
+        const pitchRad = (31 * Math.PI) / 180;
         const cosY = Math.cos(yawRad), sinY = Math.sin(yawRad);
         const cosP = Math.cos(pitchRad), sinP = Math.sin(pitchRad);
-
-        const scale = 1.24;
-        const cx = 170;
-        const cy = 132;
+        const scale = 1.18, cx = 170, cy = 142;
 
         function project(x, y, z) {
           const rx = x * cosY - y * sinY;
           const ry = x * sinY + y * cosY;
-          return {
-            sx: cx + rx * scale,
-            sy: cy + (ry * sinP - z * cosP) * scale,
-            depth: ry * cosP + z * sinP
-          };
+          return { sx: cx + rx * scale, sy: cy + (ry * sinP - z * cosP) * scale, depth: ry * cosP + z * sinP };
         }
 
-        const gap = t * 24;
-        const lift = t * 28;
+        const gap = t * 22;
+        const liftTop = t * 24;
+        const liftDisc = t * 44;
         const boxes = [];
 
-        if (state.mode === 'ttbox') {
-          // 4 walls of thickness 5mm sitting around z = -15..15:
-          // Front B1: 95 x 5 x 30 at y = +42.5..+47.5
-          // Back  B2: 95 x 5 x 30 at y = -47.5..-42.5
-          // Left  B3: 5 x 85 x 30 at x = -47.5..-42.5
-          // Right B4: 5 x 85 x 30 at x = +42.5..+47.5
-          // Top Lid A: 95 x 95 x 3 at z = +15..+18 (lifts UP when exploded!)
-          // Yellow TT Motor inside: 65 x 19 x 23 sitting at z = -14..+9, plus white shaft!
+        if (state.mode === 'turntable') {
+          // 5mm walls (z: -15..+15)
           boxes.push(
-            { id: 'TT_BODY',  x0: -35, y0: 18, z0: -14, dx: 45, dy: 19, dz: 23, tone: 'motor' },
-            { id: 'TT_DC',    x0: 10,  y0: 20, z0: -12, dx: 20, dy: 15, dz: 19, tone: 'metal' },
-            { id: 'TT_SHAFT', x0: -27, y0: 11, z0: -5,  dx: 5.5, dy: 38, dz: 5.5, tone: 'shaft' },
             { id: 'B1', x0: -47.5, y0: 42.5 + gap,  z0: -15, dx: 95, dy: 5,  dz: 30, tone: 'w5' },
             { id: 'B2', x0: -47.5, y0: -47.5 - gap, z0: -15, dx: 95, dy: 5,  dz: 30, tone: 'w5' },
             { id: 'B3', x0: -47.5 - gap, y0: -42.5, z0: -15, dx: 5,  dy: 85, dz: 30, tone: 'w5' },
-            { id: 'B4', x0: 42.5 + gap,  y0: -42.5, z0: -15, dx: 5,  dy: 85, dz: 30, tone: 'w5' },
-            { id: 'A',  x0: -47.5, y0: -47.5, z0: 15 + lift, dx: 95, dy: 95, dz: 3,  tone: 'w3' }
+            { id: 'B4', x0: 42.5 + gap,  y0: -42.5, z0: -15, dx: 5,  dy: 85, dz: 30, tone: 'w5' }
           );
+
+          // TT motor centered on (0,0) flat underneath top plate (z: -4..+15)
+          if (state.motor === 'ltype') {
+            boxes.push(
+              { id: 'TT_G', x0: -11, y0: -11.25, z0: -4, dx: 45, dy: 22.5, dz: 19, tone: 'motor' },
+              { id: 'TT_D', x0: 14,  y0: 11.25,  z0: -3, dx: 20, dy: 20,   dz: 17, tone: 'metal' }
+            );
+          } else {
+            // straight0 (or visual straight tail protruding slightly if straight0)
+            boxes.push(
+              { id: 'TT_G', x0: -11, y0: -11.25, z0: -4, dx: 45, dy: 22.5, dz: 19, tone: 'motor' },
+              { id: 'TT_D', x0: 34,  y0: -10,    z0: -3, dx: 20, dy: 20,   dz: 17, tone: 'metal' }
+            );
+          }
+          // Vertical white shaft pointing UP from motor center (0,0)
+          boxes.push({ id: 'TT_S', x0: -2.7, y0: -2.7, z0: 15, dx: 5.4, dy: 5.4, dz: 10 + liftTop * 0.5, tone: 'shaft' });
+          // 3mm Top plate A (95x95x3)
+          boxes.push({ id: 'A', x0: -47.5, y0: -47.5, z0: 15 + liftTop, dx: 95, dy: 95, dz: 3, tone: 'w3' });
         } else {
-          const baseZ = -18 - lift * 0.4;
-          const wallZ = -15 + lift * 0.25;
           boxes.push(
-            { id: 'A',  x0: -47.5, y0: -47.5, z0: baseZ, dx: 95, dy: 95, dz: 3,  tone: 'w3' },
-            { id: 'B1', x0: -46,   y0: 46 + gap,  z0: wallZ, dx: 95, dy: 3,  dz: 30, tone: 'w3' },
-            { id: 'B2', x0: -49,   y0: -49 - gap, z0: wallZ, dx: 95, dy: 3,  dz: 30, tone: 'w3' },
-            { id: 'B3', x0: 46 + gap, y0: -49,    z0: wallZ, dx: 3,  dy: 95, dz: 30, tone: 'w3' },
-            { id: 'B4', x0: -49 - gap, y0: -46,   z0: wallZ, dx: 3,  dy: 95, dz: 30, tone: 'w3' }
+            { id: 'A',  x0: -47.5, y0: -47.5, z0: -18 - liftTop * 0.3, dx: 95, dy: 95, dz: 3,  tone: 'w3' },
+            { id: 'B1', x0: -46,   y0: 46 + gap,  z0: -15, dx: 95, dy: 3,  dz: 30, tone: 'w3' },
+            { id: 'B2', x0: -49,   y0: -49 - gap, z0: -15, dx: 95, dy: 3,  dz: 30, tone: 'w3' },
+            { id: 'B3', x0: 46 + gap, y0: -49,    z0: -15, dx: 3,  dy: 95, dz: 30, tone: 'w3' },
+            { id: 'B4', x0: -49 - gap, y0: -46,   z0: -15, dx: 3,  dy: 95, dz: 30, tone: 'w3' }
           );
         }
 
@@ -2404,7 +1474,6 @@
             project(b.x0 + b.dx, b.y0 + b.dy, b.z0 + b.dz),
             project(b.x0,        b.y0 + b.dy, b.z0 + b.dz)
           ];
-
           [
             { idx: [4, 5, 6, 7], fill: pal.top },
             { idx: [0, 3, 2, 1], fill: pal.sideB },
@@ -2419,45 +1488,70 @@
               points: pts.map(p => `${p.sx.toFixed(1)},${p.sy.toFixed(1)}`).join(' '),
               fill: q.fill,
               stroke: pal.stroke,
-              opacity: (b.id === 'A' && state.mode === 'ttbox' && t < 0.15) ? 0.78 : 1
+              opacity: (b.id === 'A' && state.mode === 'turntable' && t < 0.2) ? 0.72 : 1
             });
           });
         });
 
         faces.sort((a, b) => a.depth - b.depth);
-        const polyHtml = faces.map(f =>
+        let polyHtml = faces.map(f =>
           `<polygon points="${f.points}" fill="${f.fill}" fill-opacity="${f.opacity}" stroke="${f.stroke}" stroke-width="0.9" stroke-linejoin="round" />`
         ).join('');
 
+        // Draw circular rotating display turntable platter on top in turntable mode!
+        if (state.mode === 'turntable') {
+          const discZ = 21 + liftDisc;
+          const R = 41;
+          const N = 28;
+          const topPts = [], botPts = [];
+          for (let i = 0; i < N; i++) {
+            const a = (i / N) * Math.PI * 2 + state.spinAngle;
+            const px = R * Math.cos(a), py = R * Math.sin(a);
+            topPts.push(project(px, py, discZ + 3));
+            botPts.push(project(px, py, discZ));
+          }
+          const topPoly = topPts.map(p => `${p.sx.toFixed(1)},${p.sy.toFixed(1)}`).join(' ');
+          const botPoly = botPts.map(p => `${p.sx.toFixed(1)},${p.sy.toFixed(1)}`).join(' ');
+          // Spinning index marks on top of the display disc so rotation is clearly visible!
+          const cTop = project(0, 0, discZ + 3);
+          const mk1 = project(R * 0.8 * Math.cos(state.spinAngle), R * 0.8 * Math.sin(state.spinAngle), discZ + 3);
+          const mk2 = project(R * 0.8 * Math.cos(state.spinAngle + Math.PI / 2), R * 0.8 * Math.sin(state.spinAngle + Math.PI / 2), discZ + 3);
+          const mk3 = project(R * 0.8 * Math.cos(state.spinAngle + Math.PI), R * 0.8 * Math.sin(state.spinAngle + Math.PI), discZ + 3);
+
+          polyHtml += `
+            <polygon points="${botPoly}" fill="#b7d4c8" stroke="#1d5441" stroke-width="0.9" />
+            <polygon points="${topPoly}" fill="#e6f2ed" fill-opacity="0.92" stroke="#1d5441" stroke-width="1.1" />
+            <line x1="${cTop.sx.toFixed(1)}" y1="${cTop.sy.toFixed(1)}" x2="${mk1.sx.toFixed(1)}" y2="${mk1.sy.toFixed(1)}" stroke="#c43225" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="${cTop.sx.toFixed(1)}" y1="${cTop.sy.toFixed(1)}" x2="${mk2.sx.toFixed(1)}" y2="${mk2.sy.toFixed(1)}" stroke="#1d5441" stroke-width="1" opacity="0.55" />
+            <line x1="${cTop.sx.toFixed(1)}" y1="${cTop.sy.toFixed(1)}" x2="${mk3.sx.toFixed(1)}" y2="${mk3.sy.toFixed(1)}" stroke="#1d5441" stroke-width="1" opacity="0.55" />
+            <circle cx="${cTop.sx.toFixed(1)}" cy="${cTop.sy.toFixed(1)}" r="3.2" fill="#1d5441" />
+          `;
+        }
+
         svg.innerHTML = `
           <g>${polyHtml}</g>
-          <text x="10" y="218" font-family="JetBrains Mono, monospace" font-size="10" fill="#5e6b64">${state.mode === 'ttbox' ? '上方 3mm (95×95) ＋ 四邊 5mm ＋ 黃色 TT 馬達' : '原始全 3mm 零件示意'}</text>
+          <text x="10" y="229" font-family="JetBrains Mono, monospace" font-size="9.8" fill="#5e6b64">${state.mode === 'turntable' ? '旋轉展示圓盤 ＋ 3mm 上板置中穿軸 ＋ 5mm 四邊底座' : '原始全 3mm 零件示意'}</text>
         `;
       }
 
       /* ============================================================
-       * 5. Render UI & Sync Controls
+       * 5. Render UI
        * ============================================================ */
       function renderLayoutButtons() {
         const host = document.getElementById('layoutButtons');
         const list = MODE_LAYOUTS[state.mode];
-        if (!list.some(l => l.id === state.layout)) {
-          state.layout = list[0].id;
-        }
+        if (!list.some(l => l.id === state.layout)) state.layout = list[0].id;
         host.innerHTML = list.map(l =>
           `<button class="seg-btn ${state.layout === l.id ? 'active' : ''}" type="button" data-layout="${l.id}">${l.label}</button>`
         ).join('');
-
         host.querySelectorAll('[data-layout]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.layout = btn.getAttribute('data-layout');
             const stockEl = document.getElementById('stockSelect');
             if ((state.layout === 'a5mix' || state.layout === 'sheet5mm' || state.layout === 'sheet3mm') && state.stock === 'a5l') {
-              state.stock = 'a5p';
-              stockEl.value = 'a5p';
+              state.stock = 'a5p'; stockEl.value = 'a5p';
             } else if (state.layout === 'compact' && state.stock === 'a5p') {
-              state.stock = 'a5l';
-              stockEl.value = 'a5l';
+              state.stock = 'a5l'; stockEl.value = 'a5l';
             }
             renderAll();
           });
@@ -2467,43 +1561,63 @@
       function renderAll() {
         renderLayoutButtons();
         const plan = computePlan();
-        const isTT = state.mode === 'ttbox';
+        const isTT = state.mode === 'turntable';
 
-        // Header & mode-specific banners
         document.getElementById('headerTitle').textContent = isTT
-          ? '生活科技作業｜TT 馬達小方盒裁切圖'
+          ? '生活科技作業｜TT 馬達旋轉展示盤裁切圖'
           : '生活科技作業｜3mm 木板 A5 線路切割圖';
         document.getElementById('headerSub').textContent = isTT
-          ? '四邊 5mm（95×30 ×2 ＋ 85×30 ×2）＋ 上方 3mm（95×95 ×1）｜ 內徑 85×85×30 mm'
+          ? '軸心置中 (47.5, 47.5) ｜ 上方 3mm（穿軸剩 5.5mm）＋ 四邊 5mm（內徑 85×85×30 mm）'
           : 'A5 (148×210 mm) ｜ 全 3mm ｜ 1 × (95×95 mm) ＋ 4 × (95×30 mm)';
-        document.getElementById('splitNotice').style.display = isTT ? 'flex' : 'none';
+
         document.getElementById('chipHoles').style.display = isTT ? 'inline-flex' : 'none';
+        document.getElementById('motorTypeField').style.display = isTT ? 'flex' : 'none';
         document.getElementById('thicknessLegend').style.display = isTT ? 'flex' : 'none';
+        document.getElementById('btnSpin').style.display = isTT ? 'inline-flex' : 'none';
         document.getElementById('tbMaterial').textContent = isTT ? '5mm四邊＋3mm上板' : '全 3mm 木板';
 
-        // Overflow warning
-        const warn = document.getElementById('overflowWarning');
-        const warnText = document.getElementById('overflowText');
-        if (plan.overflow) {
-          warn.classList.add('show');
-          warnText.textContent = `目前排料需 ${fmtNum(plan.reqW)} × ${fmtNum(plan.reqH)} mm，已超出所選板材（${fmtNum(plan.boardW)} × ${fmtNum(plan.boardH)} mm），建議切換較大板材或改用 A5 混排／雙欄排版。`;
+        // Contextual motor fit notice banner
+        const notice = document.getElementById('motorNotice');
+        if (!isTT) {
+          notice.style.display = 'none';
         } else {
-          warn.classList.remove('show');
+          notice.style.display = 'flex';
+          if (state.motor === 'ltype') {
+            notice.className = 'info-banner';
+            notice.innerHTML = '<span><strong>✓ L 型 TT 馬達置中檢核通過：</strong>軸心鎖在 (47.5, 47.5) 時，馬達尾端距軸心僅 <strong>34 mm ≤ 42.5 mm</strong>，可完全藏入 85×85 盒內不撞牆！（分板提醒：A 用 3mm、B1～B4 用 5mm）</span>';
+          } else if (state.motor === 'straight0') {
+            notice.className = 'info-banner alert-mode';
+            notice.innerHTML = '<span><strong>⚠ 直型 TT 馬達置中（0°）會超出內牆 11.5 mm：</strong>已在 5mm 右側板 <strong>B4</strong> 自動加入 <strong>22 × 20 mm 尾端避讓穿槽</strong>，讓馬達尾端順利穿出後方！</span>';
+          } else {
+            notice.className = 'info-banner alert-mode';
+            notice.innerHTML = '<span><strong>⚠ 直型 TT 馬達 45° 斜擺：</strong>尾端轉角座標為 <strong>45.25 mm &gt; 42.5 mm</strong>，會微碰角落約 <strong>2.8 mm</strong>！建議改用 L 型 TT 馬達，或將外徑放大至 <strong>105×105 mm</strong>。</span>';
+          }
         }
 
         // KPIs
+        const fitMap = {
+          ltype:      { val: 'L 型免開側槽', sub: 'L 型馬達 34mm 可藏入 ✓' },
+          straight0:  { val: '直型 0° (開尾槽)', sub: '尾長 54mm → B4 開 22×20 槽' },
+          straight45: { val: '直型 45° (碰角)', sub: '尾角 45.3mm 碰角 2.8mm ⚠' }
+        };
+        document.getElementById('motorTypeVal').textContent = fitMap[state.motor].val;
+        document.getElementById('kpiFitStatus').textContent = isTT ? fitMap[state.motor].sub : '原始全 3mm 版本';
+        document.getElementById('kpiShaft').textContent = isTT ? '5.5 mm ✓' : '—';
         document.getElementById('minSizeBadge').textContent = `最小 ${fmtNum(plan.reqW)}×${fmtNum(plan.reqH)} mm`;
-        document.getElementById('kpiCavity').textContent = isTT ? '85 × 85 × 30 mm' : '未扣板厚 (干涉)';
-        document.getElementById('kpiCavitySub').textContent = isTT ? 'TT 馬達 70×23×19 mm ✓' : '請改看 TT 盒修正版';
-        document.getElementById('kpiUsage').textContent = `${plan.usagePct.toFixed(1)}%`;
-        document.getElementById('kpiBoardDim').textContent = `板材 ${fmtNum(plan.boardW)} × ${fmtNum(plan.boardH)} mm`;
         document.getElementById('stockVal').textContent = STOCK_PRESETS[state.stock].label;
         document.getElementById('kerfVal').textContent = `${fmtNum(state.kerf)} mm`;
         document.getElementById('marginVal').textContent = `${fmtNum(state.margin)} mm`;
         document.getElementById('cutTotalLen').textContent = `總周長約 ${plan.totalCutLen} mm`;
-        document.getElementById('isoNote').textContent = isTT ? '外徑 95×95×33 mm' : '全 3mm 零件對照';
 
-        // Render main 2D SVG
+        const warn = document.getElementById('overflowWarning');
+        if (plan.overflow) {
+          warn.classList.add('show');
+          document.getElementById('overflowText').textContent = `目前排料需 ${fmtNum(plan.reqW)} × ${fmtNum(plan.reqH)} mm，已超出所選板材（${fmtNum(plan.boardW)} × ${fmtNum(plan.boardH)} mm）。`;
+        } else {
+          warn.classList.remove('show');
+        }
+
+        // Main 2D SVG
         const svgEl = document.getElementById('cuttingSvg');
         const built = buildCuttingSvgContent(plan);
         svgEl.setAttribute('viewBox', `0 0 ${built.totalW} ${built.totalH}`);
@@ -2519,21 +1633,16 @@
           });
         });
 
-        // BOM table
+        // BOM
         document.getElementById('bomCount').textContent = `顯示 ${plan.placements.length} 片`;
-        document.getElementById('bomBody').innerHTML = plan.placements.map(p => {
-          const isSel = state.selectedId === p.id;
-          return `<tr class="${isSel ? 'selected' : ''}" data-piece-id="${p.id}">
+        document.getElementById('bomBody').innerHTML = plan.placements.map(p => `
+          <tr class="${state.selectedId === p.id ? 'selected' : ''}" data-piece-id="${p.id}">
             <td><span class="part-badge ${p.t === 5 ? 't5' : 't3'}">${p.id}</span></td>
             <td>${p.name}</td>
             <td class="mono">${p.t} mm</td>
             <td class="mono">${p.w} × ${p.h}</td>
-          </tr>`;
-        }).join('');
-
-        document.getElementById('bomTotalLabel').textContent = isTT
-          ? `合計（${plan.placements.length} 片）`
-          : '合計（全 3 mm × 5 片）';
+          </tr>
+        `).join('');
         document.getElementById('bomVol').textContent = `${(plan.partsVol / 1000).toFixed(1)} cm³`;
         document.getElementById('bomArea').textContent = `${(plan.partsArea / 100).toFixed(2)} cm²`;
 
@@ -2545,30 +1654,18 @@
           });
         });
 
-        // Selected detail
         const detailEl = document.getElementById('selectedDetail');
         if (state.selectedId) {
           const p = plan.placements.find(item => item.id === state.selectedId);
-          if (p) {
-            const extra = (p.id === 'B1' && isTT) ? ' · 含 Ø8 軸孔 & M3×2 鎖孔'
-              : (p.id === 'A' && isTT ? ' · 含 12×6 出線槽' : '');
-            detailEl.innerHTML = `
-              <div><strong>${p.id}｜${p.name}</strong>：<span class="mono">${p.w}×${p.h}×${p.t} mm</span>${extra}</div>
-              <div class="mono">起點 (${fmtNum(p.x)}, ${fmtNum(p.y)}) mm</div>
-            `;
-          } else {
-            detailEl.innerHTML = `<span>此零件不在目前分板視圖中，請切換至「A5 總圖」檢視全部 5 片。</span>`;
-          }
+          detailEl.innerHTML = p
+            ? `<div><strong>${p.id}｜${p.name}</strong>：<span class="mono">${p.w}×${p.h}×${p.t} mm</span></div><div class="mono">起點 (${fmtNum(p.x)}, ${fmtNum(p.y)}) mm</div>`
+            : `<span>此零件不在目前分板視圖中，請切換至「A5 總圖」檢視全部 5 片。</span>`;
         } else {
           detailEl.innerHTML = `<span>點選表格或圖紙任一片木板，可高亮顯示該片厚度、位置與孔位。</span>`;
         }
 
-        // Steps
         document.getElementById('stepsList').innerHTML = plan.steps.map(s => `
-          <li class="step-item">
-            <span class="step-num">${s.num}</span>
-            <span>${s.text}</span>
-          </li>
+          <li class="step-item"><span class="step-num">${s.num}</span><span>${s.text}</span></li>
         `).join('');
 
         renderProfileSvg();
@@ -2576,319 +1673,210 @@
       }
 
       /* ============================================================
-       * 6. Exports: 1:1 Print, Vector SVG, High-Res PNG
+       * 6. Exports + Verified ISO/IEC 18004 QR Code
        * ============================================================ */
       function showToast(msg) {
         const t = document.getElementById('toast');
-        t.textContent = msg;
-        t.classList.add('show');
+        t.textContent = msg; t.classList.add('show');
         clearTimeout(showToast._timer);
         showToast._timer = setTimeout(() => t.classList.remove('show'), 2600);
       }
-
-      function escapeHtml(str) {
-        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
-      function getTitleMeta() {
-        return {
-          title: document.getElementById('tbTitle').value.trim() || '生活科技｜TT 馬達小方盒裁切圖',
-          date: document.getElementById('tbDate').value.trim(),
-          cls: document.getElementById('tbClass').value.trim() || '＿＿＿',
-          no: document.getElementById('tbNo').value.trim() || '＿＿',
-          name: document.getElementById('tbName').value.trim() || '＿＿＿＿'
-        };
+      const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const getTitleMeta = () => ({
+        title: document.getElementById('tbTitle').value.trim() || '生活科技｜TT 馬達旋轉展示盤裁切圖',
+        date: document.getElementById('tbDate').value.trim(),
+        cls: document.getElementById('tbClass').value.trim() || '＿＿＿',
+        no: document.getElementById('tbNo').value.trim() || '＿＿',
+        name: document.getElementById('tbName').value.trim() || '＿＿＿＿'
+      });
+      function triggerDownload(blob, filename) {
+        const a = document.createElement('a'), url = URL.createObjectURL(blob);
+        a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
 
       function handlePrint1to1() {
-        const plan = computePlan();
-        const meta = getTitleMeta();
-        const built = buildCuttingSvgContent(plan, { forPrint: true });
-
-        let pageStyle = document.getElementById('dynamicPageStyle');
-        if (!pageStyle) {
-          pageStyle = document.createElement('style');
-          pageStyle.id = 'dynamicPageStyle';
-          document.head.appendChild(pageStyle);
-        }
-        const needLandscape = built.totalW > 194 && built.totalW > built.totalH;
-        pageStyle.textContent = `@media print { @page { size: A4 ${needLandscape ? 'landscape' : 'portrait'}; margin: 8mm; } }`;
-
-        const specText = state.mode === 'ttbox'
-          ? '四邊 5mm（95×30 ×2 ＋ 85×30 ×2）＋ 上方 3mm（95×95 ×1）｜內徑 85×85×30 mm'
-          : '全 3mm 木板｜1×(95×95 mm) ＋ 4×(95×30 mm)';
-
+        const plan = computePlan(), meta = getTitleMeta(), built = buildCuttingSvgContent(plan, { forPrint: true });
+        let ps = document.getElementById('dynamicPageStyle');
+        if (!ps) { ps = document.createElement('style'); ps.id = 'dynamicPageStyle'; document.head.appendChild(ps); }
+        ps.textContent = `@media print { @page { size: A4 ${built.totalW > 194 && built.totalW > built.totalH ? 'landscape' : 'portrait'}; margin: 8mm; } }`;
         document.getElementById('printSheet').innerHTML = `
           <div class="print-header">
-            <div>
-              <h2 class="print-title">${escapeHtml(meta.title)}</h2>
-              <div class="print-meta">${specText} ｜ 比例 1:1（列印請選「實際大小 / 100%」）</div>
-            </div>
-            <div class="print-meta" style="text-align:right;">
-              班級：${escapeHtml(meta.cls)}　座號：${escapeHtml(meta.no)}　姓名：${escapeHtml(meta.name)}<br/>
-              日期：${escapeHtml(meta.date)}　板材：${fmtNum(plan.boardW)}×${fmtNum(plan.boardH)} mm
-            </div>
+            <div><h2 class="print-title">${escapeHtml(meta.title)}</h2><div class="print-meta">TT 馬達置中旋轉展示盤｜四邊 5mm (95×30×2＋85×30×2)＋上方 3mm (95×95 中心Ø8軸孔)｜比例 1:1</div></div>
+            <div class="print-meta" style="text-align:right;">班級：${escapeHtml(meta.cls)}　座號：${escapeHtml(meta.no)}　姓名：${escapeHtml(meta.name)}<br/>日期：${escapeHtml(meta.date)}　板材：${fmtNum(plan.boardW)}×${fmtNum(plan.boardH)} mm</div>
           </div>
-          <div class="print-svg-host">
-            <svg xmlns="http://www.w3.org/2000/svg" width="${built.totalW}mm" height="${built.totalH}mm" viewBox="0 0 ${built.totalW} ${built.totalH}">
-              ${built.inner}
-            </svg>
-          </div>
-          <div class="print-footer">
-            <span>零件總面積：${(plan.partsArea / 100).toFixed(2)} cm² ｜ 鋸路：${fmtNum(state.kerf)} mm ｜ 留白：${fmtNum(state.margin)} mm</span>
-            <span>列印後請用直尺量測「50 mm 校正比例尺」確認 1:1 準確度</span>
-          </div>
+          <div class="print-svg-host"><svg xmlns="http://www.w3.org/2000/svg" width="${built.totalW}mm" height="${built.totalH}mm" viewBox="0 0 ${built.totalW} ${built.totalH}">${built.inner}</svg></div>
+          <div class="print-footer"><span>零件面積：${(plan.partsArea / 100).toFixed(2)} cm² ｜ 鋸路：${fmtNum(state.kerf)} mm ｜ 留白：${fmtNum(state.margin)} mm</span><span>列印請選「實際大小 / 100%」並以 50 mm 比例尺核對</span></div>
         `;
         window.print();
       }
 
-      function triggerDownload(blob, filename) {
-        const a = document.createElement('a');
-        const url = URL.createObjectURL(blob);
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-
       function handleDownloadSvg() {
-        const plan = computePlan();
-        const built = buildCuttingSvgContent(plan, { forLaser: false, forPrint: state.style === 'blueprint' });
-        const svgString = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${built.totalW}mm" height="${built.totalH}mm" viewBox="0 0 ${built.totalW} ${built.totalH}">\n${built.inner}\n</svg>`;
-        const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-        triggerDownload(blob, `tt-motor-box-${state.mode}-${state.layout}.svg`);
+        const plan = computePlan(), built = buildCuttingSvgContent(plan, { forPrint: state.style === 'blueprint' });
+        const svgStr = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${built.totalW}mm" height="${built.totalH}mm" viewBox="0 0 ${built.totalW} ${built.totalH}">\n${built.inner}\n</svg>`;
+        triggerDownload(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }), `tt-turntable-${state.layout}.svg`);
         showToast('已下載 1:1 毫米比例 SVG 向量檔！');
       }
 
       function handleDownloadPng() {
-        const plan = computePlan();
-        const meta = getTitleMeta();
-        const built = buildCuttingSvgContent(plan, { forPrint: false });
-        const extraTop = 26, extraBottom = 18;
-        const outW = Math.max(built.totalW, 180);
-        const offsetX = (outW - built.totalW) / 2;
-        const outH = built.totalH + extraTop + extraBottom;
-        const subText = state.mode === 'ttbox'
-          ? '四邊 5mm (95×30×2 + 85×30×2) + 上方 3mm (95×95×1) | 內空 85×85×30 mm (可放 TT 馬達)'
-          : '3mm 木板 | 1×(95×95 mm) + 4×(95×30 mm)';
-
+        const plan = computePlan(), meta = getTitleMeta(), built = buildCuttingSvgContent(plan);
+        const extraTop = 26, extraBottom = 18, outW = Math.max(built.totalW, 180), ox = (outW - built.totalW) / 2, outH = built.totalH + extraTop + extraBottom;
         const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${outW * 8}" height="${outH * 8}" viewBox="0 0 ${outW} ${outH}">
           <rect width="${outW}" height="${outH}" fill="#fffdf9" />
           <text x="10" y="13" font-family="Noto Sans TC, sans-serif" font-size="7.5" font-weight="700" fill="#1b2420">${escapeHtml(meta.title)}</text>
-          <text x="10" y="21.5" font-family="JetBrains Mono, monospace" font-size="4.4" fill="#5e6b64">${subText} | ${escapeHtml(meta.cls)} ${escapeHtml(meta.no)} ${escapeHtml(meta.name)}</text>
+          <text x="10" y="21.5" font-family="JetBrains Mono, monospace" font-size="4.3" fill="#5e6b64">TT 置中旋轉展示盤 | 四邊 5mm (95×30×2 + 85×30×2) + 上方 3mm (95×95 中心 Ø8) | ${escapeHtml(meta.cls)} ${escapeHtml(meta.no)} ${escapeHtml(meta.name)}</text>
           <line x1="8" y1="25" x2="${outW - 8}" y2="25" stroke="#d8d0c0" stroke-width="0.5" />
-          <g transform="translate(${offsetX}, ${extraTop})">${built.inner}</g>
-          <text x="${outW / 2}" y="${outH - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="4.5" fill="#6c7972">板材 ${fmtNum(plan.boardW)}×${fmtNum(plan.boardH)} mm | 利用率 ${plan.usagePct.toFixed(1)}% | 面積 ${(plan.partsArea / 100).toFixed(2)} cm² | 單位：mm</text>
+          <g transform="translate(${ox}, ${extraTop})">${built.inner}</g>
+          <text x="${outW / 2}" y="${outH - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="4.4" fill="#6c7972">板材 ${fmtNum(plan.boardW)}×${fmtNum(plan.boardH)} mm | 利用率 ${plan.usagePct.toFixed(1)}% | 單位：mm</text>
         </svg>`;
-
-        const img = new Image();
-        const url = URL.createObjectURL(new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' }));
+        const img = new Image(), url = URL.createObjectURL(new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' }));
         img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const sc = Math.min(2400 / outW, 10);
-          canvas.width = Math.round(outW * sc);
-          canvas.height = Math.round(outH * sc);
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#fffdf9';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          URL.revokeObjectURL(url);
-          canvas.toBlob(png => {
-            if (png) {
-              triggerDownload(png, `tt-motor-box-${state.mode}-${state.layout}.png`);
-              showToast('已下載高解析度 PNG 裁切圖！');
-            }
-          }, 'image/png');
+          const canvas = document.createElement('canvas'), sc = Math.min(2400 / outW, 10);
+          canvas.width = Math.round(outW * sc); canvas.height = Math.round(outH * sc);
+          const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fffdf9'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url);
+          canvas.toBlob(png => { if (png) { triggerDownload(png, `tt-turntable-${state.layout}.png`); showToast('已下載高解析度 PNG 圖檔！'); } }, 'image/png');
         };
         img.src = url;
       }
 
-      /* ============================================================
-       * 7. Verified Pure-JS ISO/IEC 18004 QR Code Generator (Level M)
-       * ============================================================ */
       const QR = (() => {
-        const VER_M = [
-          null,
-          [26,  10, 1, 16, 0, 0], [44,  16, 1, 28, 0, 0], [70,  26, 1, 44, 0, 0],
-          [100, 18, 2, 32, 0, 0], [134, 24, 2, 43, 0, 0], [172, 16, 4, 27, 0, 0],
-          [196, 18, 4, 31, 0, 0], [242, 22, 2, 38, 2, 39], [292, 22, 3, 36, 2, 37],
-          [346, 26, 4, 43, 1, 44]
-        ];
-        const ALIGN_POS = [
-          null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
-          [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
-        ];
-        const VERSION_INFO = { 7: 0x07C94, 8: 0x085BC, 9: 0x09A99, 10: 0x0A4D3 };
+        const VER_M = [null,[26,10,1,16,0,0],[44,16,1,28,0,0],[70,26,1,44,0,0],[100,18,2,32,0,0],[134,24,2,43,0,0],[172,16,4,27,0,0],[196,18,4,31,0,0],[242,22,2,38,2,39],[292,22,3,36,2,37],[346,26,4,43,1,44]];
+        const ALIGN = [null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+        const VINFO = {7:0x07C94,8:0x085BC,9:0x09A99,10:0x0A4D3};
         const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
-        for (let i = 0, x = 1; i < 255; i++) {
-          EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D;
-        }
+        for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
         for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-        const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
-
-        function rsEncode(data, ecLen) {
-          let gen = [1];
-          for (let i = 0; i < ecLen; i++) {
-            const next = new Array(gen.length + 1).fill(0);
-            for (let j = 0; j < gen.length; j++) {
-              next[j] ^= gen[j];
-              next[j + 1] ^= gfMul(gen[j], EXP[i]);
-            }
-            gen = next;
-          }
-          const rem = new Array(ecLen).fill(0);
-          for (const b of data) {
-            const f = b ^ rem.shift();
-            rem.push(0);
-            for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], f);
-          }
-          return rem;
+        const mul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+        function rs(data, ec) {
+          let g = [1];
+          for (let i = 0; i < ec; i++) { const n = new Array(g.length + 1).fill(0); for (let j = 0; j < g.length; j++) { n[j] ^= g[j]; n[j + 1] ^= mul(g[j], EXP[i]); } g = n; }
+          const r = new Array(ec).fill(0);
+          for (const b of data) { const f = b ^ r.shift(); r.push(0); for (let j = 0; j < ec; j++) r[j] ^= mul(g[j + 1], f); }
+          return r;
         }
-
-        function formatBitsM(mask) {
-          const data = (0b00 << 3) | mask;
-          let rem = data << 10;
-          for (let i = 14; i >= 10; i--) if ((rem >> i) & 1) rem ^= 0b10100110111 << (i - 10);
-          return ((data << 10) | rem) ^ 0b101010000010010;
+        function fmtM(m) {
+          const d = (0b00 << 3) | m; let r = d << 10;
+          for (let i = 14; i >= 10; i--) if ((r >> i) & 1) r ^= 0b10100110111 << (i - 10);
+          return ((d << 10) | r) ^ 0b101010000010010;
         }
-
         function encode(text) {
           const bytes = new TextEncoder().encode(text);
           let ver = 1;
-          for (; ver <= 10; ver++) {
-            const s = VER_M[ver];
-            if (Math.ceil((4 + (ver <= 9 ? 8 : 16) + bytes.length * 8) / 8) <= s[2] * s[3] + s[4] * s[5]) break;
-          }
-          const [, ecLen, b1, d1, b2, d2] = VER_M[ver];
-          const dataCap = b1 * d1 + b2 * d2;
-          const bits = [];
+          for (; ver <= 10; ver++) { const s = VER_M[ver]; if (Math.ceil((4 + (ver <= 9 ? 8 : 16) + bytes.length * 8) / 8) <= s[2] * s[3] + s[4] * s[5]) break; }
+          const [, ecLen, b1, d1, b2, d2] = VER_M[ver], cap = b1 * d1 + b2 * d2, bits = [];
           const push = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
           push(0b0100, 4); push(bytes.length, ver <= 9 ? 8 : 16);
           for (const b of bytes) push(b, 8);
-          for (let i = 0; i < 4 && bits.length < dataCap * 8; i++) bits.push(0);
+          for (let i = 0; i < 4 && bits.length < cap * 8; i++) bits.push(0);
           while (bits.length % 8) bits.push(0);
-          const dataCw = [];
-          for (let i = 0; i < bits.length; i += 8) {
-            let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; dataCw.push(v);
-          }
-          for (let pi = 0; dataCw.length < dataCap; pi++) dataCw.push([0xEC, 0x11][pi % 2]);
-          const blocks = [];
-          let off = 0;
-          for (let i = 0; i < b1; i++) { const sl = dataCw.slice(off, off + d1); off += d1; blocks.push({ d: sl, e: rsEncode(sl, ecLen) }); }
-          for (let i = 0; i < b2; i++) { const sl = dataCw.slice(off, off + d2); off += d2; blocks.push({ d: sl, e: rsEncode(sl, ecLen) }); }
+          const dcw = []; for (let i = 0; i < bits.length; i += 8) { let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; dcw.push(v); }
+          for (let pi = 0; dcw.length < cap; pi++) dcw.push([0xEC, 0x11][pi % 2]);
+          const blks = []; let off = 0;
+          for (let i = 0; i < b1; i++) { const sl = dcw.slice(off, off + d1); off += d1; blks.push({ d: sl, e: rs(sl, ecLen) }); }
+          for (let i = 0; i < b2; i++) { const sl = dcw.slice(off, off + d2); off += d2; blks.push({ d: sl, e: rs(sl, ecLen) }); }
           const cw = [];
-          for (let i = 0; i < Math.max(d1, d2); i++) for (const blk of blocks) if (i < blk.d.length) cw.push(blk.d[i]);
-          for (let i = 0; i < ecLen; i++) for (const blk of blocks) cw.push(blk.e[i]);
-
-          const size = ver * 4 + 17;
-          const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
-          const base = Array.from({ length: size }, () => new Uint8Array(size));
-          const setF = (r, c, d) => { if (r >= 0 && r < size && c >= 0 && c < size) { isFunc[r][c] = 1; base[r][c] = d ? 1 : 0; } };
-          const drawFinder = (r0, c0) => {
-            for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
-              const inO = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-              setF(r0 + dr, c0 + dc, inO && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)));
-            }
-          };
-          drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
-          for (let i = 8; i < size - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
-          for (const r of ALIGN_POS[ver]) for (const c of ALIGN_POS[ver]) {
-            if (isFunc[r][c]) continue;
-            for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setF(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-          }
+          for (let i = 0; i < Math.max(d1, d2); i++) for (const b of blks) if (i < b.d.length) cw.push(b.d[i]);
+          for (let i = 0; i < ecLen; i++) for (const b of blks) cw.push(b.e[i]);
+          const sz = ver * 4 + 17, isF = Array.from({ length: sz }, () => new Uint8Array(sz)), base = Array.from({ length: sz }, () => new Uint8Array(sz));
+          const setF = (r, c, d) => { if (r >= 0 && r < sz && c >= 0 && c < sz) { isF[r][c] = 1; base[r][c] = d ? 1 : 0; } };
+          const finder = (r0, c0) => { for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) { const o = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6; setF(r0 + dr, c0 + dc, o && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4))); } };
+          finder(0, 0); finder(0, sz - 7); finder(sz - 7, 0);
+          for (let i = 8; i < sz - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+          for (const r of ALIGN[ver]) for (const c of ALIGN[ver]) { if (isF[r][c]) continue; for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setF(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1); }
           for (let i = 0; i <= 8; i++) if (i !== 6) { setF(8, i, 0); setF(i, 8, 0); }
-          for (let i = 0; i < 8; i++) setF(8, size - 1 - i, 0);
-          for (let i = 0; i < 7; i++) setF(size - 1 - i, 8, 0);
-          setF(size - 8, 8, 1);
-          if (ver >= 7) {
-            const vb = VERSION_INFO[ver];
-            for (let i = 0; i < 18; i++) { const b = (vb >> i) & 1; setF(Math.floor(i / 3), size - 11 + (i % 3), b); setF(size - 11 + (i % 3), Math.floor(i / 3), b); }
-          }
-          const dBits = [];
-          for (const c of cw) for (let i = 7; i >= 0; i--) dBits.push((c >> i) & 1);
+          for (let i = 0; i < 8; i++) setF(8, sz - 1 - i, 0);
+          for (let i = 0; i < 7; i++) setF(sz - 1 - i, 8, 0);
+          setF(sz - 8, 8, 1);
+          if (ver >= 7) { const vb = VINFO[ver]; for (let i = 0; i < 18; i++) { const b = (vb >> i) & 1; setF(Math.floor(i / 3), sz - 11 + (i % 3), b); setF(sz - 11 + (i % 3), Math.floor(i / 3), b); } }
+          const db = []; for (const c of cw) for (let i = 7; i >= 0; i--) db.push((c >> i) & 1);
           let bi = 0, up = true;
-          for (let col = size - 1; col >= 1; col -= 2) {
+          for (let col = sz - 1; col >= 1; col -= 2) {
             if (col === 6) col--;
-            for (let step = 0; step < size; step++) {
-              const r = up ? size - 1 - step : step;
-              for (let dc = 0; dc < 2; dc++) { const c = col - dc; if (!isFunc[r][c]) base[r][c] = bi < dBits.length ? dBits[bi++] : 0; }
-            }
+            for (let s = 0; s < sz; s++) { const r = up ? sz - 1 - s : s; for (let dc = 0; dc < 2; dc++) { const c = col - dc; if (!isF[r][c]) base[r][c] = bi < db.length ? db[bi++] : 0; } }
             up = !up;
           }
-          const maskFn = [
-            (r, c) => (r + c) % 2 === 0, (r, c) => r % 2 === 0, (r, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0,
-            (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0, (r, c) => ((r * c) % 2 + (r * c) % 3) === 0,
-            (r, c) => (((r * c) % 2 + (r * c) % 3) % 2) === 0, (r, c) => (((r + c) % 2 + (r * c) % 3) % 2) === 0
-          ];
-          const applyFmt = (mat, mask) => {
-            const f = formatBitsM(mask), bit = i => (f >> i) & 1;
+          const mf = [(r,c)=>(r+c)%2===0,(r,c)=>r%2===0,(r,c)=>c%3===0,(r,c)=>(r+c)%3===0,(r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0,(r,c)=>((r*c)%2+(r*c)%3)===0,(r,c)=>(((r*c)%2+(r*c)%3)%2)===0,(r,c)=>(((r+c)%2+(r*c)%3)%2)===0];
+          let best = null, bSc = Infinity;
+          for (let m = 0; m < 8; m++) {
+            const mat = base.map((row, r) => row.map((v, c) => (!isF[r][c] && mf[m](r, c)) ? (v ^ 1) : v));
+            const f = fmtM(m), bit = i => (f >> i) & 1;
             for (let i = 0; i <= 5; i++) mat[8][i] = bit(14 - i);
             mat[8][7] = bit(8); mat[8][8] = bit(7); mat[7][8] = bit(6);
             for (let i = 0; i <= 5; i++) mat[5 - i][8] = bit(5 - i);
-            for (let i = 0; i <= 6; i++) mat[size - 1 - i][8] = bit(14 - i);
-            for (let i = 0; i <= 7; i++) mat[8][size - 8 + i] = bit(7 - i);
-          };
-          let best = null, bestSc = Infinity;
-          for (let m = 0; m < 8; m++) {
-            const mat = base.map((row, r) => row.map((v, c) => (!isFunc[r][c] && maskFn[m](r, c)) ? (v ^ 1) : v));
-            applyFmt(mat, m);
-            let sc = 0, dark = 0;
-            for (let r = 0; r < size; r++) {
+            for (let i = 0; i <= 6; i++) mat[sz - 1 - i][8] = bit(14 - i);
+            for (let i = 0; i <= 7; i++) mat[8][sz - 8 + i] = bit(7 - i);
+            let sc = 0, dk = 0;
+            for (let r = 0; r < sz; r++) {
               let run = 1;
-              for (let c = 0; c < size; c++) {
-                dark += mat[r][c];
+              for (let c = 0; c < sz; c++) {
+                dk += mat[r][c];
                 if (c > 0) { if (mat[r][c] === mat[r][c - 1]) { run++; if (run === 5) sc += 3; else if (run > 5) sc++; } else run = 1; }
-                if (r < size - 1 && c < size - 1 && mat[r][c] === mat[r][c + 1] && mat[r][c] === mat[r + 1][c] && mat[r][c] === mat[r + 1][c + 1]) sc += 3;
+                if (r < sz - 1 && c < sz - 1 && mat[r][c] === mat[r][c + 1] && mat[r][c] === mat[r + 1][c] && mat[r][c] === mat[r + 1][c + 1]) sc += 3;
               }
             }
-            sc += Math.floor(Math.abs((dark * 100) / (size * size) - 50) / 5) * 10;
-            if (sc < bestSc) { bestSc = sc; best = mat; }
+            sc += Math.floor(Math.abs((dk * 100) / (sz * sz) - 50) / 5) * 10;
+            if (sc < bSc) { bSc = sc; best = mat; }
           }
           return best;
         }
-
         function toSvg(text, px = 210) {
-          const mat = encode(text), n = mat.length, qz = 4, total = n + qz * 2;
-          let d = '';
-          for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mat[r][c]) d += `M${c + qz},${r + qz}h1v1h-1z`;
-          return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${d}" fill="#111815"/></svg>`;
+          const mat = encode(text), n = mat.length, qz = 4, tot = n + qz * 2;
+          let d = ''; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mat[r][c]) d += `M${c + qz},${r + qz}h1v1h-1z`;
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${tot} ${tot}" shape-rendering="crispEdges"><rect width="${tot}" height="${tot}" fill="#ffffff"/><path d="${d}" fill="#111815"/></svg>`;
         }
         return { encode, toSvg };
       })();
 
       /* ============================================================
-       * 8. Event Wiring
+       * 7. Event Wiring & Spin Animation
        * ============================================================ */
       function initTitleBlock() {
-        const today = new Date();
-        const defDate = `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}`;
+        const d = new Date(), defDate = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
         ['tbTitle', 'tbDate', 'tbClass', 'tbNo', 'tbName'].forEach(id => {
-          const el = document.getElementById(id);
-          const saved = localStorage.getItem('wood_cut_v2_' + id);
-          if (saved !== null) el.value = saved;
-          else if (id === 'tbDate') el.value = defDate;
-          el.addEventListener('input', () => localStorage.setItem('wood_cut_v2_' + id, el.value));
+          const el = document.getElementById(id), saved = localStorage.getItem('wood_cut_v3_' + id);
+          if (saved !== null) el.value = saved; else if (id === 'tbDate') el.value = defDate;
+          el.addEventListener('input', () => localStorage.setItem('wood_cut_v3_' + id, el.value));
         });
       }
 
+      function toggleSpin() {
+        state.spinning = !state.spinning;
+        const btn = document.getElementById('btnSpin');
+        btn.textContent = state.spinning ? '⏸ 停止旋轉' : '▶ 試轉展示盤';
+        if (state.spinning) {
+          const loop = () => {
+            if (!state.spinning) return;
+            state.spinAngle = (state.spinAngle + 0.045) % (Math.PI * 2);
+            renderIso3D();
+            spinRaf = requestAnimationFrame(loop);
+          };
+          spinRaf = requestAnimationFrame(loop);
+        } else if (spinRaf) {
+          cancelAnimationFrame(spinRaf);
+        }
+      }
+
       function bindEvents() {
-        // Mode switcher
         document.querySelectorAll('[data-mode]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.mode = btn.getAttribute('data-mode');
             state.selectedId = null;
             document.querySelectorAll('[data-mode]').forEach(b => {
-              const active = b === btn;
-              b.classList.toggle('active', active);
-              b.setAttribute('aria-selected', String(active));
+              const act = b === btn; b.classList.toggle('active', act); b.setAttribute('aria-selected', String(act));
             });
             renderAll();
           });
         });
 
-        // Style switcher
+        document.querySelectorAll('[data-motor]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.motor = btn.getAttribute('data-motor');
+            document.querySelectorAll('[data-motor]').forEach(b => b.classList.toggle('active', b === btn));
+            renderAll();
+          });
+        });
+
         document.querySelectorAll('[data-style]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.style = btn.getAttribute('data-style');
@@ -2898,24 +1886,15 @@
         });
 
         const bindCheck = (chkId, chipId, key) => {
-          const chk = document.getElementById(chkId);
-          const chip = document.getElementById(chipId);
-          chk.addEventListener('change', () => {
-            state[key] = chk.checked;
-            chip.classList.toggle('checked', chk.checked);
-            renderAll();
-          });
+          const chk = document.getElementById(chkId), chip = document.getElementById(chipId);
+          chk.addEventListener('change', () => { state[key] = chk.checked; chip.classList.toggle('checked', chk.checked); renderAll(); });
         };
         bindCheck('chkHoles', 'chipHoles', 'showHoles');
         bindCheck('chkDims',  'chipDims',  'showDims');
         bindCheck('chkCuts',  'chipCuts',  'showCuts');
         bindCheck('chkGrid',  'chipGrid',  'showGrid');
 
-        document.getElementById('stockSelect').addEventListener('change', e => {
-          state.stock = e.target.value;
-          renderAll();
-        });
-
+        document.getElementById('stockSelect').addEventListener('change', e => { state.stock = e.target.value; renderAll(); });
         document.querySelectorAll('[data-kerf]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.kerf = parseFloat(btn.getAttribute('data-kerf'));
@@ -2923,7 +1902,6 @@
             renderAll();
           });
         });
-
         document.querySelectorAll('[data-margin]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.margin = parseFloat(btn.getAttribute('data-margin'));
@@ -2932,11 +1910,7 @@
           });
         });
 
-        const setZoom = z => {
-          state.zoom = Math.max(0.6, Math.min(2.0, Math.round(z * 10) / 10));
-          document.getElementById('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
-          renderAll();
-        };
+        const setZoom = z => { state.zoom = Math.max(0.6, Math.min(2.0, Math.round(z * 10) / 10)); document.getElementById('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`; renderAll(); };
         document.getElementById('zoomIn').addEventListener('click', () => setZoom(state.zoom + 0.15));
         document.getElementById('zoomOut').addEventListener('click', () => setZoom(state.zoom - 0.15));
         document.getElementById('zoomReset').addEventListener('click', () => setZoom(1));
@@ -2946,21 +1920,19 @@
           document.getElementById('explodeLabel').textContent = state.explode === 100 ? '已組裝' : `展開 ${100 - state.explode}%`;
           renderIso3D();
         });
-
         document.getElementById('yawRange').addEventListener('input', e => {
           state.yaw = parseInt(e.target.value, 10);
           document.getElementById('yawLabel').textContent = `${state.yaw}°`;
           renderIso3D();
         });
+        document.getElementById('btnSpin').addEventListener('click', toggleSpin);
 
         document.getElementById('btnPrint').addEventListener('click', handlePrint1to1);
         document.getElementById('btnSvg').addEventListener('click', handleDownloadSvg);
         document.getElementById('btnPng').addEventListener('click', handleDownloadPng);
 
         const qrModal = document.getElementById('qrModal');
-        const shareUrl = location.protocol.startsWith('http')
-          ? location.href.split('#')[0]
-          : 'https://lewischen77.github.io/wood/';
+        const shareUrl = location.protocol.startsWith('http') ? location.href.split('#')[0] : 'https://lewischen77.github.io/wood/';
         document.getElementById('btnQr').addEventListener('click', () => {
           document.getElementById('qrUrlText').textContent = shareUrl;
           document.getElementById('qrBox').innerHTML = QR.toSvg(shareUrl, 210);
@@ -2969,26 +1941,16 @@
         document.getElementById('qrClose').addEventListener('click', () => qrModal.classList.remove('open'));
         qrModal.addEventListener('click', e => { if (e.target === qrModal) qrModal.classList.remove('open'); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') qrModal.classList.remove('open'); });
-
         document.getElementById('btnCopyUrl').addEventListener('click', async () => {
-          try { await navigator.clipboard.writeText(shareUrl); showToast('已複製網址！'); }
-          catch { showToast('請手動複製上方網址'); }
+          try { await navigator.clipboard.writeText(shareUrl); showToast('已複製網址！'); } catch { showToast('請手動複製上方網址'); }
         });
-
         document.getElementById('btnDownloadQr').addEventListener('click', () => {
-          const svgStr = QR.toSvg(shareUrl, 600);
-          const img = new Image();
-          const url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }));
+          const img = new Image(), url = URL.createObjectURL(new Blob([QR.toSvg(shareUrl, 600)], { type: 'image/svg+xml;charset=utf-8' }));
           img.onload = () => {
-            const canvas = document.createElement('canvas');
-            canvas.width = 600; canvas.height = 600;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 600, 600);
-            ctx.drawImage(img, 0, 0, 600, 600);
-            URL.revokeObjectURL(url);
-            canvas.toBlob(png => {
-              if (png) { triggerDownload(png, 'wood-cutting-qr.png'); showToast('已下載 QR Code 圖檔！'); }
-            }, 'image/png');
+            const c = document.createElement('canvas'); c.width = 600; c.height = 600;
+            const ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 600, 600);
+            ctx.drawImage(img, 0, 0, 600, 600); URL.revokeObjectURL(url);
+            c.toBlob(png => { if (png) { triggerDownload(png, 'wood-cutting-qr.png'); showToast('已下載 QR Code 圖檔！'); } }, 'image/png');
           };
           img.src = url;
         });
