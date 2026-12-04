@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>生活科技作業｜3mm 木板裁切圖（95×95 ＋ 95×30 ×4）</title>
-  <meta name="description" content="生活科技回家作業：3mm 木板 1:1 工程裁切圖。包含 1 片 95×95mm 正方形與 4 片 95×30mm 長方形，支援多種排料方式、鋸路設定、3mm 厚度剖面、立體組裝預覽、1:1 列印與雷切 SVG 匯出。" />
+  <title>生活科技作業｜TT 馬達小方盒木板裁切圖（5mm 四邊 ＋ 3mm 上方）</title>
+  <meta name="description" content="生活科技作業：可容納 TT 馬達的小方盒木板裁切圖，四邊採用 5mm 木板（95×30 ×2 ＋ 85×30 ×2）、上方採用 3mm 木板（95×95 ×1），支援單張 A5 線路切割圖、5mm/3mm 分板雷切 SVG 匯出、1:1 列印與 3D 預覽。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -22,14 +22,17 @@
       --accent: #1d5441;
       --accent-hover: #143d2f;
       --accent-soft: #e6f0ec;
-      --wood-light: #efdbb9;
-      --wood-mid: #e1c292;
-      --wood-stroke: #6b4623;
+      --wood3-fill: #f0e1c6;
+      --wood3-stroke: #1d5441;
+      --wood5-fill: #ddb885;
+      --wood5-stroke: #6b421c;
       --cut-red: #c43225;
       --cut-soft: #fbeae8;
       --dim-blue: #225468;
       --warn-bg: #fdf2e3;
       --warn-ink: #8f4a16;
+      --motor-yellow: #eab308;
+      --motor-stroke: #854d0e;
       --radius-lg: 16px;
       --radius-md: 10px;
       --radius-sm: 7px;
@@ -74,20 +77,20 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(245, 241, 232, 0.9);
+      background: rgba(245, 241, 232, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -113,10 +116,9 @@
     .brand-text h1 {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: clamp(17px, 2vw, 21px);
+      font-size: clamp(16px, 2vw, 20px);
       font-weight: 700;
       line-height: 1.25;
-      letter-spacing: 0.01em;
       color: var(--ink);
     }
 
@@ -139,14 +141,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
       white-space: nowrap;
     }
 
@@ -176,18 +178,97 @@
       font-size: 12.5px;
     }
 
-    /* Main layout */
+    /* Mode switcher strip */
+    .mode-bar {
+      max-width: 1340px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--bg-warm);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      color: var(--ink);
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .thickness-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Main Workspace */
     .workspace {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
-      padding: 20px 20px 44px;
+      padding: 14px 20px 28px;
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+      grid-template-columns: minmax(0, 1.55fr) minmax(330px, 0.95fr);
       gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1040px) {
       .workspace {
         grid-template-columns: 1fr;
       }
@@ -209,7 +290,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -227,11 +308,11 @@
       border: none;
       background: transparent;
       color: var(--ink-2);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 6px;
-      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      transition: all 0.15s ease;
     }
 
     .seg-btn:hover {
@@ -247,7 +328,7 @@
     .toolbar-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -255,12 +336,12 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-2);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       user-select: none;
       transition: all 0.15s ease;
@@ -294,10 +375,23 @@
       display: flex;
     }
 
-    /* SVG Drawing Stage */
+    .info-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 16px;
+      background: #f1f6f3;
+      color: #194535;
+      border-bottom: 1px solid #d2e4db;
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+
+    /* SVG Stage */
     .stage-wrap {
       position: relative;
-      padding: 18px 16px 10px;
+      padding: 16px 14px 10px;
       background: #fdfbf6;
       display: flex;
       flex-direction: column;
@@ -311,7 +405,7 @@
       justify-content: center;
       align-items: center;
       min-height: 430px;
-      padding: 8px;
+      padding: 6px;
     }
 
     #cuttingSvg {
@@ -323,16 +417,10 @@
 
     .piece-group {
       cursor: pointer;
-      transition: opacity 0.15s ease;
     }
 
     .piece-group:hover .piece-rect {
       filter: brightness(0.96);
-    }
-
-    .piece-group.selected .piece-rect {
-      stroke: var(--accent);
-      stroke-width: 1.4;
     }
 
     .stage-footer-bar {
@@ -368,26 +456,21 @@
       place-items: center;
     }
 
-    .zoom-btn:hover {
-      background: var(--surface-alt);
-      border-color: var(--border-strong);
-    }
-
     .zoom-label {
       font-family: var(--font-mono);
       font-size: 12px;
-      min-width: 46px;
+      min-width: 44px;
       text-align: center;
       color: var(--ink-2);
     }
 
-    /* Thickness Side View + Title Block */
+    /* Engineering Strip */
     .engineering-strip {
       border-top: 1px solid var(--border);
       background: var(--surface);
       padding: 16px;
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: 1.05fr 1.15fr;
       gap: 16px;
       align-items: stretch;
     }
@@ -406,7 +489,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .sub-drawing-head {
@@ -414,6 +497,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .sub-drawing-title {
@@ -425,7 +509,7 @@
     .sub-drawing-tag {
       font-family: var(--font-mono);
       font-size: 11.5px;
-      color: var(--wood-stroke);
+      color: var(--wood5-stroke);
       background: #f5ebd9;
       padding: 2px 7px;
       border-radius: 5px;
@@ -501,12 +585,12 @@
 
     .tb-static {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--ink);
     }
 
-    /* Right Side Column */
+    /* Side Stack */
     .side-stack {
       display: flex;
       flex-direction: column;
@@ -534,9 +618,6 @@
       font-size: 15px;
       font-weight: 700;
       color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .panel-note {
@@ -545,7 +626,6 @@
       font-family: var(--font-mono);
     }
 
-    /* Summary KPI strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -569,19 +649,17 @@
     .kpi-value {
       margin-top: 2px;
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--ink);
-      letter-spacing: -0.02em;
     }
 
     .kpi-sub {
       font-size: 11.5px;
       color: var(--muted);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
-    /* Form Controls */
     .control-grid {
       display: grid;
       gap: 12px;
@@ -615,7 +693,7 @@
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
     }
 
@@ -630,7 +708,7 @@
     }
 
     .pill-btn {
-      padding: 7px 6px;
+      padding: 7px 5px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface-alt);
@@ -642,11 +720,6 @@
       transition: all 0.15s ease;
     }
 
-    .pill-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--ink);
-    }
-
     .pill-btn.active {
       background: var(--accent);
       border-color: var(--accent);
@@ -655,7 +728,7 @@
 
     .pill-btn small {
       display: block;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 400;
       opacity: 0.85;
       margin-top: 2px;
@@ -665,27 +738,26 @@
     .bom-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     .bom-table th {
       text-align: left;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--muted);
-      padding: 6px 8px;
+      padding: 6px 6px;
       border-bottom: 1.5px solid var(--border);
     }
 
     .bom-table td {
-      padding: 8px 8px;
+      padding: 7px 6px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
 
     .bom-table tbody tr {
       cursor: pointer;
-      transition: background 0.14s ease;
     }
 
     .bom-table tbody tr:hover {
@@ -700,29 +772,32 @@
       border-bottom: none;
       border-top: 1.5px solid var(--border-strong);
       font-weight: 700;
-      padding-top: 9px;
+      padding-top: 8px;
     }
 
     .part-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 28px;
-      height: 22px;
-      padding: 0 6px;
+      min-width: 26px;
+      height: 21px;
+      padding: 0 5px;
       border-radius: 5px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      background: #f1e3ca;
-      color: #5a3817;
-      border: 1px solid #d4b483;
     }
 
-    .part-badge.base {
+    .part-badge.t3 {
       background: #e3eee9;
       color: #164435;
-      border-color: #a9cbbe;
+      border: 1px solid #a9cbbe;
+    }
+
+    .part-badge.t5 {
+      background: #f3dfbf;
+      color: #633a14;
+      border: 1px solid #d1a56c;
     }
 
     .mono {
@@ -732,25 +807,25 @@
 
     .selected-detail {
       margin-top: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: var(--radius-md);
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-2);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    /* 3D Isometric Preview */
+    /* 3D Preview */
     .iso-stage {
       background: linear-gradient(180deg, #faf7f0 0%, #f1ebe0 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 10px;
+      padding: 8px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -759,14 +834,14 @@
     #isoSvg {
       width: 100%;
       max-width: 340px;
-      height: 220px;
+      height: 230px;
       display: block;
     }
 
     .iso-sliders {
-      margin-top: 12px;
+      margin-top: 10px;
       display: grid;
-      gap: 10px;
+      gap: 9px;
     }
 
     .range-row {
@@ -778,7 +853,7 @@
     }
 
     .range-row label {
-      min-width: 68px;
+      min-width: 66px;
       font-weight: 600;
     }
 
@@ -794,7 +869,7 @@
       line-height: 1.55;
     }
 
-    /* Cutting Steps */
+    /* Steps */
     .steps-list {
       margin: 0;
       padding: 0;
@@ -805,30 +880,26 @@
 
     .step-item {
       display: grid;
-      grid-template-columns: 24px 1fr;
-      gap: 10px;
+      grid-template-columns: 22px 1fr;
+      gap: 9px;
       align-items: start;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-2);
     }
 
     .step-num {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: var(--cut-soft);
       color: var(--cut-red);
       border: 1px solid rgba(196, 50, 37, 0.28);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       display: grid;
       place-items: center;
       margin-top: 1px;
-    }
-
-    .step-item strong {
-      color: var(--ink);
     }
 
     .tip-box {
@@ -837,120 +908,13 @@
       border-radius: var(--radius-md);
       background: var(--accent-soft);
       color: #164032;
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.55;
     }
 
-    /* Modal for QR Code */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 28, 24, 0.5);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
-      padding: 22px;
-      text-align: center;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .modal-head h2 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .icon-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .qr-frame {
-      display: inline-flex;
-      padding: 14px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin: 4px auto 12px;
-    }
-
-    .qr-url {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 8px 10px;
-      border-radius: 8px;
-      word-break: break-all;
-      margin-bottom: 14px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--ink);
-      color: #fffdf9;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 120;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Dedicated 1:1 Print Layer */
-    #printSheet {
-      display: none;
-    }
-
-    /* Homework Analysis & Findings Section */
+    /* Analysis & TT Motor Fit Section */
     .analysis-wrap {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
       padding: 0 20px 56px;
     }
@@ -969,7 +933,7 @@
       align-items: flex-end;
       gap: 14px;
       flex-wrap: wrap;
-      padding-bottom: 16px;
+      padding-bottom: 15px;
       border-bottom: 1.5px solid var(--border);
       margin-bottom: 20px;
     }
@@ -994,7 +958,7 @@
       margin-bottom: 22px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .diagram-trio {
         grid-template-columns: 1fr;
       }
@@ -1035,6 +999,11 @@
       color: var(--accent);
     }
 
+    .diag-badge.warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
     .diag-box p {
       margin: 0;
       font-size: 12.5px;
@@ -1046,7 +1015,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     @media (max-width: 820px) {
@@ -1132,6 +1101,111 @@
       border-bottom: none;
     }
 
+    /* QR Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 24, 0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      padding: 22px;
+      text-align: center;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .icon-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .qr-frame {
+      display: inline-flex;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 4px auto 12px;
+    }
+
+    .qr-url {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 8px 10px;
+      border-radius: 8px;
+      word-break: break-all;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fffdf9;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 1:1 Print Layer */
+    #printSheet {
+      display: none;
+    }
+
     @media print {
       @page {
         size: A4 portrait;
@@ -1144,7 +1218,7 @@
         padding: 0 !important;
       }
 
-      .topbar, .workspace, .analysis-wrap, .modal-backdrop, .toast {
+      .topbar, .mode-bar, .workspace, .analysis-wrap, .modal-backdrop, .toast {
         display: none !important;
       }
 
@@ -1171,7 +1245,7 @@
       }
 
       .print-meta {
-        font-size: 9pt;
+        font-size: 8.8pt;
         font-family: var(--font-mono);
         color: #333;
       }
@@ -1206,48 +1280,65 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>生活科技作業｜3mm 木板 A5 線路切割圖</h1>
-          <p class="brand-sub">A5 (148×210 mm) ｜ t = 3 mm ｜ 1 × (95×95 mm) ＋ 4 × (95×30 mm)</p>
+          <h1 id="headerTitle">生活科技作業｜TT 馬達小方盒裁切圖</h1>
+          <p id="headerSub" class="brand-sub">四邊 5mm（95×30 ×2 ＋ 85×30 ×2）＋ 上方 3mm（95×95 ×1）｜ 內徑 85×85×30 mm</p>
         </div>
       </div>
 
       <div class="top-actions">
         <button id="btnPrint" class="btn btn-primary" type="button" title="以真實 1:1 毫米尺寸列印於 A5 / A4 紙張">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
           列印 1:1 圖紙
         </button>
         <button id="btnSvg" class="btn" type="button" title="下載真實 mm 單位向量 SVG（可用於雷射切割）">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           下載雷切 SVG
         </button>
-        <button id="btnPng" class="btn" type="button" title="下載高解析度 PNG 圖片供插入作業報告">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        <button id="btnPng" class="btn" type="button" title="下載高解析度 PNG 圖片">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
           下載 PNG
         </button>
         <button id="btnQr" class="btn" type="button" title="顯示此頁連結與 QR Code">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3z"></path><path d="M20 14v3h-3"></path><path d="M14 20h7"></path></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3z"></path><path d="M20 14v3h-3"></path><path d="M14 20h7"></path></svg>
           QR Code
         </button>
       </div>
     </div>
   </header>
 
+  <!-- Project Mode Bar -->
+  <div class="mode-bar">
+    <div class="mode-tabs" role="tablist" aria-label="設計版本切換">
+      <button class="mode-tab active" type="button" data-mode="ttbox" role="tab" aria-selected="true">
+        TT 馬達專用盒（四邊 5mm ＋ 上方 3mm）
+        <span class="mode-tag">修正版</span>
+      </button>
+      <button class="mode-tab" type="button" data-mode="orig3mm" role="tab" aria-selected="false">
+        原始規格（全 3mm：95×95 ＋ 95×30 ×4）
+      </button>
+    </div>
+
+    <div class="thickness-legend" id="thicknessLegend">
+      <span class="legend-item"><span class="swatch" style="background:var(--wood5-fill);border:1.5px solid var(--wood5-stroke);"></span> 5 mm 木板（四邊側板）</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--wood3-fill);border:1.5px solid var(--wood3-stroke);"></span> 3 mm 木板（上方頂板）</span>
+      <span class="legend-item"><span class="swatch" style="background:#fef08a;border:1.5px solid var(--motor-stroke);"></span> TT 馬達空間參考</span>
+    </div>
+  </div>
+
   <main class="workspace">
     <!-- Left Column: Precision Drafting Sheet -->
     <section class="sheet-card" aria-label="2D 工程裁切圖紙">
       <div class="sheet-toolbar">
-        <div class="segmented" role="group" aria-label="排料方式">
-          <button class="seg-btn active" type="button" data-layout="a5mix">A5 直式混排 (125×185)</button>
-          <button class="seg-btn" type="button" data-layout="compact">A5 橫式雙欄 (190×125)</button>
-          <button class="seg-btn" type="button" data-layout="vertical">一字直排 (95×215)</button>
-          <button class="seg-btn" type="button" data-layout="horizontal">一字橫排 (215×95)</button>
-        </div>
+        <div class="segmented" id="layoutButtons" role="group" aria-label="排料方式"></div>
 
         <div class="toolbar-right">
           <div class="segmented" role="group" aria-label="繪圖風格">
             <button class="seg-btn active" type="button" data-style="wood">木紋質感</button>
             <button class="seg-btn" type="button" data-style="blueprint">工程線稿</button>
           </div>
+          <label class="toggle-chip checked" id="chipHoles">
+            <input type="checkbox" id="chkHoles" checked /> TT 馬達孔位
+          </label>
           <label class="toggle-chip checked" id="chipDims">
             <input type="checkbox" id="chkDims" checked /> 尺寸標註
           </label>
@@ -1260,6 +1351,10 @@
         </div>
       </div>
 
+      <div id="splitNotice" class="info-banner">
+        <span><strong>分板提醒：</strong>四邊側板為 <strong>5 mm</strong>、上方頂板為 <strong>3 mm</strong>，實際雷切或鋸切時需分成兩片不同厚度的木板施工；上方可一鍵切換「僅 5mm 側板」或「僅 3mm 上板」獨立匯出 SVG！</span>
+      </div>
+
       <div id="overflowWarning" class="warning-banner" role="alert">
         <span>⚠</span>
         <span id="overflowText">目前排料尺寸超出所選木板規格，請改選較大板材或調整排料方式。</span>
@@ -1267,11 +1362,11 @@
 
       <div class="stage-wrap">
         <div class="stage-canvas-box">
-          <svg id="cuttingSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3mm 木板裁切圖"></svg>
+          <svg id="cuttingSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="木板裁切圖"></svg>
         </div>
 
         <div class="stage-footer-bar">
-          <span>點選圖面上任一片木板可檢視裁切座標與尺寸 · 單位：公釐 (mm)</span>
+          <span>點選圖面上任一片木板可高亮並檢視座標與開孔位置 · 單位：公釐 (mm)</span>
           <div class="zoom-controls" aria-label="縮放控制">
             <button id="zoomOut" class="zoom-btn" type="button" aria-label="縮小">−</button>
             <span id="zoomLabel" class="zoom-label">100%</span>
@@ -1281,54 +1376,21 @@
         </div>
       </div>
 
-      <!-- Bottom Engineering Strip: 3mm Side Profile + Editable Title Block -->
+      <!-- Bottom Engineering Strip: Dual Thickness Profile + Title Block -->
       <div class="engineering-strip">
         <div class="sub-drawing">
           <div class="sub-drawing-head">
-            <span class="sub-drawing-title">側視厚度剖面圖（Side Elevation）</span>
-            <span class="sub-drawing-tag">板厚 t = 3 mm</span>
+            <span class="sub-drawing-title">盒體側視剖面圖（Side Cross-Section）</span>
+            <span class="sub-drawing-tag" id="profileBadge">四邊 5mm ＋ 上方 3mm</span>
           </div>
-          <svg id="thicknessSvg" viewBox="0 0 320 92" width="100%" height="92" xmlns="http://www.w3.org/2000/svg" aria-label="3mm 木板側視厚度標註圖">
-            <!-- Wood cross section bar (width represents 95mm, height exaggerated slightly for readability with true label) -->
-            <defs>
-              <pattern id="plyHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#8a623a" stroke-width="0.9" opacity="0.35" />
-              </pattern>
-            </defs>
-            <!-- Top dimension 95mm -->
-            <line x1="32" y1="16" x2="256" y2="16" stroke="#225468" stroke-width="1" />
-            <line x1="32" y1="12" x2="32" y2="34" stroke="#225468" stroke-width="0.8" />
-            <line x1="256" y1="12" x2="256" y2="34" stroke="#225468" stroke-width="0.8" />
-            <polygon points="32,16 39,13.5 39,18.5" fill="#225468" />
-            <polygon points="256,16 249,13.5 249,18.5" fill="#225468" />
-            <rect x="116" y="7" width="56" height="16" fill="#f9f6ef" />
-            <text x="144" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#225468">95 mm</text>
-
-            <!-- Board 3mm side bar (3-ply laminate visual) -->
-            <rect x="32" y="38" width="224" height="14" fill="#e5c899" stroke="#6b4623" stroke-width="1.3" />
-            <rect x="32" y="38" width="224" height="14" fill="url(#plyHatch)" />
-            <line x1="32" y1="42.5" x2="256" y2="42.5" stroke="#8b5e34" stroke-width="0.6" opacity="0.65" />
-            <line x1="32" y1="47.5" x2="256" y2="47.5" stroke="#8b5e34" stroke-width="0.6" opacity="0.65" />
-
-            <!-- Thickness 3mm dimension callout on right -->
-            <line x1="258" y1="38" x2="282" y2="38" stroke="#c43225" stroke-width="0.85" />
-            <line x1="258" y1="52" x2="282" y2="52" stroke="#c43225" stroke-width="0.85" />
-            <line x1="274" y1="24" x2="274" y2="38" stroke="#c43225" stroke-width="1" />
-            <line x1="274" y1="52" x2="274" y2="66" stroke="#c43225" stroke-width="1" />
-            <polygon points="274,38 271.5,31 276.5,31" fill="#c43225" />
-            <polygon points="274,52 271.5,59 276.5,59" fill="#c43225" />
-            <text x="284" y="49" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#c43225">3 mm</text>
-
-            <!-- Note below -->
-            <text x="32" y="76" font-family="Noto Sans TC, sans-serif" font-size="10.5" fill="#5e6b64">所有 5 片零件皆採同一張 3 mm 均勻厚度木板裁切（剖面高度放大示意）</text>
-          </svg>
+          <svg id="profileSvg" viewBox="0 0 340 104" width="100%" height="104" xmlns="http://www.w3.org/2000/svg" aria-label="側視剖面圖與 TT 馬達高度對照"></svg>
         </div>
 
         <div class="title-block" aria-label="工程圖作業標題欄（可點擊編輯）">
           <div class="tb-row cols-2">
             <div class="tb-cell">
               <span class="tb-label">作業名稱 TITLE</span>
-              <input id="tbTitle" class="tb-input" type="text" value="生活科技｜3mm 木板裁切圖" />
+              <input id="tbTitle" class="tb-input" type="text" value="生活科技｜TT 馬達小方盒裁切圖" />
             </div>
             <div class="tb-cell">
               <span class="tb-label">日期 DATE</span>
@@ -1352,7 +1414,7 @@
           <div class="tb-row cols-3">
             <div class="tb-cell">
               <span class="tb-label">材料 MATERIAL</span>
-              <span class="tb-static">3mm 木板</span>
+              <span class="tb-static" id="tbMaterial">5mm四邊＋3mm上板</span>
             </div>
             <div class="tb-cell">
               <span class="tb-label">比例 SCALE</span>
@@ -1373,27 +1435,27 @@
       <section class="panel" aria-label="木板與鋸路參數">
         <div class="panel-head">
           <h2 class="panel-title">板材與裁切參數</h2>
-          <span class="panel-note" id="minSizeBadge">最小 95×215 mm</span>
+          <span class="panel-note" id="minSizeBadge">最小 135×195 mm</span>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi">
-            <div class="kpi-label">板材利用率</div>
-            <div class="kpi-value" id="kpiUsage">100.0%</div>
-            <div class="kpi-sub" id="kpiBoardDim">板材 95 × 215 mm</div>
+            <div class="kpi-label">盒內淨空（可放 TT 馬達）</div>
+            <div class="kpi-value" id="kpiCavity">85 × 85 × 30</div>
+            <div class="kpi-sub" id="kpiCavitySub">TT 馬達 70×23×19 mm ✓</div>
           </div>
           <div class="kpi">
-            <div class="kpi-label">零件總面積 / 體積</div>
-            <div class="kpi-value">204.25 cm²</div>
-            <div class="kpi-sub">20,425 mm² · 61.28 cm³</div>
+            <div class="kpi-label">板材利用率 / 總面積</div>
+            <div class="kpi-value" id="kpiUsage">63.8%</div>
+            <div class="kpi-sub" id="kpiBoardDim">板材 148 × 210 mm</div>
           </div>
         </div>
 
         <div class="control-grid">
           <div class="field">
             <div class="field-row">
-              <label for="stockSelect">原料木板尺寸</label>
-              <span class="field-val" id="stockVal">緊密貼合</span>
+              <label for="stockSelect">紙張／原料木板規格</label>
+              <span class="field-val" id="stockVal">A5 直式 (148×210)</span>
             </div>
             <select id="stockSelect" class="select-control">
               <option value="a5p" selected>A5 直式紙張／木板（148 × 210 mm）</option>
@@ -1401,8 +1463,7 @@
               <option value="fit">最小所需木板（自動貼合）</option>
               <option value="a4p">A4 直式圖紙／木板（210 × 297 mm）</option>
               <option value="a4l">A4 橫式圖紙／木板（297 × 210 mm）</option>
-              <option value="300x200">市售 3mm 合板（300 × 200 mm）</option>
-              <option value="300x300">方形 3mm 合板（300 × 300 mm）</option>
+              <option value="300x200">市售合板（300 × 200 mm）</option>
             </select>
           </div>
 
@@ -1437,233 +1498,249 @@
       <section class="panel" aria-label="零件規格明細表">
         <div class="panel-head">
           <h2 class="panel-title">零件規格明細表（BOM）</h2>
-          <span class="panel-note">共 5 片</span>
+          <span class="panel-note" id="bomCount">共 5 片</span>
         </div>
 
         <table class="bom-table">
           <thead>
             <tr>
               <th>編號</th>
-              <th>形狀與用途</th>
+              <th>名稱與用途</th>
+              <th>板厚</th>
               <th>尺寸 (mm)</th>
-              <th>面積</th>
             </tr>
           </thead>
           <tbody id="bomBody"></tbody>
           <tfoot>
             <tr>
-              <td colspan="2">合計（厚 3 mm）</td>
-              <td class="mono">5 片</td>
-              <td class="mono">204.25 cm²</td>
+              <td colspan="2" id="bomTotalLabel">合計（5mm×4 ＋ 3mm×1）</td>
+              <td class="mono" id="bomVol">81.1 cm³</td>
+              <td class="mono" id="bomArea">198.25 cm²</td>
             </tr>
           </tfoot>
         </table>
 
         <div id="selectedDetail" class="selected-detail">
-          <span>點選上方表格或圖紙零件，可高亮檢視該片座標。</span>
+          <span>點選上方表格或圖紙零件，可高亮檢視該片座標與孔位。</span>
         </div>
       </section>
 
-      <!-- Interactive 3D Isometric Preview -->
-      <section class="panel" aria-label="立體零件與 3mm 厚度示意">
+      <!-- Interactive 3D Isometric Preview with TT Motor inside -->
+      <section class="panel" aria-label="3D 小方盒與 TT 馬達組裝預覽">
         <div class="panel-head">
-          <h2 class="panel-title">3D 零件立體預覽</h2>
-          <span class="panel-note">厚度 t = 3 mm</span>
+          <h2 class="panel-title">3D 小方盒 ＋ TT 馬達預覽</h2>
+          <span class="panel-note" id="isoNote">外徑 95×95×33 mm</span>
         </div>
 
         <div class="iso-stage">
-          <svg id="isoSvg" viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" aria-label="五片 3mm 木板立體組裝示意圖"></svg>
+          <svg id="isoSvg" viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg" aria-label="TT 馬達小方盒 3D 立體組裝預覽"></svg>
         </div>
 
         <div class="iso-sliders">
           <div class="range-row">
             <label for="explodeRange">組裝狀態</label>
-            <input id="explodeRange" type="range" min="0" max="100" value="65" />
-            <span id="explodeLabel" class="mono" style="min-width:52px;text-align:right;font-size:12px;">展開 35%</span>
+            <input id="explodeRange" type="range" min="0" max="100" value="58" />
+            <span id="explodeLabel" class="mono" style="min-width:54px;text-align:right;font-size:12px;">展開 42%</span>
           </div>
           <div class="range-row">
             <label for="yawRange">觀察視角</label>
             <input id="yawRange" type="range" min="-60" max="60" value="32" />
-            <span id="yawLabel" class="mono" style="min-width:52px;text-align:right;font-size:12px;">32°</span>
+            <span id="yawLabel" class="mono" style="min-width:54px;text-align:right;font-size:12px;">32°</span>
           </div>
         </div>
-        <p class="iso-caption">
-          示意 1 片 <strong>95×95×3 mm</strong> 正方形底板與 4 片 <strong>95×30×3 mm</strong> 側板（側板採風車交錯接法可圍成 98×98 mm 外框，或依實際作業設計修整膠合）。
+        <p class="iso-caption" id="isoCaption">
+          黃色為標準 <strong>TT 直流減速馬達（70×23×19 mm）</strong>。四邊改用 <strong>5 mm 木板</strong>（前後 95×30、左右 85×30）並蓋上 <strong>3 mm 頂板（95×95）</strong>，盒內淨空達 <strong>85×85×30 mm</strong>，可輕鬆容納馬達與走線。
         </p>
       </section>
 
-      <!-- Cutting Order & Workshop Tips -->
+      <!-- Cutting Steps -->
       <section class="panel" aria-label="建議裁切步驟">
         <div class="panel-head">
           <h2 class="panel-title">建議裁切步驟</h2>
           <span class="panel-note" id="cutTotalLen">總切長 —</span>
         </div>
         <ol id="stepsList" class="steps-list"></ol>
-        <div class="tip-box">
-          <strong>實作小提醒：</strong>若使用手鋸或線鋸，建議將上方「鋸路寬度」切至 <strong>1.5 mm</strong>，畫線時務必留出鋸片厚度再下刀；鋸切後以 #180～#240 砂紙輕磨邊緣去除毛邊。
+        <div class="tip-box" id="tipBox">
+          <strong>5mm 側板實作提醒：</strong>TT 馬達單側輸出軸伸出僅約 <strong>8.5 mm</strong>，穿過 5 mm 木板後只剩約 <strong>3.5 mm</strong> 可插車輪；若要外接輪子，建議在側板開「輪轂避讓槽」或加裝聯軸器，避免輪子卡到木板！
         </div>
       </section>
     </aside>
   </main>
 
-  <!-- Homework Problem Analysis & Findings Section -->
-  <section class="analysis-wrap" aria-label="製作小方盒會遇到的問題與發現">
+  <!-- Engineering Analysis Section (TT Motor 5mm+3mm Box & Original Problem Comparison) -->
+  <section class="analysis-wrap" aria-label="TT 馬達小方盒工程設計與問題分析">
     <div class="analysis-card">
       <div class="analysis-header">
         <div>
-          <h2>作業思考與發現：用這 5 片做成小方盒，會遇到什麼問題？</h2>
-          <p>以 3 mm 木板（1 × 95×95 mm ＋ 4 × 95×30 mm）實作小方盒，並在單張 A5 紙（148×210 mm）繪製線路切割圖的工程檢討</p>
+          <h2>TT 馬達小方盒設計解析（四邊 5mm ＋ 上方 3mm）與實作注意事項</h2>
+          <p>將原本全 3mm 方案升級為「四邊 5mm 強化側板 ＋ 上方 3mm 輕量頂板」，並納入 TT 直流減速馬達實尺寸檢核</p>
         </div>
-        <span class="sub-drawing-tag">核心關鍵：材料厚度 t = 3 mm ＆ A5 排料空間</span>
+        <span class="sub-drawing-tag">外徑 95×95×33 mm ｜ 內徑 85×85×30 mm</span>
       </div>
 
-      <!-- Visual Geometric Proof Trio -->
+      <!-- Visual Comparison Trio -->
       <div class="diagram-trio">
-        <!-- Diagram 1: Standing on base -> 6mm interference -->
+        <!-- Card 1: Top-down TT motor inside 85x85 cavity -->
         <div class="diag-box">
           <div class="diag-box-title">
-            <span>情境 1｜側板立在底板上（對接衝突）</span>
-            <span class="diag-badge">多出 6 mm</span>
+            <span>圖 1｜盒內俯視配置（含 5mm 牆厚）</span>
+            <span class="diag-badge ok">空間充裕 ✓</span>
           </div>
-          <svg viewBox="0 0 280 155" width="100%" height="155" xmlns="http://www.w3.org/2000/svg" aria-label="側板立在底板上多出 6mm 示意圖">
-            <rect width="280" height="155" rx="6" fill="#ffffff" />
-            <!-- 95x95 base outline -->
-            <rect x="75" y="28" width="110" height="110" fill="#f7efe0" stroke="#9c7a4c" stroke-width="1" stroke-dasharray="3 2" />
-            <text x="130" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f4b28">底板 95×95</text>
-            <!-- Top & Bottom walls (95x3) -->
-            <rect x="75" y="28" width="110" height="8" fill="#d9b47c" stroke="#6b4623" stroke-width="1" />
-            <rect x="75" y="130" width="110" height="8" fill="#d9b47c" stroke="#6b4623" stroke-width="1" />
-            <!-- Left wall (95 long -> sticks out!) -->
-            <rect x="75" y="28" width="8" height="110" fill="#c43225" fill-opacity="0.32" stroke="#c43225" stroke-width="1.2" />
-            <!-- Right wall -->
-            <rect x="177" y="28" width="8" height="110" fill="#c43225" fill-opacity="0.32" stroke="#c43225" stroke-width="1.2" />
-            <!-- Callout of inner clear space 89mm -->
-            <line x1="196" y1="36" x2="196" y2="130" stroke="#1d5441" stroke-width="1" />
-            <line x1="191" y1="36" x2="201" y2="36" stroke="#1d5441" stroke-width="1" />
-            <line x1="191" y1="130" x2="201" y2="130" stroke="#1d5441" stroke-width="1" />
-            <text x="204" y="80" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1d5441">淨空</text>
-            <text x="204" y="93" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1d5441">89 mm</text>
-            <!-- Red overlap callout -->
-            <text x="14" y="34" font-family="Noto Sans TC, sans-serif" font-size="9.5" font-weight="700" fill="#c43225">兩端重疊</text>
-            <text x="14" y="47" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c43225">各 3 mm</text>
-            <line x1="58" y1="33" x2="74" y2="33" stroke="#c43225" stroke-width="0.9" />
-            <text x="130" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#43504a">95 − 3 − 3 = 89 mm（側板 95mm 塞不下）</text>
-          </svg>
-          <p>前後兩片側板先貼齊底板後，左右剩下的空間只剩 <strong>95 − 3×2 = 89 mm</strong>；但左右側板一樣是 95 mm，每片多出 <strong>6 mm</strong>，會重疊塞不進去！</p>
-        </div>
-
-        <!-- Diagram 2: Pinwheel joint -> 98x98 vs 95x95 mismatch -->
-        <div class="diag-box">
-          <div class="diag-box-title">
-            <span>情境 2｜風車式交錯拼法（外框對不齊）</span>
-            <span class="diag-badge">差 3 mm</span>
-          </div>
-          <svg viewBox="0 0 280 155" width="100%" height="155" xmlns="http://www.w3.org/2000/svg" aria-label="風車交錯接法外框 98mm 與底板 95mm 不合示意圖">
-            <rect width="280" height="155" rx="6" fill="#ffffff" />
-            <!-- Base 95x95 dashed inside -->
-            <rect x="84" y="31" width="104" height="104" fill="#f7efe0" stroke="#1d5441" stroke-width="1.2" stroke-dasharray="3 2" />
-            <!-- Pinwheel 4 walls: outer = 114x114 (represents 98x98), inner = 98x98 (represents 92x92) -->
-            <rect x="79" y="26" width="106" height="8" fill="#e0bd88" stroke="#6b4623" stroke-width="1" />
-            <rect x="185" y="26" width="8" height="106" fill="#d3aa6f" stroke="#6b4623" stroke-width="1" />
-            <rect x="87" y="132" width="106" height="8" fill="#e0bd88" stroke="#6b4623" stroke-width="1" />
-            <rect x="79" y="34" width="8" height="106" fill="#d3aa6f" stroke="#6b4623" stroke-width="1" />
+          <svg viewBox="0 0 280 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" aria-label="TT 馬達放入 85x85mm 盒內俯視圖">
+            <rect width="280" height="165" rx="6" fill="#ffffff" />
+            <!-- Outer 95x95 walls (scaled 1.25x -> 118.75px, 5mm -> 6.25px) -->
+            <rect x="74" y="24" width="119" height="119" fill="#f9f5eb" stroke="#6b421c" stroke-width="1" />
+            <!-- Front/Back 95x5 walls -->
+            <rect x="74" y="24" width="119" height="7" fill="#ddb885" stroke="#6b421c" stroke-width="1" />
+            <rect x="74" y="136" width="119" height="7" fill="#ddb885" stroke="#6b421c" stroke-width="1" />
+            <!-- Left/Right 85x5 walls -->
+            <rect x="74" y="31" width="7" height="105" fill="#cfa46a" stroke="#6b421c" stroke-width="1" />
+            <rect x="186" y="31" width="7" height="105" fill="#cfa46a" stroke="#6b421c" stroke-width="1" />
+            <!-- TT Motor body (65x19 -> 81x24 px) inside near front wall -->
+            <rect x="90" y="34" width="81" height="24" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="1.2" />
+            <rect x="148" y="37" width="23" height="18" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="0.9" />
+            <!-- Output shaft protruding through front 5mm wall! -->
+            <rect x="102" y="17" width="7" height="17" rx="1" fill="#ffffff" stroke="#374151" stroke-width="1" />
+            <rect x="102" y="58" width="7" height="11" rx="1" fill="#ffffff" stroke="#374151" stroke-width="1" />
             <!-- Labels -->
-            <text x="136" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">內徑 92×92</text>
-            <text x="136" y="93" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9" fill="#c43225">95 底板塞不進</text>
-            <text x="136" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#6b4623">外框 95 + 3 = 98 mm</text>
-            <text x="202" y="72" font-family="Noto Sans TC, sans-serif" font-size="9" font-weight="700" fill="#c43225">底板若墊底</text>
-            <text x="202" y="85" font-family="Noto Sans TC, sans-serif" font-size="9" fill="#c43225">會比外框小</text>
-            <text x="202" y="98" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c43225">3 mm 不齊</text>
+            <text x="133" y="15" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1d5441">外徑 95 mm（內淨寬 85 mm）</text>
+            <text x="131" y="50" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="8.5" font-weight="700" fill="#713f12">TT 馬達 70×19</text>
+            <text x="133" y="102" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9" fill="#43504a">剩餘空間可放電池／走線</text>
+            <text x="133" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#1d5441">或並排 2 顆 TT 馬達</text>
+            <text x="10" y="30" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#6b421c">牆厚 5mm</text>
+            <line x1="56" y1="27" x2="74" y2="27" stroke="#6b421c" stroke-width="0.8" />
+            <text x="200" y="24" font-family="Noto Sans TC, sans-serif" font-size="8.5" font-weight="700" fill="#c43225">軸穿出僅剩</text>
+            <text x="200" y="36" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#c43225">~3.5 mm！</text>
+            <line x1="110" y1="20" x2="198" y2="20" stroke="#c43225" stroke-width="0.8" stroke-dasharray="2 2" />
           </svg>
-          <p>即使改用 4 片首尾相接的「風車接法」，圍出的外框變為 <strong>98×98 mm</strong>、內徑為 <strong>92×92 mm</strong>：95×95 底板放進盒內會太大，墊在盒底又會小一圈 3 mm！</p>
+          <p>內徑為 <strong>95 − 5×2 = 85 mm</strong>（85×85×30 mm），標準 TT 馬達（70×23×19 mm）可完整放入，尾端還留有 13～15 mm 焊點與排線空間。</p>
         </div>
 
-        <!-- Diagram 3: Corrected dimension design -->
+        <!-- Card 2: 5mm wall vs TT motor shaft length warning -->
         <div class="diag-box">
           <div class="diag-box-title">
-            <span>情境 3｜納入板厚修正（完美密合）</span>
-            <span class="diag-badge ok">修正解</span>
+            <span>圖 2｜5mm 側板的軸長關鍵問題</span>
+            <span class="diag-badge warn">注意軸長</span>
           </div>
-          <svg viewBox="0 0 280 155" width="100%" height="155" xmlns="http://www.w3.org/2000/svg" aria-label="納入 3mm 板厚修正後的完美對接示意圖">
-            <rect width="280" height="155" rx="6" fill="#ffffff" />
-            <!-- 95x95 base -->
-            <rect x="85" y="28" width="110" height="110" fill="#e6f0ec" stroke="#1d5441" stroke-width="1" />
-            <!-- Top & Bottom 95x3 -->
-            <rect x="85" y="28" width="110" height="8" fill="#d9b47c" stroke="#1d5441" stroke-width="1.1" />
-            <rect x="85" y="130" width="110" height="8" fill="#d9b47c" stroke="#1d5441" stroke-width="1.1" />
-            <!-- Left & Right trimmed to 89x3 -->
-            <rect x="85" y="36" width="8" height="94" fill="#9bc7b6" stroke="#1d5441" stroke-width="1.1" />
-            <rect x="187" y="36" width="8" height="94" fill="#9bc7b6" stroke="#1d5441" stroke-width="1.1" />
-            <text x="140" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1d5441">外框齊平 95×95</text>
-            <text x="140" y="94" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9.5" fill="#1d5441">左右改為 89×30</text>
-            <text x="140" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">前後 95 mm ＋ 左右 89 mm ×2</text>
-            <text x="204" y="84" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">89 mm</text>
-            <text x="204" y="96" font-family="Noto Sans TC, sans-serif" font-size="9" fill="#43504a">剛好嵌入</text>
+          <svg viewBox="0 0 280 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" aria-label="TT 馬達軸穿過 5mm 側板剩餘長度示意圖">
+            <rect width="280" height="165" rx="6" fill="#ffffff" />
+            <!-- TT Motor cross section on left -->
+            <rect x="26" y="42" width="76" height="84" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="1.3" />
+            <text x="64" y="81" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="10" font-weight="700" fill="#713f12">TT 馬達</text>
+            <text x="64" y="95" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#713f12">寬 19 mm</text>
+            <!-- 5mm Wood Side Wall -->
+            <rect x="106" y="24" width="32" height="122" fill="#ddb885" stroke="#6b421c" stroke-width="1.3" />
+            <text x="122" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#6b421c">5 mm</text>
+            <!-- Shaft opening cutout -->
+            <rect x="106" y="72" width="32" height="24" fill="#ffffff" stroke="#c43225" stroke-width="1" stroke-dasharray="3 2" />
+            <!-- White output shaft (total ~8.5mm -> 55px) -->
+            <rect x="102" y="78" width="58" height="12" rx="1.5" fill="#f8fafc" stroke="#1f2937" stroke-width="1.2" />
+            <!-- Dimension callouts -->
+            <line x1="106" y1="62" x2="138" y2="62" stroke="#6b421c" stroke-width="1" />
+            <text x="122" y="57" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#6b421c">板厚 5mm</text>
+            <line x1="138" y1="62" x2="160" y2="62" stroke="#c43225" stroke-width="1.2" />
+            <text x="152" y="57" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c43225">剩 3.5mm</text>
+            <!-- Total shaft 8.5mm below -->
+            <line x1="102" y1="106" x2="160" y2="106" stroke="#225468" stroke-width="1" />
+            <text x="131" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#225468">總軸伸出 ≈ 8.5 mm</text>
+            <!-- Wheel hint on right -->
+            <rect x="172" y="44" width="22" height="80" rx="4" fill="#e5e7eb" stroke="#6b7280" stroke-width="1" stroke-dasharray="3 2" />
+            <text x="234" y="78" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9" font-weight="700" fill="#43504a">外接車輪／轉盤</text>
+            <text x="234" y="92" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="8.5" fill="#c43225">咬合較淺易脫落</text>
           </svg>
-          <p>設計立體盒體時，<strong>必須把板厚 t = 3 mm 納入計算</strong>：例如保留外徑 95×95 mm，則左右側板要縮短 2 個板厚變成 <strong>89×30 mm</strong>，才能嚴絲合縫。</p>
+          <p>改用 5mm 側板後結構更堅固，但 TT 馬達單側軸僅長約 <strong>8.5 mm</strong>，穿出 5mm 板後只剩 <strong>3.5 mm</strong>；若要裝輪子需加大避讓孔或使用聯軸器。</p>
+        </div>
+
+        <!-- Card 3: 5mm walls + 3mm top lid vertical section -->
+        <div class="diag-box">
+          <div class="diag-box-title">
+            <span>圖 3｜上下結構（3mm 上蓋 ＋ 5mm 四邊）</span>
+            <span class="diag-badge ok">總高 33 mm</span>
+          </div>
+          <svg viewBox="0 0 280 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" aria-label="3mm 頂板與 5mm 側板組合剖面圖">
+            <rect width="280" height="165" rx="6" fill="#ffffff" />
+            <!-- 3mm Top Lid (95 wide) -->
+            <rect x="52" y="34" width="152" height="10" fill="#f0e1c6" stroke="#1d5441" stroke-width="1.3" />
+            <!-- Left & Right 5mm Walls (30 tall) -->
+            <rect x="52" y="44" width="14" height="86" fill="#ddb885" stroke="#6b421c" stroke-width="1.3" />
+            <rect x="190" y="44" width="14" height="86" fill="#ddb885" stroke="#6b421c" stroke-width="1.3" />
+            <!-- TT Motor standing inside (23mm tall -> 66px) -->
+            <rect x="82" y="64" width="92" height="62" rx="3" fill="#facc15" stroke="#854d0e" stroke-width="1.2" />
+            <text x="128" y="93" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9.5" font-weight="700" fill="#713f12">TT 馬達高 23mm</text>
+            <text x="128" y="107" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#1d5441">上方餘裕 7 mm ✓</text>
+            <!-- Callouts -->
+            <text x="128" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">上方 3 mm 頂板（95×95）</text>
+            <text x="212" y="42" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1d5441">3 mm</text>
+            <text x="212" y="90" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#6b421c">側板高</text>
+            <text x="212" y="103" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#6b421c">30 mm</text>
+            <text x="128" y="146" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9" fill="#5e6b64">底部開放好裝馬達（若需封底可另加 3mm 底板）</text>
+          </svg>
+          <p>上方 3mm 頂板直接平蓋於 5mm 四邊上（總高 <strong>33 mm</strong>），盒內淨高完整維持 <strong>30 mm</strong>，馬達高 23 mm 還有 7 mm 上方走線空間。</p>
         </div>
       </div>
 
-      <!-- Key Findings List -->
+      <!-- Detailed Findings -->
       <div class="findings-grid">
         <article class="finding-item">
-          <h3><span class="finding-num">1</span>最大發現：設計只看表面尺寸，忘記扣除「3mm 板厚」</h3>
-          <p>紙上畫平面圖容易直覺寫成「底 95×95、四邊都 95×30」，但木板是<strong>有厚度（3 mm）的立體材料</strong>。組裝時無論「側板立在底板上（左右多出 6 mm）」或「側板包覆底板（轉角缺口 3×3 mm）」或「風車接法（外框變 98×98、內徑變 92×92）」，都會與 95×95 的底板產生尺寸干涉、無法完全對齊。</p>
+          <h3><span class="finding-num">1</span>四邊改 5mm 後的尺寸修正：左右側板縮短為 85 mm</h3>
+          <p>為了讓小方盒外徑維持 <strong>95 × 95 mm</strong> 並與上方 <strong>3mm 頂板（95×95）</strong>四邊齊平，必須扣除前後兩片 5mm 側板的厚度：<strong>95 − 5 − 5 = 85 mm</strong>。因此四邊側板改為 <strong>前後 95×30×5 mm（×2）＋ 左右 85×30×5 mm（×2）</strong>，組裝後無突出、無縫隙。</p>
         </article>
 
         <article class="finding-item">
-          <h3><span class="finding-num">2</span>A5 紙張（148×210 mm）排料陷阱與木紋方向取捨</h3>
-          <p>五片總面積雖僅 <strong>204.25 cm²</strong>（小於 A5 的 <strong>310.8 cm²</strong>），但若直覺把五片一字排開，總長會達 <strong>95 + 30×4 = 215 mm</strong>，<strong>超出 A5 紙長 5 mm 而放不下！</strong>必須改用：</p>
+          <h3><span class="finding-num">2</span>結構強度大升級，但「分板裁切」是必要條件</h3>
+          <p>四邊改用 5 mm 木板後，直角膠合面積從 3 mm 提升至 <strong>5 mm（增加 67%）</strong>，盒身剛性與鎖螺絲穩定度大幅提升，上方改用 3 mm 則兼顧輕量化與易開走線孔。但因材料厚度不同，<strong>實作時必須拆成「5mm 板（4 片側板）」與「3mm 板（1 片頂板）」分別裁切</strong>，不可在同一片木板上一次切完。</p>
+        </article>
+
+        <article class="finding-item">
+          <h3><span class="finding-num">3</span>TT 馬達實裝檢核：軸長、固定孔與走線空間</h3>
           <ul>
-            <li><strong>A5 直式混排（125×185 mm）</strong>：將 1 片側板旋轉 90° 放底板右側，四邊皆有餘裕，但旋轉那片<strong>木紋方向會不同</strong>。</li>
-            <li><strong>A5 橫式雙欄（190×125 mm）</strong>：五片木紋一致且剛好放進 210×148 mm 橫式 A5，連 1.5mm 鋸路與 5mm 邊距都裝得下。</li>
+            <li><strong>空間檢核</strong>：內徑 <strong>85×85×30 mm</strong> ＞ TT 馬達 <strong>70×23×19 mm</strong>，放 1 顆超寬裕（尾端餘 15 mm 走線），甚至可放 2 顆並排。</li>
+            <li><strong>固定與開孔</strong>：前側板 B1 已標註 <strong>Ø8 mm 輸出軸孔</strong>（距左緣 23 mm）與兩顆 <strong>Ø3.2 mm M3 螺絲孔</strong>（孔距 17.5 mm）；上方 3mm 蓋板預留 <strong>12×6 mm 出線孔</strong>。</li>
+            <li><strong>5mm 板厚陷阱</strong>：TT 馬達軸伸出僅約 8.5 mm，穿過 5 mm 木板後只剩 <strong>3.5 mm</strong>，裝輪胎時須注意輪轂干涉。</li>
           </ul>
         </article>
 
         <article class="finding-item">
-          <h3><span class="finding-num">3</span>3mm 薄板「直接平接」接觸面太窄、結構脆弱</h3>
-          <p>3 mm 木板非常薄，如果只用白膠做 90° 平接（Butt Joint），膠合面寬度只有 3 mm，不僅組裝時很難固定成精準直角，受力時也很容易脫膠裂開。實務上建議改設計<strong>指接卡榫（Finger Joint）</strong>，或在盒子內側四個角落加貼<strong>木條角材補強</strong>。</p>
-        </article>
-
-        <article class="finding-item">
-          <h3><span class="finding-num">4</span>鋸路寬度（Kerf）與共線切割會造成「零件縮水」</h3>
-          <p>若線路切割圖把相鄰零件畫成同一條線（0 mm 共線）：用<strong>手鋸／線鋸</strong>切割時，鋸片厚度約 <strong>1～1.5 mm</strong> 會吃掉木料，使原本 30 mm 的側板縮水成 28.5 mm、四面牆高度不齊；用<strong>雷射切割</strong>也有約 <strong>0.15～0.2 mm</strong> 的光斑燒蝕量，設計卡榫時需做 Kerf 補償。此外這 5 片僅能構成<strong>無蓋方盒</strong>，砂紙修邊也會微量消耗尺寸。</p>
+          <h3><span class="finding-num">4</span>單張 A5（148×210 mm）排版與鋸路（Kerf）提醒</h3>
+          <p>五片零件（95×95 ＋ 95×30×2 ＋ 85×30×2）在單張 A5 上可用<strong>直式混排（125×185 mm）</strong>或<strong>橫式雙欄（190×125 mm）</strong>完整畫出（含 5mm 邊距與 1.5mm 鋸路皆不超界）。手鋸施工請將上方「鋸路寬度」切至 <strong>1.5 mm</strong> 避免零件縮水；若使用雷射切割則切換為「僅 5mm 側板」與「僅 3mm 上板」分開匯出 SVG。</p>
         </article>
       </div>
 
-      <!-- Corrected Dimensions Table -->
+      <!-- Comparison Table -->
       <div class="fix-table-wrap">
         <table class="fix-table">
           <thead>
             <tr>
-              <th>修正方案</th>
-              <th>底板尺寸（×1）</th>
-              <th>側板尺寸（×4）</th>
-              <th>完成品外徑 × 高</th>
-              <th>特點與適用情境</th>
+              <th>項目比較</th>
+              <th>原始作業規格（全 3mm）</th>
+              <th>升級版：TT 馬達專用盒（5mm 四邊 ＋ 3mm 上方）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>方案 A：固定外徑 95×95</strong><br/><span style="color:var(--muted);font-size:12px;">側板立於底板上</span></td>
+              <td><strong>上方／底板（×1）</strong></td>
               <td class="mono">95 × 95 × 3 mm</td>
-              <td class="mono">前後 95 × 30 × 3（×2）<br/>左右 <strong>89 × 30 × 3</strong>（×2）</td>
-              <td class="mono">95 × 95 × 33 mm</td>
-              <td>最省料、外框完全對齊無突出；只需把其中 2 片側板修短 6 mm。</td>
+              <td class="mono"><strong>95 × 95 × 3 mm</strong>（上方頂板，可開 12×6 出線槽）</td>
             </tr>
             <tr>
-              <td><strong>方案 B：風車接法改大底板</strong><br/><span style="color:var(--muted);font-size:12px;">保留 4 片 95×30 側板</span></td>
-              <td class="mono"><strong>98 × 98</strong> × 3 mm</td>
-              <td class="mono">95 × 30 × 3 mm（×4）</td>
-              <td class="mono">98 × 98 × 33 mm</td>
-              <td>四片側板完全同尺寸最容易大量裁切，外框與底板齊平。</td>
+              <td><strong>四邊側板（×4）</strong></td>
+              <td class="mono">95 × 30 × 3 mm（×4）<span style="color:var(--cut-red);">⚠ 對接差 6mm</span></td>
+              <td class="mono"><strong>95 × 30 × 5 mm（×2）＋ 85 × 30 × 5 mm（×2）</strong> ✓</td>
             </tr>
             <tr>
-              <td><strong>方案 C：風車接法內嵌底板</strong><br/><span style="color:var(--muted);font-size:12px;">底板卡入盒內</span></td>
-              <td class="mono"><strong>92 × 92</strong> × 3 mm</td>
-              <td class="mono">95 × 30 × 3 mm（×4）</td>
-              <td class="mono">98 × 98 × 30 mm</td>
-              <td>外觀側面看不到底板接縫，造型俐落、總高剛好 30 mm。</td>
+              <td><strong>盒體外徑 ／ 內淨空</strong></td>
+              <td class="mono">尺寸干涉（未扣板厚）</td>
+              <td class="mono">外徑 <strong>95 × 95 × 33 mm</strong> ／ 內空 <strong>85 × 85 × 30 mm</strong></td>
+            </tr>
+            <tr>
+              <td><strong>容納 TT 馬達（70×23×19）</strong></td>
+              <td>3mm 側板較薄，受力易晃</td>
+              <td><strong>完全可放入 ✓</strong>（長餘 15mm、高餘 7mm；須留意 5mm 牆穿軸餘長 3.5mm）</td>
+            </tr>
+            <tr>
+              <td><strong>單張 A5 紙（148×210）</strong></td>
+              <td>一字直排 215mm 超界，須改混排／雙欄</td>
+              <td>直式混排 <strong>125×185 mm</strong> 或橫式雙欄 <strong>190×125 mm</strong> 皆輕鬆放入；實切須分 5mm／3mm 兩板</td>
             </tr>
           </tbody>
         </table>
@@ -1689,7 +1766,6 @@
 
   <!-- Dedicated 1:1 Physical Print Sheet -->
   <div id="printSheet" aria-hidden="true"></div>
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1697,39 +1773,46 @@
       'use strict';
 
       /* ============================================================
-       * 1. Part Specification & Geometry Engine (exact mm)
+       * 1. Specifications for Both Modes (TT Motor 5+3mm & Orig 3mm)
        * ============================================================ */
-      const THICKNESS = 3; // 3mm wood board
-      const PART_DEFS = [
-        { id: 'A',  name: '底板（正方形）', shortName: '正方形 A',  w: 95, h: 95, type: 'base' },
-        { id: 'B1', name: '側板 1（長方形）', shortName: '側板 B1', w: 95, h: 30, type: 'side' },
-        { id: 'B2', name: '側板 2（長方形）', shortName: '側板 B2', w: 95, h: 30, type: 'side' },
-        { id: 'B3', name: '側板 3（長方形）', shortName: '側板 B3', w: 95, h: 30, type: 'side' },
-        { id: 'B4', name: '側板 4（長方形）', shortName: '側板 B4', w: 95, h: 30, type: 'side' }
-      ];
-
       const STOCK_PRESETS = {
         'a5p':     { label: 'A5 直式 (148×210)', w: 148, h: 210 },
         'a5l':     { label: 'A5 橫式 (210×148)', w: 210, h: 148 },
-        'fit':     { label: '最小所需木板', w: null, h: null },
+        'fit':     { label: '最小所需木板',       w: null, h: null },
         'a4p':     { label: 'A4 直式 (210×297)', w: 210, h: 297 },
         'a4l':     { label: 'A4 橫式 (297×210)', w: 297, h: 210 },
-        '300x200': { label: '合板 (300×200)',    w: 300, h: 200 },
-        '300x300': { label: '方板 (300×300)',    w: 300, h: 300 }
+        '300x200': { label: '合板 (300×200)',    w: 300, h: 200 }
+      };
+
+      const MODE_LAYOUTS = {
+        ttbox: [
+          { id: 'a5mix',    label: 'A5 總圖 (125×185)' },
+          { id: 'compact',  label: 'A5 橫式雙欄 (190×125)' },
+          { id: 'sheet5mm', label: '僅 5mm 側板 (95×120)' },
+          { id: 'sheet3mm', label: '僅 3mm 上板 (95×95)' }
+        ],
+        orig3mm: [
+          { id: 'a5mix',      label: 'A5 直式混排 (125×185)' },
+          { id: 'compact',    label: 'A5 橫式雙欄 (190×125)' },
+          { id: 'vertical',   label: '一字直排 (95×215)' },
+          { id: 'horizontal', label: '一字橫排 (215×95)' }
+        ]
       };
 
       const state = {
-        layout: 'a5mix',      // 'a5mix' | 'compact' | 'vertical' | 'horizontal'
+        mode: 'ttbox',        // 'ttbox' | 'orig3mm'
+        layout: 'a5mix',
         style: 'wood',        // 'wood' | 'blueprint'
         stock: 'a5p',
         kerf: 0,
         margin: 5,
+        showHoles: true,
         showDims: true,
         showCuts: true,
         showGrid: false,
         selectedId: null,
         zoom: 1,
-        explode: 65,
+        explode: 58,
         yaw: 32
       };
 
@@ -1737,111 +1820,157 @@
         return Number.isInteger(n) ? String(n) : Number(n.toFixed(2)).toString();
       }
 
-      /**
-       * Computes exact piece placement, cut lines, and board dimensions in mm.
-       */
+      function getPartDefs() {
+        if (state.mode === 'ttbox') {
+          return [
+            { id: 'A',  name: '上方頂板（正方形）',     shortName: '上方頂板 A',  w: 95, h: 95, t: 3, role: 'top' },
+            { id: 'B1', name: '前側板（馬達軸孔面）',   shortName: '前側板 B1',   w: 95, h: 30, t: 5, role: 'front' },
+            { id: 'B2', name: '後側板（5mm 側牆）',     shortName: '後側板 B2',   w: 95, h: 30, t: 5, role: 'back' },
+            { id: 'B3', name: '左側板（扣板厚 85mm）',  shortName: '左側板 B3',   w: 85, h: 30, t: 5, role: 'left' },
+            { id: 'B4', name: '右側板（扣板厚 85mm）',  shortName: '右側板 B4',   w: 85, h: 30, t: 5, role: 'right' }
+          ];
+        }
+        return [
+          { id: 'A',  name: '底板（正方形）',   shortName: '正方形 A', w: 95, h: 95, t: 3, role: 'base' },
+          { id: 'B1', name: '側板 1（長方形）', shortName: '側板 B1',  w: 95, h: 30, t: 3, role: 'front' },
+          { id: 'B2', name: '側板 2（長方形）', shortName: '側板 B2',  w: 95, h: 30, t: 3, role: 'back' },
+          { id: 'B3', name: '側板 3（長方形）', shortName: '側板 B3',  w: 95, h: 30, t: 3, role: 'left' },
+          { id: 'B4', name: '側板 4（長方形）', shortName: '側板 B4',  w: 95, h: 30, t: 3, role: 'right' }
+        ];
+      }
+
       function computePlan() {
+        const defs = getPartDefs();
         const k = state.kerf;
         const m = state.margin;
         let placements = [];
         let reqW = 0;
         let reqH = 0;
         let cuts = [];
-        let grainDir = 'horizontal'; // 'horizontal' or 'vertical'
+        let grainDir = 'horizontal';
 
-        if (state.layout === 'a5mix') {
+        const [A, B1, B2, B3, B4] = defs;
+
+        if (state.layout === 'sheet5mm' && state.mode === 'ttbox') {
+          grainDir = 'horizontal';
+          placements = [
+            { ...B1, x: m, y: m,               pw: B1.w, ph: B1.h, rotated: false },
+            { ...B2, x: m, y: m + 30 + k,      pw: B2.w, ph: B2.h, rotated: false },
+            { ...B3, x: m, y: m + 60 + 2 * k,  pw: B3.w, ph: B3.h, rotated: false },
+            { ...B4, x: m, y: m + 90 + 3 * k,  pw: B4.w, ph: B4.h, rotated: false }
+          ];
+          reqW = 95 + 2 * m;
+          reqH = 120 + 3 * k + 2 * m;
+          cuts = [
+            { num: 1, x1: m, y1: m + 30 + k / 2, x2: m + 95, y2: m + 30 + k / 2,
+              desc: `於 y = ${fmtNum(m + 30)} mm 橫切出前側板 B1（95×30×5 mm）` },
+            { num: 2, x1: m, y1: m + 60 + 1.5 * k, x2: m + 95, y2: m + 60 + 1.5 * k,
+              desc: `於 y = ${fmtNum(m + 60 + k)} mm 橫切出後側板 B2（95×30×5 mm）` },
+            { num: 3, x1: m, y1: m + 90 + 2.5 * k, x2: m + 85, y2: m + 90 + 2.5 * k,
+              desc: `於 y = ${fmtNum(m + 90 + 2 * k)} mm 橫切出左側板 B3 與右側板 B4（各 85×30×5 mm）` },
+            { num: 4, x1: m + 85, y1: m + 60 + 2 * k, x2: m + 85, y2: m + 120 + 3 * k,
+              desc: `於 x = ${fmtNum(m + 85)} mm 縱切修短 B3、B4 為 85 mm（扣除前後兩側 5mm 板厚）` }
+          ];
+        } else if (state.layout === 'sheet3mm' && state.mode === 'ttbox') {
+          grainDir = 'horizontal';
+          placements = [
+            { ...A, x: m, y: m, pw: A.w, ph: A.h, rotated: false }
+          ];
+          reqW = 95 + 2 * m;
+          reqH = 95 + 2 * m;
+          cuts = [
+            { num: 1, x1: m, y1: m + 95, x2: m + 95, y2: m + 95,
+              desc: `於 3 mm 木板裁切出 95 × 95 mm 上方頂板 A` },
+            { num: 2, x1: m + 95, y1: m, x2: m + 95, y2: m + 95,
+              desc: `依需求於頂板後方開出 12 × 6 mm 馬達出線槽孔` }
+          ];
+        } else if (state.layout === 'a5mix') {
           grainDir = 'mixed';
           placements = [
-            { ...PART_DEFS[0], x: m,          y: m,              pw: 95, ph: 95, rotated: false },
-            { ...PART_DEFS[1], x: m + 95 + k, y: m,              pw: 30, ph: 95, rotated: true },
-            { ...PART_DEFS[2], x: m,          y: m + 95 + k,     pw: 95, ph: 30, rotated: false },
-            { ...PART_DEFS[3], x: m,          y: m + 125 + 2 * k, pw: 95, ph: 30, rotated: false },
-            { ...PART_DEFS[4], x: m,          y: m + 155 + 3 * k, pw: 95, ph: 30, rotated: false }
+            { ...A,  x: m,          y: m,               pw: A.w,  ph: A.h,  rotated: false },
+            { ...B3, x: m + 95 + k, y: m,               pw: B3.h, ph: B3.w, rotated: true },
+            { ...B1, x: m,          y: m + 95 + k,      pw: B1.w, ph: B1.h, rotated: false },
+            { ...B2, x: m,          y: m + 125 + 2 * k, pw: B2.w, ph: B2.h, rotated: false },
+            { ...B4, x: m,          y: m + 155 + 3 * k, pw: B4.w, ph: B4.h, rotated: false }
           ];
           reqW = 125 + k + 2 * m;
           reqH = 185 + 3 * k + 2 * m;
-
           cuts = [
             { num: 1, x1: m, y1: m + 95 + k / 2, x2: m + 125 + k, y2: m + 95 + k / 2,
-              desc: `於 y = ${fmtNum(m + 95)} mm 處橫切，分為上半部（A ＋ B1）與下半部（B2～B4）` },
+              desc: `於 y = ${fmtNum(m + 95)} mm 橫切，分開上半部（A ＋ B3）與下半部（B1、B2、B4）` },
             { num: 2, x1: m + 95 + k / 2, y1: m, x2: m + 95 + k / 2, y2: m + 95,
-              desc: `上半部於 x = ${fmtNum(m + 95)} mm 縱切，分離底板 A（95×95）與轉向側板 B1（30×95）` },
+              desc: `上半部於 x = ${fmtNum(m + 95)} mm 縱切，分開 ${A.t}mm 頂板 A（95×95）與轉向側板 B3（${B3.w}×30）` },
             { num: 3, x1: m, y1: m + 125 + 1.5 * k, x2: m + 95, y2: m + 125 + 1.5 * k,
-              desc: `下半部向下量 30 mm（y = ${fmtNum(m + 125 + k)} mm）橫切出側板 B2` },
+              desc: `下半部於 y = ${fmtNum(m + 125 + k)} mm 橫切出前側板 B1（95×30）` },
             { num: 4, x1: m, y1: m + 155 + 2.5 * k, x2: m + 95, y2: m + 155 + 2.5 * k,
-              desc: `再向下量 30 mm（y = ${fmtNum(m + 155 + 2 * k)} mm）橫切出側板 B3 與 B4` }
+              desc: `於 y = ${fmtNum(m + 155 + 2 * k)} mm 橫切出後側板 B2（95×30）與右側板 B4（${B4.w}×30）` }
+          ];
+        } else if (state.layout === 'compact') {
+          grainDir = 'horizontal';
+          const col2X = m + 95 + k;
+          placements = [
+            { ...A,  x: m,     y: m,               pw: A.w,  ph: A.h,  rotated: false },
+            { ...B1, x: m,     y: m + 95 + k,      pw: B1.w, ph: B1.h, rotated: false },
+            { ...B2, x: col2X, y: m,               pw: B2.w, ph: B2.h, rotated: false },
+            { ...B3, x: col2X, y: m + 30 + k,      pw: B3.w, ph: B3.h, rotated: false },
+            { ...B4, x: col2X, y: m + 60 + 2 * k,  pw: B4.w, ph: B4.h, rotated: false }
+          ];
+          reqW = 190 + k + 2 * m;
+          reqH = Math.max(125 + k, 90 + 2 * k) + 2 * m;
+          cuts = [
+            { num: 1, x1: m + 95 + k / 2, y1: m, x2: m + 95 + k / 2, y2: reqH - m,
+              desc: `沿中線 x = ${fmtNum(m + 95)} mm 縱切為左右兩欄（五片木紋方向一致）` },
+            { num: 2, x1: m, y1: m + 95 + k / 2, x2: m + 95, y2: m + 95 + k / 2,
+              desc: `左欄於 y = ${fmtNum(m + 95)} mm 橫切，得 A（95×95）與前側板 B1（95×30）` },
+            { num: 3, x1: col2X, y1: m + 30 + k / 2, x2: col2X + 95, y2: m + 30 + k / 2,
+              desc: `右欄於 y = ${fmtNum(m + 30)} mm 橫切出後側板 B2（95×30）` },
+            { num: 4, x1: col2X, y1: m + 60 + 1.5 * k, x2: col2X + B3.w, y2: m + 60 + 1.5 * k,
+              desc: `右欄於 y = ${fmtNum(m + 60 + k)} mm 橫切出左側板 B3（${B3.w}×30）` },
+            { num: 5, x1: col2X, y1: m + 90 + 2.5 * k, x2: col2X + B4.w, y2: m + 90 + 2.5 * k,
+              desc: `右欄於 y = ${fmtNum(m + 90 + 2 * k)} mm 橫切出右側板 B4（${B4.w}×30）` }
           ];
         } else if (state.layout === 'vertical') {
           grainDir = 'horizontal';
           placements = [
-            { ...PART_DEFS[0], x: m, y: m, pw: 95, ph: 95, rotated: false },
-            { ...PART_DEFS[1], x: m, y: m + 95 + k, pw: 95, ph: 30, rotated: false },
-            { ...PART_DEFS[2], x: m, y: m + 125 + 2 * k, pw: 95, ph: 30, rotated: false },
-            { ...PART_DEFS[3], x: m, y: m + 155 + 3 * k, pw: 95, ph: 30, rotated: false },
-            { ...PART_DEFS[4], x: m, y: m + 185 + 4 * k, pw: 95, ph: 30, rotated: false }
+            { ...A,  x: m, y: m,               pw: A.w,  ph: A.h,  rotated: false },
+            { ...B1, x: m, y: m + 95 + k,      pw: B1.w, ph: B1.h, rotated: false },
+            { ...B2, x: m, y: m + 125 + 2 * k, pw: B2.w, ph: B2.h, rotated: false },
+            { ...B3, x: m, y: m + 155 + 3 * k, pw: B3.w, ph: B3.h, rotated: false },
+            { ...B4, x: m, y: m + 185 + 4 * k, pw: B4.w, ph: B4.h, rotated: false }
           ];
           reqW = 95 + 2 * m;
           reqH = 215 + 4 * k + 2 * m;
-
-          const x1 = m, x2 = m + 95;
           cuts = [
-            { num: 1, x1: x1, y1: m + 95 + k / 2, x2: x2, y2: m + 95 + k / 2,
-              desc: `於 y = ${fmtNum(m + 95)} mm 處橫切，分離底板 A（95×95 mm）` },
-            { num: 2, x1: x1, y1: m + 125 + 1.5 * k, x2: x2, y2: m + 125 + 1.5 * k,
-              desc: `向下量 30 mm（y = ${fmtNum(m + 125 + k)} mm）橫切出側板 B1` },
-            { num: 3, x1: x1, y1: m + 155 + 2.5 * k, x2: x2, y2: m + 155 + 2.5 * k,
-              desc: `向下量 30 mm（y = ${fmtNum(m + 155 + 2 * k)} mm）橫切出側板 B2` },
-            { num: 4, x1: x1, y1: m + 185 + 3.5 * k, x2: x2, y2: m + 185 + 3.5 * k,
-              desc: `向下量 30 mm（y = ${fmtNum(m + 185 + 3 * k)} mm）橫切出側板 B3 與 B4` }
+            { num: 1, x1: m, y1: m + 95 + k / 2, x2: m + 95, y2: m + 95 + k / 2,
+              desc: `於 y = ${fmtNum(m + 95)} mm 橫切分離 A（95×95）` },
+            { num: 2, x1: m, y1: m + 125 + 1.5 * k, x2: m + 95, y2: m + 125 + 1.5 * k,
+              desc: `於 y = ${fmtNum(m + 125 + k)} mm 橫切出 B1` },
+            { num: 3, x1: m, y1: m + 155 + 2.5 * k, x2: m + 95, y2: m + 155 + 2.5 * k,
+              desc: `於 y = ${fmtNum(m + 155 + 2 * k)} mm 橫切出 B2` },
+            { num: 4, x1: m, y1: m + 185 + 3.5 * k, x2: m + 95, y2: m + 185 + 3.5 * k,
+              desc: `於 y = ${fmtNum(m + 185 + 3 * k)} mm 橫切出 B3 與 B4` }
           ];
-        } else if (state.layout === 'horizontal') {
+        } else {
+          // horizontal
           grainDir = 'vertical';
           placements = [
-            { ...PART_DEFS[0], x: m, y: m, pw: 95, ph: 95, rotated: false },
-            { ...PART_DEFS[1], x: m + 95 + k, y: m, pw: 30, ph: 95, rotated: true },
-            { ...PART_DEFS[2], x: m + 125 + 2 * k, y: m, pw: 30, ph: 95, rotated: true },
-            { ...PART_DEFS[3], x: m + 155 + 3 * k, y: m, pw: 30, ph: 95, rotated: true },
-            { ...PART_DEFS[4], x: m + 185 + 4 * k, y: m, pw: 30, ph: 95, rotated: true }
+            { ...A,  x: m,               y: m, pw: A.w,  ph: A.h,  rotated: false },
+            { ...B1, x: m + 95 + k,      y: m, pw: B1.h, ph: B1.w, rotated: true },
+            { ...B2, x: m + 125 + 2 * k, y: m, pw: B2.h, ph: B2.w, rotated: true },
+            { ...B3, x: m + 155 + 3 * k, y: m, pw: B3.h, ph: B3.w, rotated: true },
+            { ...B4, x: m + 185 + 4 * k, y: m, pw: B4.h, ph: B4.w, rotated: true }
           ];
           reqW = 215 + 4 * k + 2 * m;
           reqH = 95 + 2 * m;
-
-          const y1 = m, y2 = m + 95;
           cuts = [
-            { num: 1, x1: m + 95 + k / 2, y1, x2: m + 95 + k / 2, y2,
-              desc: `於 x = ${fmtNum(m + 95)} mm 處縱切，分離底板 A（95×95 mm）` },
-            { num: 2, x1: m + 125 + 1.5 * k, y1, x2: m + 125 + 1.5 * k, y2,
-              desc: `向右量 30 mm（x = ${fmtNum(m + 125 + k)} mm）縱切出側板 B1` },
-            { num: 3, x1: m + 155 + 2.5 * k, y1, x2: m + 155 + 2.5 * k, y2,
-              desc: `向右量 30 mm（x = ${fmtNum(m + 155 + 2 * k)} mm）縱切出側板 B2` },
-            { num: 4, x1: m + 185 + 3.5 * k, y1, x2: m + 185 + 3.5 * k, y2,
-              desc: `向右量 30 mm（x = ${fmtNum(m + 185 + 3 * k)} mm）縱切出側板 B3 與 B4` }
-          ];
-        } else {
-          // compact 2-column
-          grainDir = 'horizontal';
-          const col2X = m + 95 + k;
-          placements = [
-            { ...PART_DEFS[0], x: m,     y: m,               pw: 95, ph: 95, rotated: false },
-            { ...PART_DEFS[4], x: m,     y: m + 95 + k,      pw: 95, ph: 30, rotated: false },
-            { ...PART_DEFS[1], x: col2X, y: m,               pw: 95, ph: 30, rotated: false },
-            { ...PART_DEFS[2], x: col2X, y: m + 30 + k,      pw: 95, ph: 30, rotated: false },
-            { ...PART_DEFS[3], x: col2X, y: m + 60 + 2 * k,  pw: 95, ph: 30, rotated: false }
-          ];
-          reqW = 190 + k + 2 * m;
-          reqH = Math.max(125 + k, 90 + 2 * k) + 2 * m;
-
-          cuts = [
-            { num: 1, x1: m + 95 + k / 2, y1: m, x2: m + 95 + k / 2, y2: reqH - m,
-              desc: `先沿中線 x = ${fmtNum(m + 95)} mm 縱切，分為左右兩條 95 mm 寬木條` },
-            { num: 2, x1: m, y1: m + 95 + k / 2, x2: m + 95, y2: m + 95 + k / 2,
-              desc: `左條於 y = ${fmtNum(m + 95)} mm 橫切，得底板 A 與側板 B4` },
-            { num: 3, x1: col2X, y1: m + 30 + k / 2, x2: col2X + 95, y2: m + 30 + k / 2,
-              desc: `右條於 y = ${fmtNum(m + 30)} mm 橫切出側板 B1` },
-            { num: 4, x1: col2X, y1: m + 60 + 1.5 * k, x2: col2X + 95, y2: m + 60 + 1.5 * k,
-              desc: `右條於 y = ${fmtNum(m + 60 + k)} mm 橫切出側板 B2` },
-            { num: 5, x1: col2X, y1: m + 90 + 2.5 * k, x2: col2X + 95, y2: m + 90 + 2.5 * k,
-              desc: `右條於 y = ${fmtNum(m + 90 + 2 * k)} mm 橫切出側板 B3（下方為餘料）` }
+            { num: 1, x1: m + 95 + k / 2, y1: m, x2: m + 95 + k / 2, y2: m + 95,
+              desc: `於 x = ${fmtNum(m + 95)} mm 縱切分離 A（95×95）` },
+            { num: 2, x1: m + 125 + 1.5 * k, y1: m, x2: m + 125 + 1.5 * k, y2: m + 95,
+              desc: `於 x = ${fmtNum(m + 125 + k)} mm 縱切出 B1` },
+            { num: 3, x1: m + 155 + 2.5 * k, y1: m, x2: m + 155 + 2.5 * k, y2: m + 95,
+              desc: `於 x = ${fmtNum(m + 155 + 2 * k)} mm 縱切出 B2` },
+            { num: 4, x1: m + 185 + 3.5 * k, y1: m, x2: m + 185 + 3.5 * k, y2: m + 95,
+              desc: `於 x = ${fmtNum(m + 185 + 3 * k)} mm 縱切出 B3 與 B4` }
           ];
         }
 
@@ -1850,49 +1979,36 @@
         const boardH = preset.h === null ? reqH : preset.h;
         const overflow = reqW > boardW + 1e-6 || reqH > boardH + 1e-6;
 
-        // If board is larger than required outer perimeter, add outer trim cuts to steps list
         const steps = [];
         let stepCounter = 1;
-        if (boardW > reqW - m + 0.01 || m > 0) {
+        if (state.mode === 'ttbox' && (state.layout === 'a5mix' || state.layout === 'compact')) {
           steps.push({
             num: stepCounter++,
-            text: `先依外框尺寸裁出 ${fmtNum(reqW - 2 * m)} × ${fmtNum(reqH - 2 * m)} mm 排料區${m > 0 ? `（保留四邊 ${m} mm 餘邊）` : ''}`
+            text: `【分板注意】上板 A（3 mm）與側板 B1～B4（5 mm）厚度不同，描線後請分別放樣於 3 mm 與 5 mm 木板上施工`
           });
         }
-        cuts.forEach(c => {
-          steps.push({ num: stepCounter++, text: c.desc });
-        });
+        cuts.forEach(c => steps.push({ num: stepCounter++, text: c.desc }));
+        if (state.mode === 'ttbox' && state.showHoles && state.layout !== 'sheet3mm') {
+          steps.push({
+            num: stepCounter++,
+            text: `於前側板 B1 鑽出 TT 馬達輸出軸孔（Ø8 mm，x=23, y=15）與兩顆 M3 固定孔（Ø3.2 mm，x=43, 孔距 17.5 mm）`
+          });
+        }
 
-        // Total cut length calculation (outer perimeter if stock > fit, or internal cuts + perimeter)
-        const internalCutLen = cuts.reduce((acc, c) => acc + Math.hypot(c.x2 - c.x1, c.y2 - c.y1), 0);
-        const outerPerim = (state.stock === 'fit' && m === 0)
-          ? (state.layout === 'compact' ? 95 : 0) // only scrap separation if fit
-          : 2 * ((reqW - 2 * m) + (reqH - 2 * m));
-        const totalCutLen = Math.round(internalCutLen + outerPerim + (state.stock === 'fit' && m === 0 ? 2 * (reqW + reqH) : 0));
-
-        const partsArea = 95 * 95 + 4 * 95 * 30; // 20425 mm^2
+        const partsArea = placements.reduce((s, p) => s + p.w * p.h, 0);
+        const partsVol = placements.reduce((s, p) => s + p.w * p.h * p.t, 0);
         const boardArea = boardW * boardH;
         const usagePct = (partsArea / boardArea) * 100;
+        const totalCutLen = Math.round(placements.reduce((s, p) => s + 2 * (p.w + p.h), 0));
 
         return {
-          placements,
-          cuts,
-          steps,
-          reqW,
-          reqH,
-          boardW,
-          boardH,
-          overflow,
-          grainDir,
-          partsArea,
-          boardArea,
-          usagePct,
-          totalCutLen
+          placements, cuts, steps, reqW, reqH, boardW, boardH,
+          overflow, grainDir, partsArea, partsVol, boardArea, usagePct, totalCutLen
         };
       }
 
       /* ============================================================
-       * 2. Precision 2D SVG Cutting Diagram Builder
+       * 2. Precision 2D SVG Cutting Diagram Builder (with TT Holes!)
        * ============================================================ */
       function buildCuttingSvgContent(plan, options = {}) {
         const isPrint = Boolean(options.forPrint);
@@ -1901,14 +2017,13 @@
 
         const padTop = state.showDims ? 26 : 12;
         const padLeft = state.showDims ? 28 : 12;
-        const padRight = state.showDims ? 30 : 12;
+        const padRight = state.showDims ? 28 : 12;
         const padBottom = state.showDims ? 32 : 16;
 
         const drawW = Math.max(plan.boardW, plan.reqW);
         const drawH = Math.max(plan.boardH, plan.reqH);
         const totalW = drawW + padLeft + padRight;
         const totalH = drawH + padTop + padBottom;
-
         const ox = padLeft;
         const oy = padTop;
 
@@ -1916,9 +2031,10 @@
           boardFill: '#ffffff',
           boardStroke: '#4a5550',
           scrapStroke: '#cbd3ce',
-          pieceFillBase: '#ffffff',
-          pieceFillSide: '#ffffff',
-          pieceStroke: '#c43225',
+          fill3: '#ffffff',
+          stroke3: '#1d5441',
+          fill5: '#ffffff',
+          stroke5: '#c43225',
           cutLine: '#c43225',
           dim: '#1d4d5f',
           text: '#1b2420',
@@ -1928,32 +2044,29 @@
           boardFill: '#f3e7d1',
           boardStroke: '#8d6b43',
           scrapStroke: '#c8b08c',
-          pieceFillBase: '#e8cfa4',
-          pieceFillSide: '#f0dcb9',
-          pieceStroke: '#6b4623',
+          fill3: '#f0e1c6',
+          stroke3: '#1d5441',
+          fill5: '#ddb885',
+          stroke5: '#6b421c',
           cutLine: '#c43225',
           dim: '#225468',
-          text: '#3c2511',
-          subText: '#6f4b28',
+          text: '#2e1d0d',
+          subText: '#5e3d1e',
           grid: '#d7c3a3'
         };
 
         const parts = [];
-
-        // Defs: wood grain pattern, scrap diagonal hatch, dimension arrowheads
         parts.push(`<defs>
           <pattern id="scrapHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <line x1="0" y1="0" x2="0" y2="6" stroke="${colors.scrapStroke}" stroke-width="0.65" />
           </pattern>
           <pattern id="woodGrainH" width="40" height="12" patternUnits="userSpaceOnUse">
-            <path d="M0 3 Q10 1.8 20 3 T40 3" fill="none" stroke="#9b6e3c" stroke-width="0.35" opacity="0.24" />
-            <path d="M0 7.5 Q12 8.8 24 7.3 T40 7.5" fill="none" stroke="#9b6e3c" stroke-width="0.3" opacity="0.18" />
-            <path d="M0 11 Q15 10.2 30 11.2 T40 11" fill="none" stroke="#805327" stroke-width="0.28" opacity="0.16" />
+            <path d="M0 3 Q10 1.8 20 3 T40 3" fill="none" stroke="#805327" stroke-width="0.35" opacity="0.22" />
+            <path d="M0 7.5 Q12 8.8 24 7.3 T40 7.5" fill="none" stroke="#805327" stroke-width="0.3" opacity="0.16" />
           </pattern>
           <pattern id="woodGrainV" width="12" height="40" patternUnits="userSpaceOnUse">
-            <path d="M3 0 Q1.8 10 3 20 T3 40" fill="none" stroke="#9b6e3c" stroke-width="0.35" opacity="0.24" />
-            <path d="M7.5 0 Q8.8 12 7.3 24 T7.5 40" fill="none" stroke="#9b6e3c" stroke-width="0.3" opacity="0.18" />
-            <path d="M11 0 Q10.2 15 11.2 30 T11 40" fill="none" stroke="#805327" stroke-width="0.28" opacity="0.16" />
+            <path d="M3 0 Q1.8 10 3 20 T3 40" fill="none" stroke="#805327" stroke-width="0.35" opacity="0.22" />
+            <path d="M7.5 0 Q8.8 12 7.3 24 T7.5 40" fill="none" stroke="#805327" stroke-width="0.3" opacity="0.16" />
           </pattern>
           <marker id="arrowStart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto">
             <path d="M9 1.5 L1 5 L9 8.5 z" fill="${colors.dim}" />
@@ -1963,18 +2076,16 @@
           </marker>
         </defs>`);
 
-        // Background
         if (!isLaser) {
           parts.push(`<rect x="0" y="0" width="${totalW}" height="${totalH}" fill="${isBlueprint ? '#ffffff' : '#fdfbf6'}" />`);
         }
 
-        // Board stock rectangle (with scrap hatch underneath pieces)
+        // Board stock boundary
         parts.push(`<g id="board-stock">
-          <rect x="${ox}" y="${oy}" width="${plan.boardW}" height="${plan.boardH}" fill="${colors.boardFill}" stroke="${colors.boardStroke}" stroke-width="${isLaser ? 0.2 : 0.7}" />
-          ${!isLaser ? `<rect x="${ox}" y="${oy}" width="${plan.boardW}" height="${plan.boardH}" fill="url(#scrapHatch)" opacity="0.65" />` : ''}
+          <rect x="${ox}" y="${oy}" width="${plan.boardW}" height="${plan.boardH}" fill="${colors.boardFill}" stroke="${colors.boardStroke}" stroke-width="${isLaser ? 0.2 : 0.75}" />
+          ${!isLaser ? `<rect x="${ox}" y="${oy}" width="${plan.boardW}" height="${plan.boardH}" fill="url(#scrapHatch)" opacity="0.6" />` : ''}
         </g>`);
 
-        // Optional 10mm reference grid inside board
         if (state.showGrid && !isLaser) {
           const gridLines = [];
           for (let gx = 10; gx < plan.boardW; gx += 10) {
@@ -1986,109 +2097,128 @@
           parts.push(`<g id="grid-10mm">${gridLines.join('')}</g>`);
         }
 
-        // Pieces Layer
         const grainUrl = plan.grainDir === 'vertical' ? 'url(#woodGrainV)' : 'url(#woodGrainH)';
+
         const piecesSvg = plan.placements.map(p => {
           const px = ox + p.x;
           const py = oy + p.y;
           const isSelected = !isPrint && !isLaser && state.selectedId === p.id;
-          const fill = p.type === 'base' ? colors.pieceFillBase : colors.pieceFillSide;
-          const strokeCol = isSelected ? '#1d5441' : (isLaser ? '#ff0000' : colors.pieceStroke);
-          const strokeW = isLaser ? 0.1 : (isSelected ? 1.25 : 0.75);
+          const is5mm = p.t === 5;
+          const fill = is5mm ? colors.fill5 : colors.fill3;
+          const strokeCol = isSelected ? '#0f766e' : (isLaser ? '#ff0000' : (is5mm ? colors.stroke5 : colors.stroke3));
+          const strokeW = isLaser ? 0.1 : (isSelected ? 1.35 : 0.85);
 
-          // Center text placement
           const cx = px + p.pw / 2;
           const cy = py + p.ph / 2;
           const isNarrowVert = p.pw < 45;
 
+          // TT Motor mounting holes & wire slot (exact mm!)
+          let featuresSvg = '';
+          if (state.mode === 'ttbox' && state.showHoles) {
+            if (p.id === 'B1' && !p.rotated) {
+              // Front wall B1 (95x30): shaft hole Ø8 at (23, 15), two M3 holes Ø3.2 at (43, 6.25) & (43, 23.75)
+              const sx = px + 23, sy = py + 15;
+              const mx = px + 43, my1 = py + 6.25, my2 = py + 23.75;
+              featuresSvg = `<g id="tt-holes-b1">
+                <circle cx="${sx}" cy="${sy}" r="4" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.65}" />
+                <circle cx="${mx}" cy="${my1}" r="1.6" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.6}" />
+                <circle cx="${mx}" cy="${my2}" r="1.6" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.6}" />
+                ${!isLaser ? `
+                  <line x1="${sx - 5.5}" y1="${sy}" x2="${sx + 5.5}" y2="${sy}" stroke="${colors.cutLine}" stroke-width="0.3" opacity="0.7" />
+                  <line x1="${sx}" y1="${sy - 5.5}" x2="${sx}" y2="${sy + 5.5}" stroke="${colors.cutLine}" stroke-width="0.3" opacity="0.7" />
+                  <text x="${sx}" y="${sy - 6.2}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="3.4" font-weight="700" fill="${colors.cutLine}">Ø8 軸孔</text>
+                  <text x="${mx}" y="${sy + 1.2}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="3.2" font-weight="700" fill="${colors.cutLine}">M3×2</text>
+                ` : ''}
+              </g>`;
+            } else if (p.id === 'A') {
+              // Top plate A (95x95x3): 12x6 mm rear wire slot + faint inner cavity & TT motor reference box
+              const slotX = px + 41.5, slotY = py + 10;
+              featuresSvg = `<g id="tt-features-a">
+                ${!isLaser ? `
+                  <rect x="${px + 5}" y="${py + 5}" width="85" height="85" fill="none" stroke="#1d5441" stroke-width="0.45" stroke-dasharray="2.5 2" opacity="0.55" pointer-events="none" />
+                  <rect x="${px + 12}" y="${py + 66}" width="65" height="19" rx="1.5" fill="#facc15" fill-opacity="0.25" stroke="#a16207" stroke-width="0.5" stroke-dasharray="2 1.5" pointer-events="none" />
+                  <text x="${px + 44.5}" y="${py + 77}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="4.3" font-weight="600" fill="#854d0e" pointer-events="none">TT 馬達位置參考 (65×19 mm)</text>
+                ` : ''}
+                <rect x="${slotX}" y="${slotY}" width="12" height="6" rx="3" fill="#ffffff" stroke="${colors.cutLine}" stroke-width="${isLaser ? 0.1 : 0.65}" />
+                ${!isLaser ? `<text x="${px + 47.5}" y="${slotY + 11.2}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="3.6" font-weight="600" fill="${colors.cutLine}">12×6 出線槽</text>` : ''}
+              </g>`;
+            }
+          }
+
+          // Text labels shifted neatly so they don't collide with holes on B1
+          const textX = (p.id === 'B1' && state.mode === 'ttbox' && state.showHoles && !p.rotated) ? px + 70 : cx;
+          const textY = (p.id === 'A' && state.mode === 'ttbox' && state.showHoles) ? py + 45 : cy;
+
           const labelGroup = isLaser ? '' : (isNarrowVert ? `
             <g transform="rotate(-90 ${cx} ${cy})" pointer-events="none">
-              <text x="${cx}" y="${cy - 2.5}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="6.4" font-weight="700" fill="${colors.text}">${p.shortName}</text>
-              <text x="${cx}" y="${cy + 4.8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" font-weight="600" fill="${colors.subText}">95 × 30 × 3mm</text>
+              <text x="${cx}" y="${cy - 2.3}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="6" font-weight="700" fill="${colors.text}">${p.shortName}</text>
+              <text x="${cx}" y="${cy + 4.8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" font-weight="600" fill="${colors.subText}">${p.w}×${p.h} · t=${p.t}mm</text>
             </g>
           ` : `
             <g pointer-events="none">
-              <text x="${cx}" y="${cy - (p.ph > 50 ? 4 : 1.8)}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="${p.ph > 50 ? 7.8 : 6.4}" font-weight="700" fill="${colors.text}">${p.shortName}</text>
-              <text x="${cx}" y="${cy + (p.ph > 50 ? 5.5 : 5.2)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${p.ph > 50 ? 6 : 5.2}" font-weight="600" fill="${colors.subText}">${p.w} × ${p.h} × 3mm</text>
-              ${p.ph > 50 ? `<text x="${cx}" y="${cy + 13.5}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="4.6" fill="${colors.subText}">正方形底板</text>` : ''}
+              <text x="${textX}" y="${textY - (p.ph > 50 ? 3.5 : 1.6)}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="${p.ph > 50 ? 7.2 : 5.8}" font-weight="700" fill="${colors.text}">${p.shortName}</text>
+              <text x="${textX}" y="${textY + (p.ph > 50 ? 5.2 : 5)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${p.ph > 50 ? 5.5 : 4.8}" font-weight="600" fill="${colors.subText}">${p.w}×${p.h} · t=${p.t}mm</text>
             </g>
           `);
 
           return `<g class="piece-group ${isSelected ? 'selected' : ''}" data-piece-id="${p.id}">
             <rect class="piece-rect" x="${px}" y="${py}" width="${p.pw}" height="${p.ph}" fill="${fill}" stroke="${strokeCol}" stroke-width="${strokeW}" />
             ${(!isBlueprint && !isLaser) ? `<rect x="${px}" y="${py}" width="${p.pw}" height="${p.ph}" fill="${grainUrl}" pointer-events="none" />` : ''}
-            ${isSelected ? `<rect x="${px + 0.7}" y="${py + 0.7}" width="${p.pw - 1.4}" height="${p.ph - 1.4}" fill="#1d5441" fill-opacity="0.1" stroke="#1d5441" stroke-width="0.6" stroke-dasharray="2.5 1.8" pointer-events="none" />` : ''}
+            ${featuresSvg}
+            ${isSelected ? `<rect x="${px + 0.7}" y="${py + 0.7}" width="${p.pw - 1.4}" height="${p.ph - 1.4}" fill="#1d5441" fill-opacity="0.1" stroke="#1d5441" stroke-width="0.65" stroke-dasharray="2.5 1.8" pointer-events="none" />` : ''}
             ${labelGroup}
           </g>`;
         });
+
         parts.push(`<g id="pieces-layer">${piecesSvg.join('')}</g>`);
 
-        // Scrap label if compact layout leaves a clean bottom-right scrap rectangle
-        if (state.layout === 'compact' && !isLaser) {
-          const sx = ox + state.margin + 95 + state.kerf + 47.5;
-          const sy = oy + state.margin + 90 + 2 * state.kerf + 17.5;
-          parts.push(`<text x="${sx}" y="${sy + 1.8}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="5.5" font-weight="600" fill="${colors.subText}" opacity="0.75">餘料區 (95×${fmtNum(35 - state.kerf)} mm)</text>`);
-        }
-
-        // Cut order lines & numbered circles
+        // Cut lines & numbers
         if (state.showCuts && !isLaser) {
           const cutsSvg = plan.cuts.map(c => {
-            const x1 = ox + c.x1;
-            const y1 = oy + c.y1;
-            const x2 = ox + c.x2;
-            const y2 = oy + c.y2;
+            const x1 = ox + c.x1, y1 = oy + c.y1, x2 = ox + c.x2, y2 = oy + c.y2;
             const isHoriz = Math.abs(y1 - y2) < 0.01;
-            const badgeX = isHoriz ? x2 + 6 : x1;
-            const badgeY = isHoriz ? y1 : y2 + 6;
-            const lineExt = isHoriz
-              ? `<line x1="${x1 - 2.5}" y1="${y1}" x2="${x2 + 2.5}" y2="${y2}" stroke="${colors.cutLine}" stroke-width="0.7" stroke-dasharray="3.2 1.8" />`
-              : `<line x1="${x1}" y1="${y1 - 2.5}" x2="${x2}" y2="${y2 + 2.5}" stroke="${colors.cutLine}" stroke-width="0.7" stroke-dasharray="3.2 1.8" />`;
+            const badgeX = isHoriz ? x2 + 5.5 : x1;
+            const badgeY = isHoriz ? y1 : y2 + 5.5;
             return `<g class="cut-marker">
-              ${lineExt}
-              <circle cx="${badgeX}" cy="${badgeY}" r="3.6" fill="#fffdf9" stroke="${colors.cutLine}" stroke-width="0.65" />
-              <text x="${badgeX}" y="${badgeY + 1.65}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="4.6" font-weight="700" fill="${colors.cutLine}">${c.num}</text>
+              <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${colors.cutLine}" stroke-width="0.65" stroke-dasharray="3 1.8" />
+              <circle cx="${badgeX}" cy="${badgeY}" r="3.4" fill="#fffdf9" stroke="${colors.cutLine}" stroke-width="0.65" />
+              <text x="${badgeX}" y="${badgeY + 1.55}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="4.4" font-weight="700" fill="${colors.cutLine}">${c.num}</text>
             </g>`;
           });
           parts.push(`<g id="cuts-layer">${cutsSvg.join('')}</g>`);
         }
 
-        // Engineering Dimension Lines
+        // Dimensions Layer
         if (state.showDims && !isLaser) {
           const dims = [];
-
-          // Helper for horizontal dimension line
-          const hDim = (x1, x2, y, extFromY, label, color = colors.dim) => {
+          const hDim = (x1, x2, y, extFromY, label) => {
             const mid = (x1 + x2) / 2;
-            const labelW = Math.max(16, label.length * 3.3 + 5);
+            const labelW = Math.max(15, label.length * 3.2 + 5);
             dims.push(`
-              <line x1="${x1}" y1="${extFromY}" x2="${x1}" y2="${y - (y < extFromY ? 2 : -2)}" stroke="${color}" stroke-width="0.4" opacity="0.75" />
-              <line x1="${x2}" y1="${extFromY}" x2="${x2}" y2="${y - (y < extFromY ? 2 : -2)}" stroke="${color}" stroke-width="0.4" opacity="0.75" />
-              <line x1="${x1 + 1}" y1="${y}" x2="${x2 - 1}" y2="${y}" stroke="${color}" stroke-width="0.55" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
-              <rect x="${mid - labelW / 2}" y="${y - 3.6}" width="${labelW}" height="7.2" rx="1.2" fill="${isBlueprint ? '#ffffff' : '#fdfbf6'}" />
-              <text x="${mid}" y="${y + 1.8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" font-weight="600" fill="${color}">${label}</text>
+              <line x1="${x1}" y1="${extFromY}" x2="${x1}" y2="${y - (y < extFromY ? 2 : -2)}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" />
+              <line x1="${x2}" y1="${extFromY}" x2="${x2}" y2="${y - (y < extFromY ? 2 : -2)}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" />
+              <line x1="${x1 + 1}" y1="${y}" x2="${x2 - 1}" y2="${y}" stroke="${colors.dim}" stroke-width="0.55" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <rect x="${mid - labelW / 2}" y="${y - 3.5}" width="${labelW}" height="7" rx="1.2" fill="${isBlueprint ? '#ffffff' : '#fdfbf6'}" />
+              <text x="${mid}" y="${y + 1.75}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" font-weight="600" fill="${colors.dim}">${label}</text>
             `);
           };
-
-          // Helper for vertical dimension line
-          const vDim = (y1, y2, x, extFromX, label, color = colors.dim) => {
+          const vDim = (y1, y2, x, extFromX, label) => {
             const mid = (y1 + y2) / 2;
-            const labelW = Math.max(16, label.length * 3.3 + 5);
+            const labelW = Math.max(15, label.length * 3.2 + 5);
             dims.push(`
-              <line x1="${extFromX}" y1="${y1}" x2="${x - (x < extFromX ? 2 : -2)}" y2="${y1}" stroke="${color}" stroke-width="0.4" opacity="0.75" />
-              <line x1="${extFromX}" y1="${y2}" x2="${x - (x < extFromX ? 2 : -2)}" y2="${y2}" stroke="${color}" stroke-width="0.4" opacity="0.75" />
-              <line x1="${x}" y1="${y1 + 1}" x2="${x}" y2="${y2 - 1}" stroke="${color}" stroke-width="0.55" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <line x1="${extFromX}" y1="${y1}" x2="${x - (x < extFromX ? 2 : -2)}" y2="${y1}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" />
+              <line x1="${extFromX}" y1="${y2}" x2="${x - (x < extFromX ? 2 : -2)}" y2="${y2}" stroke="${colors.dim}" stroke-width="0.4" opacity="0.75" />
+              <line x1="${x}" y1="${y1 + 1}" x2="${x}" y2="${y2 - 1}" stroke="${colors.dim}" stroke-width="0.55" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
               <g transform="rotate(-90 ${x} ${mid})">
-                <rect x="${x - labelW / 2}" y="${mid - 3.6}" width="${labelW}" height="7.2" rx="1.2" fill="${isBlueprint ? '#ffffff' : '#fdfbf6'}" />
-                <text x="${x}" y="${mid + 1.8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" font-weight="600" fill="${color}">${label}</text>
+                <rect x="${x - labelW / 2}" y="${mid - 3.5}" width="${labelW}" height="7" rx="1.2" fill="${isBlueprint ? '#ffffff' : '#fdfbf6'}" />
+                <text x="${x}" y="${mid + 1.75}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" font-weight="600" fill="${colors.dim}">${label}</text>
               </g>
             `);
           };
 
-          // Overall board dimensions
           hDim(ox, ox + plan.boardW, oy - 16, oy, `總寬 ${fmtNum(plan.boardW)} mm`);
           vDim(oy, oy + plan.boardH, ox - 18, ox, `總長 ${fmtNum(plan.boardH)} mm`);
 
-          // Piece-level sub-dimensions depending on layout
           const m = state.margin;
           const k = state.kerf;
           if (state.layout === 'a5mix') {
@@ -2099,72 +2229,101 @@
             vDim(oy + m + 95 + k, oy + m + 125 + k, segX, ox, `30`);
             vDim(oy + m + 125 + 2 * k, oy + m + 155 + 2 * k, segX, ox, `30`);
             vDim(oy + m + 155 + 3 * k, oy + m + 185 + 3 * k, segX, ox, `30`);
-          } else if (state.layout === 'vertical') {
-            if (plan.boardW !== 95) {
-              hDim(ox + m, ox + m + 95, oy - 7, oy, `95`);
-            }
-            const segX = ox - 7.5;
-            vDim(oy + m, oy + m + 95, segX, ox, `95`);
-            vDim(oy + m + 95 + k, oy + m + 125 + k, segX, ox, `30`);
-            vDim(oy + m + 125 + 2 * k, oy + m + 155 + 2 * k, segX, ox, `30`);
-            vDim(oy + m + 155 + 3 * k, oy + m + 185 + 3 * k, segX, ox, `30`);
-            vDim(oy + m + 185 + 4 * k, oy + m + 215 + 4 * k, segX, ox, `30`);
-          } else if (state.layout === 'horizontal') {
-            const segY = oy - 7;
-            hDim(ox + m, ox + m + 95, segY, oy, `95`);
-            hDim(ox + m + 95 + k, ox + m + 125 + k, segY, oy, `30`);
-            hDim(ox + m + 125 + 2 * k, ox + m + 155 + 2 * k, segY, oy, `30`);
-            hDim(ox + m + 155 + 3 * k, ox + m + 185 + 3 * k, segY, oy, `30`);
-            hDim(ox + m + 185 + 4 * k, ox + m + 215 + 4 * k, segY, oy, `30`);
-            if (plan.boardH !== 95) {
-              vDim(oy + m, oy + m + 95, ox - 7.5, ox, `95`);
-            }
-          } else {
-            // compact
+          } else if (state.layout === 'compact') {
             hDim(ox + m, ox + m + 95, oy - 7, oy, `95`);
             hDim(ox + m + 95 + k, ox + m + 190 + k, oy - 7, oy, `95`);
             vDim(oy + m, oy + m + 95, ox - 7.5, ox, `95`);
             vDim(oy + m + 95 + k, oy + m + 125 + k, ox - 7.5, ox, `30`);
-            // Right side 30, 30, 30
-            const rx = ox + plan.boardW + 8;
-            vDim(oy + m, oy + m + 30, rx, ox + plan.boardW, `30`);
-            vDim(oy + m + 30 + k, oy + m + 60 + k, rx, ox + plan.boardW, `30`);
-            vDim(oy + m + 60 + 2 * k, oy + m + 90 + 2 * k, rx, ox + plan.boardW, `30`);
+          } else if (state.layout === 'sheet5mm') {
+            hDim(ox + m, ox + m + 95, oy - 7, oy, `95 (B3/B4 為 85)`);
+            const segX = ox - 7.5;
+            vDim(oy + m, oy + m + 30, segX, ox, `30`);
+            vDim(oy + m + 30 + k, oy + m + 60 + k, segX, ox, `30`);
+            vDim(oy + m + 60 + 2 * k, oy + m + 90 + 2 * k, segX, ox, `30`);
+            vDim(oy + m + 90 + 3 * k, oy + m + 120 + 3 * k, segX, ox, `30`);
+          } else if (state.layout === 'sheet3mm') {
+            hDim(ox + m, ox + m + 95, oy - 7, oy, `95`);
+            vDim(oy + m, oy + m + 95, ox - 7.5, ox, `95`);
+          } else if (state.layout === 'vertical') {
+            hDim(ox + m, ox + m + 95, oy - 7, oy, `95`);
+            const segX = ox - 7.5;
+            vDim(oy + m, oy + m + 95, segX, ox, `95`);
+            for (let i = 0; i < 4; i++) {
+              vDim(oy + m + 95 + i * 30 + (i + 1) * k, oy + m + 125 + i * 30 + (i + 1) * k, segX, ox, `30`);
+            }
+          } else {
+            hDim(ox + m, ox + m + 95, oy - 7, oy, `95`);
+            for (let i = 0; i < 4; i++) {
+              hDim(ox + m + 95 + i * 30 + (i + 1) * k, ox + m + 125 + i * 30 + (i + 1) * k, oy - 7, oy, `30`);
+            }
           }
 
-          // 50mm Calibration Scale Bar at bottom-left
+          // 50mm Calibration Scale Bar
           const sbX = ox;
-          const sbY = oy + plan.boardH + 17;
+          const sbY = oy + plan.boardH + 16;
           const barLen = Math.min(50, plan.boardW);
           dims.push(`<g id="scale-bar">
             <rect x="${sbX}" y="${sbY}" width="${barLen}" height="2.6" fill="#ffffff" stroke="#1b2420" stroke-width="0.45" />
             ${Array.from({ length: Math.floor(barLen / 10) }, (_, i) =>
               i % 2 === 0 ? `<rect x="${sbX + i * 10}" y="${sbY}" width="10" height="2.6" fill="#1b2420" />` : ''
             ).join('')}
-            <text x="${sbX}" y="${sbY + 7.2}" font-family="JetBrains Mono, monospace" font-size="4.4" fill="#43504a">0</text>
-            <text x="${sbX + barLen}" y="${sbY + 7.2}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="4.4" font-weight="600" fill="#1b2420">${barLen} mm (1:1 校正比例尺)</text>
+            <text x="${sbX}" y="${sbY + 7.2}" font-family="JetBrains Mono, monospace" font-size="4.3" fill="#43504a">0</text>
+            <text x="${sbX + barLen}" y="${sbY + 7.2}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="4.3" font-weight="600" fill="#1b2420">${barLen} mm (1:1 比例尺)</text>
           </g>`);
 
-          // Wood grain & thickness note at bottom-right
           const infoX = ox + plan.boardW;
-          const grainText = plan.grainDir === 'mixed'
-            ? '混向（B1 轉 90°）'
-            : (plan.grainDir === 'horizontal' ? '↔ 水平順紋' : '↕ 垂直順紋');
-          dims.push(`<text x="${infoX}" y="${sbY + 2.5}" text-anchor="end" font-family="Noto Sans TC, sans-serif" font-size="4.8" font-weight="600" fill="#43504a">木板厚度 t = 3 mm${k > 0 ? ` · 鋸路 ${k} mm` : ''}</text>`);
-          dims.push(`<text x="${infoX}" y="${sbY + 8}" text-anchor="end" font-family="Noto Sans TC, sans-serif" font-size="4.4" fill="#6c7972">木紋方向：${grainText}</text>`);
+          const thickLabel = state.mode === 'ttbox'
+            ? (state.layout === 'sheet5mm' ? '板厚 t = 5 mm（四邊側板）' : (state.layout === 'sheet3mm' ? '板厚 t = 3 mm（上方頂板）' : '四邊 5 mm ＋ 上方 3 mm'))
+            : '全板厚 t = 3 mm';
+          dims.push(`<text x="${infoX}" y="${sbY + 2.5}" text-anchor="end" font-family="Noto Sans TC, sans-serif" font-size="4.7" font-weight="600" fill="#43504a">${thickLabel}${k > 0 ? ` · 鋸路 ${k} mm` : ''}</text>`);
+          dims.push(`<text x="${infoX}" y="${sbY + 8}" text-anchor="end" font-family="Noto Sans TC, sans-serif" font-size="4.3" fill="#6c7972">${state.mode === 'ttbox' ? '內徑 85×85×30 mm（可裝 TT 馬達）' : '原始全 3mm 作業規格'}</text>`);
 
           parts.push(`<g id="dimensions-layer">${dims.join('')}</g>`);
         }
 
-        return {
-          totalW,
-          totalH,
-          inner: parts.join('\n')
-        };
+        return { totalW, totalH, inner: parts.join('\n') };
       }
 
       /* ============================================================
-       * 3. Interactive 3D Isometric Preview (Exact 3mm Thickness)
+       * 3. Side Cross-Section Profile Renderer (5mm + 3mm vs 3mm)
+       * ============================================================ */
+      function renderProfileSvg() {
+        const svg = document.getElementById('profileSvg');
+        const badge = document.getElementById('profileBadge');
+        if (state.mode === 'ttbox') {
+          badge.textContent = '四邊 5mm ＋ 上方 3mm（總高 33mm）';
+          svg.innerHTML = `
+            <rect x="44" y="20" width="190" height="9" fill="#f0e1c6" stroke="#1d5441" stroke-width="1.3" />
+            <rect x="44" y="29" width="14" height="58" fill="#ddb885" stroke="#6b421c" stroke-width="1.3" />
+            <rect x="220" y="29" width="14" height="58" fill="#ddb885" stroke="#6b421c" stroke-width="1.3" />
+            <rect x="74" y="42" width="130" height="44" rx="3" fill="#facc15" fill-opacity="0.82" stroke="#854d0e" stroke-width="1.1" />
+            <text x="139" y="63" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9.5" font-weight="700" fill="#713f12">TT 馬達（高 23mm · 長 65mm）</text>
+            <text x="139" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#1d5441">內徑 85 × 30 mm ✓</text>
+            <text x="139" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">上方 3 mm 蓋板（95 mm）</text>
+            <text x="242" y="28" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1d5441">← t = 3 mm</text>
+            <text x="242" y="59" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#6b421c">← 側牆 5 mm</text>
+            <text x="242" y="73" font-family="JetBrains Mono, monospace" font-size="9" fill="#43504a">側高 30 mm</text>
+            <text x="44" y="99" font-family="Noto Sans TC, sans-serif" font-size="9.5" fill="#5e6b64">外徑 95×95×33 mm（上方 3mm 輕蓋，四邊 5mm 高強度支撐）</text>
+          `;
+        } else {
+          badge.textContent = '全板厚 t = 3 mm';
+          svg.innerHTML = `
+            <line x1="34" y1="18" x2="258" y2="18" stroke="#225468" stroke-width="1" />
+            <line x1="34" y1="13" x2="34" y2="36" stroke="#225468" stroke-width="0.8" />
+            <line x1="258" y1="13" x2="258" y2="36" stroke="#225468" stroke-width="0.8" />
+            <rect x="118" y="9" width="56" height="16" fill="#f9f6ef" />
+            <text x="146" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#225468">95 mm</text>
+            <rect x="34" y="42" width="224" height="14" fill="#f0e1c6" stroke="#1d5441" stroke-width="1.3" />
+            <line x1="262" y1="42" x2="282" y2="42" stroke="#c43225" stroke-width="0.85" />
+            <line x1="262" y1="56" x2="282" y2="56" stroke="#c43225" stroke-width="0.85" />
+            <text x="285" y="53" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#c43225">3 mm</text>
+            <text x="34" y="82" font-family="Noto Sans TC, sans-serif" font-size="10" fill="#5e6b64">原始作業版本：5 片皆為 3 mm 木板（組裝方盒時會因板厚產生對接干涉）</text>
+          `;
+        }
+      }
+
+      /* ============================================================
+       * 4. Interactive 3D Isometric Preview (5mm Walls + 3mm Top + TT Motor!)
        * ============================================================ */
       function renderIso3D() {
         const svg = document.getElementById('isoSvg');
@@ -2175,132 +2334,183 @@
         const cosY = Math.cos(yawRad), sinY = Math.sin(yawRad);
         const cosP = Math.cos(pitchRad), sinP = Math.sin(pitchRad);
 
-        const scale = 1.28;
+        const scale = 1.24;
         const cx = 170;
-        const cy = 128;
+        const cy = 132;
 
         function project(x, y, z) {
-          // Rotate around Z (yaw)
           const rx = x * cosY - y * sinY;
           const ry = x * sinY + y * cosY;
-          // Tilt (pitch)
-          const sx = cx + rx * scale;
-          const sy = cy + (ry * sinP - z * cosP) * scale;
-          const depth = ry * cosP + z * sinP;
-          return { sx, sy, depth };
+          return {
+            sx: cx + rx * scale,
+            sy: cy + (ry * sinP - z * cosP) * scale,
+            depth: ry * cosP + z * sinP
+          };
         }
 
-        // Define 5 boxes in mm centered around origin (0,0,0)
-        // Base A: 95 × 95 × 3 mm
-        // Walls B1–B4: 95 × 30 × 3 mm arranged in a clean pinwheel around the 95×95 base
-        const gap = t * 28;
-        const lift = t * 14;
-        const baseZ = -18 - lift * 0.6;
-        const wallZ = -15 + lift * 0.4; // sits on top of base when t = 0
+        const gap = t * 24;
+        const lift = t * 28;
+        const boxes = [];
 
-        const boxes = [
-          // Base A: 95 x 95 x 3
-          { id: 'A', x0: -47.5, y0: -47.5, z0: baseZ, dx: 95, dy: 95, dz: 3, tone: 'base' },
-          // B1 (Front wall, 95 x 3 x 30): shifted +Y
-          { id: 'B1', x0: -46, y0: 46 + gap, z0: wallZ, dx: 95, dy: 3, dz: 30, tone: 'side' },
-          // B2 (Back wall, 95 x 3 x 30): shifted -Y
-          { id: 'B2', x0: -49, y0: -49 - gap, z0: wallZ, dx: 95, dy: 3, dz: 30, tone: 'side' },
-          // B3 (Right wall, 3 x 95 x 30): shifted +X
-          { id: 'B3', x0: 46 + gap, y0: -49, z0: wallZ, dx: 3, dy: 95, dz: 30, tone: 'side' },
-          // B4 (Left wall, 3 x 95 x 30): shifted -X
-          { id: 'B4', x0: -49 - gap, y0: -46, z0: wallZ, dx: 3, dy: 95, dz: 30, tone: 'side' }
-        ];
+        if (state.mode === 'ttbox') {
+          // 4 walls of thickness 5mm sitting around z = -15..15:
+          // Front B1: 95 x 5 x 30 at y = +42.5..+47.5
+          // Back  B2: 95 x 5 x 30 at y = -47.5..-42.5
+          // Left  B3: 5 x 85 x 30 at x = -47.5..-42.5
+          // Right B4: 5 x 85 x 30 at x = +42.5..+47.5
+          // Top Lid A: 95 x 95 x 3 at z = +15..+18 (lifts UP when exploded!)
+          // Yellow TT Motor inside: 65 x 19 x 23 sitting at z = -14..+9, plus white shaft!
+          boxes.push(
+            { id: 'TT_BODY',  x0: -35, y0: 18, z0: -14, dx: 45, dy: 19, dz: 23, tone: 'motor' },
+            { id: 'TT_DC',    x0: 10,  y0: 20, z0: -12, dx: 20, dy: 15, dz: 19, tone: 'metal' },
+            { id: 'TT_SHAFT', x0: -27, y0: 11, z0: -5,  dx: 5.5, dy: 38, dz: 5.5, tone: 'shaft' },
+            { id: 'B1', x0: -47.5, y0: 42.5 + gap,  z0: -15, dx: 95, dy: 5,  dz: 30, tone: 'w5' },
+            { id: 'B2', x0: -47.5, y0: -47.5 - gap, z0: -15, dx: 95, dy: 5,  dz: 30, tone: 'w5' },
+            { id: 'B3', x0: -47.5 - gap, y0: -42.5, z0: -15, dx: 5,  dy: 85, dz: 30, tone: 'w5' },
+            { id: 'B4', x0: 42.5 + gap,  y0: -42.5, z0: -15, dx: 5,  dy: 85, dz: 30, tone: 'w5' },
+            { id: 'A',  x0: -47.5, y0: -47.5, z0: 15 + lift, dx: 95, dy: 95, dz: 3,  tone: 'w3' }
+          );
+        } else {
+          const baseZ = -18 - lift * 0.4;
+          const wallZ = -15 + lift * 0.25;
+          boxes.push(
+            { id: 'A',  x0: -47.5, y0: -47.5, z0: baseZ, dx: 95, dy: 95, dz: 3,  tone: 'w3' },
+            { id: 'B1', x0: -46,   y0: 46 + gap,  z0: wallZ, dx: 95, dy: 3,  dz: 30, tone: 'w3' },
+            { id: 'B2', x0: -49,   y0: -49 - gap, z0: wallZ, dx: 95, dy: 3,  dz: 30, tone: 'w3' },
+            { id: 'B3', x0: 46 + gap, y0: -49,    z0: wallZ, dx: 3,  dy: 95, dz: 30, tone: 'w3' },
+            { id: 'B4', x0: -49 - gap, y0: -46,   z0: wallZ, dx: 3,  dy: 95, dz: 30, tone: 'w3' }
+          );
+        }
+
+        const palettes = {
+          w3:    { top: '#f3e5cb', sideA: '#e1caa1', sideB: '#cbb082', stroke: '#1d5441' },
+          w5:    { top: '#e4c291', sideA: '#cfa26a', sideB: '#b8884f', stroke: '#6b421c' },
+          motor: { top: '#fde047', sideA: '#eab308', sideB: '#ca8a04', stroke: '#713f12' },
+          metal: { top: '#e5e7eb', sideA: '#cbd5e1', sideB: '#94a3b8', stroke: '#475569' },
+          shaft: { top: '#ffffff', sideA: '#f1f5f9', sideB: '#cbd5e1', stroke: '#334155' },
+          sel:   { top: '#bfe0d3', sideA: '#8ec4b0', sideB: '#6ba892', stroke: '#144434' }
+        };
 
         const faces = [];
-
         boxes.forEach(b => {
-          const isSel = state.selectedId === b.id;
-          const palette = isSel
-            ? { top: '#bfe0d3', sideA: '#8ec4b0', sideB: '#6ba892', stroke: '#144434' }
-            : (b.tone === 'base'
-              ? { top: '#ebd5ae', sideA: '#d5b27c', sideB: '#be955c', stroke: '#6b4623' }
-              : { top: '#f3e1c2', sideA: '#e1c18e', sideB: '#c9a26a', stroke: '#6b4623' });
-
+          const pal = state.selectedId === b.id ? palettes.sel : palettes[b.tone];
           const v = [
-            project(b.x0,        b.y0,        b.z0),        // 0
-            project(b.x0 + b.dx, b.y0,        b.z0),        // 1
-            project(b.x0 + b.dx, b.y0 + b.dy, b.z0),        // 2
-            project(b.x0,        b.y0 + b.dy, b.z0),        // 3
-            project(b.x0,        b.y0,        b.z0 + b.dz), // 4
-            project(b.x0 + b.dx, b.y0,        b.z0 + b.dz), // 5
-            project(b.x0 + b.dx, b.y0 + b.dy, b.z0 + b.dz), // 6
-            project(b.x0,        b.y0 + b.dy, b.z0 + b.dz)  // 7
+            project(b.x0,        b.y0,        b.z0),
+            project(b.x0 + b.dx, b.y0,        b.z0),
+            project(b.x0 + b.dx, b.y0 + b.dy, b.z0),
+            project(b.x0,        b.y0 + b.dy, b.z0),
+            project(b.x0,        b.y0,        b.z0 + b.dz),
+            project(b.x0 + b.dx, b.y0,        b.z0 + b.dz),
+            project(b.x0 + b.dx, b.y0 + b.dy, b.z0 + b.dz),
+            project(b.x0,        b.y0 + b.dy, b.z0 + b.dz)
           ];
 
-          const quadDefs = [
-            { idx: [4, 5, 6, 7], fill: palette.top },    // top (+Z)
-            { idx: [0, 3, 2, 1], fill: palette.sideB },  // bottom (-Z)
-            { idx: [3, 7, 6, 2], fill: palette.sideA },  // +Y
-            { idx: [0, 1, 5, 4], fill: palette.sideA },  // -Y
-            { idx: [1, 2, 6, 5], fill: palette.sideB },  // +X
-            { idx: [0, 4, 7, 3], fill: palette.sideB }   // -X
-          ];
-
-          quadDefs.forEach(q => {
+          [
+            { idx: [4, 5, 6, 7], fill: pal.top },
+            { idx: [0, 3, 2, 1], fill: pal.sideB },
+            { idx: [3, 7, 6, 2], fill: pal.sideA },
+            { idx: [0, 1, 5, 4], fill: pal.sideA },
+            { idx: [1, 2, 6, 5], fill: pal.sideB },
+            { idx: [0, 4, 7, 3], fill: pal.sideB }
+          ].forEach(q => {
             const pts = q.idx.map(i => v[i]);
-            const avgDepth = pts.reduce((s, p) => s + p.depth, 0) / 4;
             faces.push({
-              depth: avgDepth,
+              depth: pts.reduce((s, p) => s + p.depth, 0) / 4,
               points: pts.map(p => `${p.sx.toFixed(1)},${p.sy.toFixed(1)}`).join(' '),
               fill: q.fill,
-              stroke: palette.stroke
+              stroke: pal.stroke,
+              opacity: (b.id === 'A' && state.mode === 'ttbox' && t < 0.15) ? 0.78 : 1
             });
           });
         });
 
-        // Painter's sort back-to-front
         faces.sort((a, b) => a.depth - b.depth);
-
         const polyHtml = faces.map(f =>
-          `<polygon points="${f.points}" fill="${f.fill}" stroke="${f.stroke}" stroke-width="0.9" stroke-linejoin="round" />`
+          `<polygon points="${f.points}" fill="${f.fill}" fill-opacity="${f.opacity}" stroke="${f.stroke}" stroke-width="0.9" stroke-linejoin="round" />`
         ).join('');
 
         svg.innerHTML = `
           <g>${polyHtml}</g>
-          <text x="12" y="208" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5e6b64">A: 95×95×3mm ｜ B1~B4: 95×30×3mm</text>
+          <text x="10" y="218" font-family="JetBrains Mono, monospace" font-size="10" fill="#5e6b64">${state.mode === 'ttbox' ? '上方 3mm (95×95) ＋ 四邊 5mm ＋ 黃色 TT 馬達' : '原始全 3mm 零件示意'}</text>
         `;
       }
 
       /* ============================================================
-       * 4. UI Rendering & Synchronization
+       * 5. Render UI & Sync Controls
        * ============================================================ */
-      function renderAll() {
-        const plan = computePlan();
+      function renderLayoutButtons() {
+        const host = document.getElementById('layoutButtons');
+        const list = MODE_LAYOUTS[state.mode];
+        if (!list.some(l => l.id === state.layout)) {
+          state.layout = list[0].id;
+        }
+        host.innerHTML = list.map(l =>
+          `<button class="seg-btn ${state.layout === l.id ? 'active' : ''}" type="button" data-layout="${l.id}">${l.label}</button>`
+        ).join('');
 
-        // Update overflow banner
+        host.querySelectorAll('[data-layout]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.layout = btn.getAttribute('data-layout');
+            const stockEl = document.getElementById('stockSelect');
+            if ((state.layout === 'a5mix' || state.layout === 'sheet5mm' || state.layout === 'sheet3mm') && state.stock === 'a5l') {
+              state.stock = 'a5p';
+              stockEl.value = 'a5p';
+            } else if (state.layout === 'compact' && state.stock === 'a5p') {
+              state.stock = 'a5l';
+              stockEl.value = 'a5l';
+            }
+            renderAll();
+          });
+        });
+      }
+
+      function renderAll() {
+        renderLayoutButtons();
+        const plan = computePlan();
+        const isTT = state.mode === 'ttbox';
+
+        // Header & mode-specific banners
+        document.getElementById('headerTitle').textContent = isTT
+          ? '生活科技作業｜TT 馬達小方盒裁切圖'
+          : '生活科技作業｜3mm 木板 A5 線路切割圖';
+        document.getElementById('headerSub').textContent = isTT
+          ? '四邊 5mm（95×30 ×2 ＋ 85×30 ×2）＋ 上方 3mm（95×95 ×1）｜ 內徑 85×85×30 mm'
+          : 'A5 (148×210 mm) ｜ 全 3mm ｜ 1 × (95×95 mm) ＋ 4 × (95×30 mm)';
+        document.getElementById('splitNotice').style.display = isTT ? 'flex' : 'none';
+        document.getElementById('chipHoles').style.display = isTT ? 'inline-flex' : 'none';
+        document.getElementById('thicknessLegend').style.display = isTT ? 'flex' : 'none';
+        document.getElementById('tbMaterial').textContent = isTT ? '5mm四邊＋3mm上板' : '全 3mm 木板';
+
+        // Overflow warning
         const warn = document.getElementById('overflowWarning');
         const warnText = document.getElementById('overflowText');
         if (plan.overflow) {
           warn.classList.add('show');
-          warnText.textContent = `目前排料需 ${fmtNum(plan.reqW)} × ${fmtNum(plan.reqH)} mm，已超出所選木板（${fmtNum(plan.boardW)} × ${fmtNum(plan.boardH)} mm），建議切換較大板材或改用「雙欄緊湊」排版。`;
+          warnText.textContent = `目前排料需 ${fmtNum(plan.reqW)} × ${fmtNum(plan.reqH)} mm，已超出所選板材（${fmtNum(plan.boardW)} × ${fmtNum(plan.boardH)} mm），建議切換較大板材或改用 A5 混排／雙欄排版。`;
         } else {
           warn.classList.remove('show');
         }
 
-        // Update KPIs & badges
+        // KPIs
         document.getElementById('minSizeBadge').textContent = `最小 ${fmtNum(plan.reqW)}×${fmtNum(plan.reqH)} mm`;
+        document.getElementById('kpiCavity').textContent = isTT ? '85 × 85 × 30 mm' : '未扣板厚 (干涉)';
+        document.getElementById('kpiCavitySub').textContent = isTT ? 'TT 馬達 70×23×19 mm ✓' : '請改看 TT 盒修正版';
         document.getElementById('kpiUsage').textContent = `${plan.usagePct.toFixed(1)}%`;
         document.getElementById('kpiBoardDim').textContent = `板材 ${fmtNum(plan.boardW)} × ${fmtNum(plan.boardH)} mm`;
         document.getElementById('stockVal').textContent = STOCK_PRESETS[state.stock].label;
         document.getElementById('kerfVal').textContent = `${fmtNum(state.kerf)} mm`;
         document.getElementById('marginVal').textContent = `${fmtNum(state.margin)} mm`;
-        document.getElementById('cutTotalLen').textContent = `估計切長約 ${plan.totalCutLen} mm`;
+        document.getElementById('cutTotalLen').textContent = `總周長約 ${plan.totalCutLen} mm`;
+        document.getElementById('isoNote').textContent = isTT ? '外徑 95×95×33 mm' : '全 3mm 零件對照';
 
         // Render main 2D SVG
         const svgEl = document.getElementById('cuttingSvg');
         const built = buildCuttingSvgContent(plan);
         svgEl.setAttribute('viewBox', `0 0 ${built.totalW} ${built.totalH}`);
-        // Set natural comfortable display width scaled by zoom
-        const basePx = Math.min(720, Math.max(360, built.totalW * 2.55));
+        const basePx = Math.min(720, Math.max(360, built.totalW * 2.6));
         svgEl.style.width = `${Math.round(basePx * state.zoom)}px`;
         svgEl.innerHTML = built.inner;
 
-        // Bind piece clicks inside SVG
         svgEl.querySelectorAll('.piece-group').forEach(el => {
           el.addEventListener('click', () => {
             const id = el.getAttribute('data-piece-id');
@@ -2309,20 +2519,25 @@
           });
         });
 
-        // Render BOM table
-        const bomBody = document.getElementById('bomBody');
-        bomBody.innerHTML = plan.placements.map(p => {
-          const areaCm2 = ((p.w * p.h) / 100).toFixed(2);
+        // BOM table
+        document.getElementById('bomCount').textContent = `顯示 ${plan.placements.length} 片`;
+        document.getElementById('bomBody').innerHTML = plan.placements.map(p => {
           const isSel = state.selectedId === p.id;
           return `<tr class="${isSel ? 'selected' : ''}" data-piece-id="${p.id}">
-            <td><span class="part-badge ${p.type}">${p.id}</span></td>
+            <td><span class="part-badge ${p.t === 5 ? 't5' : 't3'}">${p.id}</span></td>
             <td>${p.name}</td>
-            <td class="mono">${p.w}×${p.h}×3</td>
-            <td class="mono">${areaCm2} cm²</td>
+            <td class="mono">${p.t} mm</td>
+            <td class="mono">${p.w} × ${p.h}</td>
           </tr>`;
         }).join('');
 
-        bomBody.querySelectorAll('tr').forEach(tr => {
+        document.getElementById('bomTotalLabel').textContent = isTT
+          ? `合計（${plan.placements.length} 片）`
+          : '合計（全 3 mm × 5 片）';
+        document.getElementById('bomVol').textContent = `${(plan.partsVol / 1000).toFixed(1)} cm³`;
+        document.getElementById('bomArea').textContent = `${(plan.partsArea / 100).toFixed(2)} cm²`;
+
+        document.getElementById('bomBody').querySelectorAll('tr').forEach(tr => {
           tr.addEventListener('click', () => {
             const id = tr.getAttribute('data-piece-id');
             state.selectedId = state.selectedId === id ? null : id;
@@ -2330,35 +2545,38 @@
           });
         });
 
-        // Selected piece detail bar
+        // Selected detail
         const detailEl = document.getElementById('selectedDetail');
         if (state.selectedId) {
           const p = plan.placements.find(item => item.id === state.selectedId);
           if (p) {
+            const extra = (p.id === 'B1' && isTT) ? ' · 含 Ø8 軸孔 & M3×2 鎖孔'
+              : (p.id === 'A' && isTT ? ' · 含 12×6 出線槽' : '');
             detailEl.innerHTML = `
-              <div><strong>${p.id}｜${p.name}</strong>：實際裁切 <span class="mono">${p.w} × ${p.h} × 3 mm</span>${p.rotated ? '（圖面旋轉 90° 排料）' : ''}</div>
-              <div class="mono">起點 (${fmtNum(p.x)}, ${fmtNum(p.y)}) mm · 周長 ${(p.w + p.h) * 2} mm</div>
+              <div><strong>${p.id}｜${p.name}</strong>：<span class="mono">${p.w}×${p.h}×${p.t} mm</span>${extra}</div>
+              <div class="mono">起點 (${fmtNum(p.x)}, ${fmtNum(p.y)}) mm</div>
             `;
+          } else {
+            detailEl.innerHTML = `<span>此零件不在目前分板視圖中，請切換至「A5 總圖」檢視全部 5 片。</span>`;
           }
         } else {
-          detailEl.innerHTML = `<span>點選上方表格或圖紙任一片木板，可高亮顯示該片位置與裁切座標。</span>`;
+          detailEl.innerHTML = `<span>點選表格或圖紙任一片木板，可高亮顯示該片厚度、位置與孔位。</span>`;
         }
 
-        // Render steps list
-        const stepsList = document.getElementById('stepsList');
-        stepsList.innerHTML = plan.steps.map(s => `
+        // Steps
+        document.getElementById('stepsList').innerHTML = plan.steps.map(s => `
           <li class="step-item">
             <span class="step-num">${s.num}</span>
             <span>${s.text}</span>
           </li>
         `).join('');
 
-        // Render 3D preview
+        renderProfileSvg();
         renderIso3D();
       }
 
       /* ============================================================
-       * 5. Export: Print 1:1, Laser SVG, High-Res PNG
+       * 6. Exports: 1:1 Print, Vector SVG, High-Res PNG
        * ============================================================ */
       function showToast(msg) {
         const t = document.getElementById('toast');
@@ -2368,9 +2586,13 @@
         showToast._timer = setTimeout(() => t.classList.remove('show'), 2600);
       }
 
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
       function getTitleMeta() {
         return {
-          title: document.getElementById('tbTitle').value.trim() || '生活科技｜3mm 木板裁切圖',
+          title: document.getElementById('tbTitle').value.trim() || '生活科技｜TT 馬達小方盒裁切圖',
           date: document.getElementById('tbDate').value.trim(),
           cls: document.getElementById('tbClass').value.trim() || '＿＿＿',
           no: document.getElementById('tbNo').value.trim() || '＿＿',
@@ -2383,7 +2605,6 @@
         const meta = getTitleMeta();
         const built = buildCuttingSvgContent(plan, { forPrint: true });
 
-        // Choose portrait or landscape dynamically via style tag
         let pageStyle = document.getElementById('dynamicPageStyle');
         if (!pageStyle) {
           pageStyle = document.createElement('style');
@@ -2393,12 +2614,15 @@
         const needLandscape = built.totalW > 194 && built.totalW > built.totalH;
         pageStyle.textContent = `@media print { @page { size: A4 ${needLandscape ? 'landscape' : 'portrait'}; margin: 8mm; } }`;
 
-        const host = document.getElementById('printSheet');
-        host.innerHTML = `
+        const specText = state.mode === 'ttbox'
+          ? '四邊 5mm（95×30 ×2 ＋ 85×30 ×2）＋ 上方 3mm（95×95 ×1）｜內徑 85×85×30 mm'
+          : '全 3mm 木板｜1×(95×95 mm) ＋ 4×(95×30 mm)';
+
+        document.getElementById('printSheet').innerHTML = `
           <div class="print-header">
             <div>
               <h2 class="print-title">${escapeHtml(meta.title)}</h2>
-              <div class="print-meta">材料：3mm 木板 ｜ 1×(95×95 mm) ＋ 4×(95×30 mm) ｜ 比例 1:1（請於列印設定選「實際大小 / 100%」）</div>
+              <div class="print-meta">${specText} ｜ 比例 1:1（列印請選「實際大小 / 100%」）</div>
             </div>
             <div class="print-meta" style="text-align:right;">
               班級：${escapeHtml(meta.cls)}　座號：${escapeHtml(meta.no)}　姓名：${escapeHtml(meta.name)}<br/>
@@ -2411,64 +2635,11 @@
             </svg>
           </div>
           <div class="print-footer">
-            <span>零件總面積：20,425 mm²（204.25 cm²）｜ 鋸路：${fmtNum(state.kerf)} mm ｜ 邊距：${fmtNum(state.margin)} mm</span>
-            <span>列印完成後請用直尺量測圖面「50 mm 校正比例尺」確認 1:1 準確度</span>
+            <span>零件總面積：${(plan.partsArea / 100).toFixed(2)} cm² ｜ 鋸路：${fmtNum(state.kerf)} mm ｜ 留白：${fmtNum(state.margin)} mm</span>
+            <span>列印後請用直尺量測「50 mm 校正比例尺」確認 1:1 準確度</span>
           </div>
         `;
         window.print();
-      }
-
-      function handleDownloadSvg() {
-        const plan = computePlan();
-        const built = buildCuttingSvgContent(plan, { forLaser: false, forPrint: state.style === 'blueprint' });
-        const svgString = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${built.totalW}mm" height="${built.totalH}mm" viewBox="0 0 ${built.totalW} ${built.totalH}">\n${built.inner}\n</svg>`;
-        const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-        triggerDownload(blob, `wood-cutting-3mm-${state.layout}.svg`);
-        showToast('已下載 1:1 毫米比例 SVG 向量檔！');
-      }
-
-      function handleDownloadPng() {
-        const plan = computePlan();
-        const meta = getTitleMeta();
-        const built = buildCuttingSvgContent(plan, { forPrint: false });
-
-        // Compose a crisp export SVG with header & footer
-        const extraTop = 26;
-        const extraBottom = 18;
-        const outW = Math.max(built.totalW, 180);
-        const offsetX = (outW - built.totalW) / 2;
-        const outH = built.totalH + extraTop + extraBottom;
-
-        const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${outW * 8}" height="${outH * 8}" viewBox="0 0 ${outW} ${outH}">
-          <rect width="${outW}" height="${outH}" fill="#fffdf9" />
-          <text x="10" y="13" font-family="Noto Sans TC, sans-serif" font-size="8" font-weight="700" fill="#1b2420">${escapeHtml(meta.title)}</text>
-          <text x="10" y="21.5" font-family="JetBrains Mono, monospace" font-size="4.8" fill="#5e6b64">3mm 木板 ｜ 1×(95×95 mm) ＋ 4×(95×30 mm) ｜ 班級：${escapeHtml(meta.cls)} 座號：${escapeHtml(meta.no)} 姓名：${escapeHtml(meta.name)}</text>
-          <line x1="8" y1="25" x2="${outW - 8}" y2="25" stroke="#d8d0c0" stroke-width="0.5" />
-          <g transform="translate(${offsetX}, ${extraTop})">${built.inner}</g>
-          <text x="${outW / 2}" y="${outH - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="4.6" fill="#6c7972">板材 ${fmtNum(plan.boardW)}×${fmtNum(plan.boardH)} mm ｜ 利用率 ${plan.usagePct.toFixed(1)}% ｜ 總零件面積 204.25 cm² ｜ 單位：mm</text>
-        </svg>`;
-
-        const img = new Image();
-        const svgBlob = new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(svgBlob);
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const scale = Math.min(2400 / outW, 10);
-          canvas.width = Math.round(outW * scale);
-          canvas.height = Math.round(outH * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#fffdf9';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          URL.revokeObjectURL(url);
-          canvas.toBlob(pngBlob => {
-            if (pngBlob) {
-              triggerDownload(pngBlob, `wood-cutting-3mm-${state.layout}.png`);
-              showToast('已下載高解析度 PNG 裁切圖！');
-            }
-          }, 'image/png');
-        };
-        img.src = url;
       }
 
       function triggerDownload(blob, filename) {
@@ -2482,91 +2653,104 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+      function handleDownloadSvg() {
+        const plan = computePlan();
+        const built = buildCuttingSvgContent(plan, { forLaser: false, forPrint: state.style === 'blueprint' });
+        const svgString = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${built.totalW}mm" height="${built.totalH}mm" viewBox="0 0 ${built.totalW} ${built.totalH}">\n${built.inner}\n</svg>`;
+        const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        triggerDownload(blob, `tt-motor-box-${state.mode}-${state.layout}.svg`);
+        showToast('已下載 1:1 毫米比例 SVG 向量檔！');
+      }
+
+      function handleDownloadPng() {
+        const plan = computePlan();
+        const meta = getTitleMeta();
+        const built = buildCuttingSvgContent(plan, { forPrint: false });
+        const extraTop = 26, extraBottom = 18;
+        const outW = Math.max(built.totalW, 180);
+        const offsetX = (outW - built.totalW) / 2;
+        const outH = built.totalH + extraTop + extraBottom;
+        const subText = state.mode === 'ttbox'
+          ? '四邊 5mm (95×30×2 + 85×30×2) + 上方 3mm (95×95×1) | 內空 85×85×30 mm (可放 TT 馬達)'
+          : '3mm 木板 | 1×(95×95 mm) + 4×(95×30 mm)';
+
+        const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${outW * 8}" height="${outH * 8}" viewBox="0 0 ${outW} ${outH}">
+          <rect width="${outW}" height="${outH}" fill="#fffdf9" />
+          <text x="10" y="13" font-family="Noto Sans TC, sans-serif" font-size="7.5" font-weight="700" fill="#1b2420">${escapeHtml(meta.title)}</text>
+          <text x="10" y="21.5" font-family="JetBrains Mono, monospace" font-size="4.4" fill="#5e6b64">${subText} | ${escapeHtml(meta.cls)} ${escapeHtml(meta.no)} ${escapeHtml(meta.name)}</text>
+          <line x1="8" y1="25" x2="${outW - 8}" y2="25" stroke="#d8d0c0" stroke-width="0.5" />
+          <g transform="translate(${offsetX}, ${extraTop})">${built.inner}</g>
+          <text x="${outW / 2}" y="${outH - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="4.5" fill="#6c7972">板材 ${fmtNum(plan.boardW)}×${fmtNum(plan.boardH)} mm | 利用率 ${plan.usagePct.toFixed(1)}% | 面積 ${(plan.partsArea / 100).toFixed(2)} cm² | 單位：mm</text>
+        </svg>`;
+
+        const img = new Image();
+        const url = URL.createObjectURL(new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' }));
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const sc = Math.min(2400 / outW, 10);
+          canvas.width = Math.round(outW * sc);
+          canvas.height = Math.round(outH * sc);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fffdf9';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          canvas.toBlob(png => {
+            if (png) {
+              triggerDownload(png, `tt-motor-box-${state.mode}-${state.layout}.png`);
+              showToast('已下載高解析度 PNG 裁切圖！');
+            }
+          }, 'image/png');
+        };
+        img.src = url;
       }
 
       /* ============================================================
-       * 6. Pure-JS ISO/IEC 18004 QR Code Generator (Level M, V1–V10)
+       * 7. Verified Pure-JS ISO/IEC 18004 QR Code Generator (Level M)
        * ============================================================ */
       const QR = (() => {
-        // Level M specs for versions 1..10: [totalCodewords, ecPerBlock, numBlocksGroup1, dataPerBlock1, numBlocksGroup2, dataPerBlock2]
         const VER_M = [
           null,
-          [26,  10, 1, 16, 0, 0],  // V1 (21x21) cap 14 bytes
-          [44,  16, 1, 28, 0, 0],  // V2 (25x25) cap 26 bytes
-          [70,  26, 1, 44, 0, 0],  // V3 (29x29) cap 42 bytes
-          [100, 18, 2, 32, 0, 0],  // V4 (33x33) cap 62 bytes
-          [134, 24, 2, 43, 0, 0],  // V5 (37x37) cap 84 bytes
-          [172, 16, 4, 27, 0, 0],  // V6 (41x41) cap 106 bytes
-          [196, 18, 4, 31, 0, 0],  // V7 (45x45) cap 122 bytes
-          [242, 22, 2, 38, 2, 39], // V8 (49x49) cap 152 bytes
-          [292, 22, 3, 36, 2, 37], // V9 (53x53) cap 180 bytes
-          [346, 26, 4, 43, 1, 44]  // V10 (57x57) cap 213 bytes
+          [26,  10, 1, 16, 0, 0], [44,  16, 1, 28, 0, 0], [70,  26, 1, 44, 0, 0],
+          [100, 18, 2, 32, 0, 0], [134, 24, 2, 43, 0, 0], [172, 16, 4, 27, 0, 0],
+          [196, 18, 4, 31, 0, 0], [242, 22, 2, 38, 2, 39], [292, 22, 3, 36, 2, 37],
+          [346, 26, 4, 43, 1, 44]
         ];
         const ALIGN_POS = [
-          null,
-          [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+          null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
           [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
         ];
-        const VERSION_INFO = {
-          7: 0x07C94, 8: 0x085BC, 9: 0x09A99, 10: 0x0A4D3
-        };
-
-        // GF(256) with primitive polynomial 0x11D
-        const EXP = new Uint8Array(512);
-        const LOG = new Uint8Array(256);
+        const VERSION_INFO = { 7: 0x07C94, 8: 0x085BC, 9: 0x09A99, 10: 0x0A4D3 };
+        const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
         for (let i = 0, x = 1; i < 255; i++) {
-          EXP[i] = x;
-          LOG[x] = i;
-          x <<= 1;
-          if (x & 0x100) x ^= 0x11D;
+          EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D;
         }
         for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-
-        function gfMul(a, b) {
-          return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
-        }
-
-        function rsGenerator(deg) {
-          let poly = [1];
-          for (let i = 0; i < deg; i++) {
-            const next = new Array(poly.length + 1).fill(0);
-            const root = EXP[i];
-            for (let j = 0; j < poly.length; j++) {
-              next[j] ^= poly[j];
-              next[j + 1] ^= gfMul(poly[j], root);
-            }
-            poly = next;
-          }
-          return poly;
-        }
+        const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
 
         function rsEncode(data, ecLen) {
-          const gen = rsGenerator(ecLen);
+          let gen = [1];
+          for (let i = 0; i < ecLen; i++) {
+            const next = new Array(gen.length + 1).fill(0);
+            for (let j = 0; j < gen.length; j++) {
+              next[j] ^= gen[j];
+              next[j + 1] ^= gfMul(gen[j], EXP[i]);
+            }
+            gen = next;
+          }
           const rem = new Array(ecLen).fill(0);
           for (const b of data) {
-            const factor = b ^ rem.shift();
+            const f = b ^ rem.shift();
             rem.push(0);
-            for (let j = 0; j < ecLen; j++) {
-              rem[j] ^= gfMul(gen[j + 1], factor);
-            }
+            for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], f);
           }
           return rem;
         }
 
         function formatBitsM(mask) {
-          // ECC Level M indicator = 00 (2 bits), mask = 3 bits -> 5-bit data
           const data = (0b00 << 3) | mask;
           let rem = data << 10;
-          const gen = 0b10100110111;
-          for (let i = 14; i >= 10; i--) {
-            if ((rem >> i) & 1) rem ^= gen << (i - 10);
-          }
+          for (let i = 14; i >= 10; i--) if ((rem >> i) & 1) rem ^= 0b10100110111 << (i - 10);
           return ((data << 10) | rem) ^ 0b101010000010010;
         }
 
@@ -2574,295 +2758,137 @@
           const bytes = new TextEncoder().encode(text);
           let ver = 1;
           for (; ver <= 10; ver++) {
-            const spec = VER_M[ver];
-            const dataCap = spec[2] * spec[3] + spec[4] * spec[5];
-            const countBits = ver <= 9 ? 8 : 16;
-            const totalBits = 4 + countBits + bytes.length * 8;
-            if (Math.ceil(totalBits / 8) <= dataCap) break;
+            const s = VER_M[ver];
+            if (Math.ceil((4 + (ver <= 9 ? 8 : 16) + bytes.length * 8) / 8) <= s[2] * s[3] + s[4] * s[5]) break;
           }
-          if (ver > 10) throw new Error('Text too long for QR V10');
-
-          const spec = VER_M[ver];
-          const [, ecLen, b1, d1, b2, d2] = spec;
+          const [, ecLen, b1, d1, b2, d2] = VER_M[ver];
           const dataCap = b1 * d1 + b2 * d2;
-
-          // Build bit stream
           const bits = [];
-          const pushBits = (val, len) => {
-            for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-          };
-          pushBits(0b0100, 4); // Byte mode
-          pushBits(bytes.length, ver <= 9 ? 8 : 16);
-          for (const b of bytes) pushBits(b, 8);
-          // Terminator up to 4 zeros
-          const capBits = dataCap * 8;
-          for (let i = 0; i < 4 && bits.length < capBits; i++) bits.push(0);
-          while (bits.length % 8 !== 0) bits.push(0);
-
+          const push = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+          push(0b0100, 4); push(bytes.length, ver <= 9 ? 8 : 16);
+          for (const b of bytes) push(b, 8);
+          for (let i = 0; i < 4 && bits.length < dataCap * 8; i++) bits.push(0);
+          while (bits.length % 8) bits.push(0);
           const dataCw = [];
           for (let i = 0; i < bits.length; i += 8) {
-            let v = 0;
-            for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
-            dataCw.push(v);
+            let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; dataCw.push(v);
           }
-          const padBytes = [0xEC, 0x11];
-          for (let pi = 0; dataCw.length < dataCap; pi++) {
-            dataCw.push(padBytes[pi % 2]);
-          }
-
-          // Split into blocks & compute RS ECC
+          for (let pi = 0; dataCw.length < dataCap; pi++) dataCw.push([0xEC, 0x11][pi % 2]);
           const blocks = [];
-          let offset = 0;
-          for (let i = 0; i < b1; i++) {
-            const slice = dataCw.slice(offset, offset + d1);
-            offset += d1;
-            blocks.push({ data: slice, ec: rsEncode(slice, ecLen) });
-          }
-          for (let i = 0; i < b2; i++) {
-            const slice = dataCw.slice(offset, offset + d2);
-            offset += d2;
-            blocks.push({ data: slice, ec: rsEncode(slice, ecLen) });
-          }
+          let off = 0;
+          for (let i = 0; i < b1; i++) { const sl = dataCw.slice(off, off + d1); off += d1; blocks.push({ d: sl, e: rsEncode(sl, ecLen) }); }
+          for (let i = 0; i < b2; i++) { const sl = dataCw.slice(off, off + d2); off += d2; blocks.push({ d: sl, e: rsEncode(sl, ecLen) }); }
+          const cw = [];
+          for (let i = 0; i < Math.max(d1, d2); i++) for (const blk of blocks) if (i < blk.d.length) cw.push(blk.d[i]);
+          for (let i = 0; i < ecLen; i++) for (const blk of blocks) cw.push(blk.e[i]);
 
-          // Interleave codewords
-          const codewords = [];
-          const maxD = Math.max(d1, d2);
-          for (let i = 0; i < maxD; i++) {
-            for (const blk of blocks) {
-              if (i < blk.data.length) codewords.push(blk.data[i]);
-            }
-          }
-          for (let i = 0; i < ecLen; i++) {
-            for (const blk of blocks) codewords.push(blk.ec[i]);
-          }
-
-          // Create matrix
           const size = ver * 4 + 17;
           const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
           const base = Array.from({ length: size }, () => new Uint8Array(size));
-
-          const setFunc = (r, c, dark) => {
-            if (r >= 0 && r < size && c >= 0 && c < size) {
-              isFunc[r][c] = 1;
-              base[r][c] = dark ? 1 : 0;
-            }
-          };
-
-          // Finder patterns + separators
+          const setF = (r, c, d) => { if (r >= 0 && r < size && c >= 0 && c < size) { isFunc[r][c] = 1; base[r][c] = d ? 1 : 0; } };
           const drawFinder = (r0, c0) => {
-            for (let dr = -1; dr <= 7; dr++) {
-              for (let dc = -1; dc <= 7; dc++) {
-                const r = r0 + dr, c = c0 + dc;
-                if (r < 0 || r >= size || c < 0 || c >= size) continue;
-                const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-                const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-                const inCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-                setFunc(r, c, inOuter && (onBorder || inCenter));
-              }
+            for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+              const inO = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              setF(r0 + dr, c0 + dc, inO && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)));
             }
           };
-          drawFinder(0, 0);
-          drawFinder(0, size - 7);
-          drawFinder(size - 7, 0);
-
-          // Timing patterns
-          for (let i = 8; i < size - 8; i++) {
-            setFunc(6, i, i % 2 === 0);
-            setFunc(i, 6, i % 2 === 0);
+          drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+          for (let i = 8; i < size - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+          for (const r of ALIGN_POS[ver]) for (const c of ALIGN_POS[ver]) {
+            if (isFunc[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setF(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
           }
-
-          // Alignment patterns
-          const pos = ALIGN_POS[ver];
-          for (let i = 0; i < pos.length; i++) {
-            for (let j = 0; j < pos.length; j++) {
-              const r = pos[i], c = pos[j];
-              if (isFunc[r][c]) continue;
-              for (let dr = -2; dr <= 2; dr++) {
-                for (let dc = -2; dc <= 2; dc++) {
-                  const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
-                  setFunc(r + dr, c + dc, dark);
-                }
-              }
-            }
-          }
-
-          // Reserve format info cells + dark module
-          for (let i = 0; i <= 8; i++) {
-            if (i !== 6) {
-              setFunc(8, i, 0);
-              setFunc(i, 8, 0);
-            }
-          }
-          for (let i = 0; i < 8; i++) setFunc(8, size - 1 - i, 0);
-          for (let i = 0; i < 7; i++) setFunc(size - 1 - i, 8, 0);
-          setFunc(size - 8, 8, 1); // Dark module
-
-          // Version info for V7+
+          for (let i = 0; i <= 8; i++) if (i !== 6) { setF(8, i, 0); setF(i, 8, 0); }
+          for (let i = 0; i < 8; i++) setF(8, size - 1 - i, 0);
+          for (let i = 0; i < 7; i++) setF(size - 1 - i, 8, 0);
+          setF(size - 8, 8, 1);
           if (ver >= 7) {
-            const vBits = VERSION_INFO[ver];
-            for (let i = 0; i < 18; i++) {
-              const bit = (vBits >> i) & 1;
-              const a = Math.floor(i / 3);
-              const b = size - 11 + (i % 3);
-              setFunc(a, b, bit);
-              setFunc(b, a, bit);
-            }
+            const vb = VERSION_INFO[ver];
+            for (let i = 0; i < 18; i++) { const b = (vb >> i) & 1; setF(Math.floor(i / 3), size - 11 + (i % 3), b); setF(size - 11 + (i % 3), Math.floor(i / 3), b); }
           }
-
-          // Place data bits in zig-zag columns
-          const dataBits = [];
-          for (const cw of codewords) {
-            for (let i = 7; i >= 0; i--) dataBits.push((cw >> i) & 1);
-          }
-          let bitIdx = 0;
-          let up = true;
+          const dBits = [];
+          for (const c of cw) for (let i = 7; i >= 0; i--) dBits.push((c >> i) & 1);
+          let bi = 0, up = true;
           for (let col = size - 1; col >= 1; col -= 2) {
             if (col === 6) col--;
             for (let step = 0; step < size; step++) {
               const r = up ? size - 1 - step : step;
-              for (let dc = 0; dc < 2; dc++) {
-                const c = col - dc;
-                if (!isFunc[r][c]) {
-                  base[r][c] = bitIdx < dataBits.length ? dataBits[bitIdx++] : 0;
-                }
-              }
+              for (let dc = 0; dc < 2; dc++) { const c = col - dc; if (!isFunc[r][c]) base[r][c] = bi < dBits.length ? dBits[bi++] : 0; }
             }
             up = !up;
           }
-
           const maskFn = [
-            (r, c) => (r + c) % 2 === 0,
-            (r, c) => r % 2 === 0,
-            (r, c) => c % 3 === 0,
-            (r, c) => (r + c) % 3 === 0,
-            (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
-            (r, c) => ((r * c) % 2 + (r * c) % 3) === 0,
-            (r, c) => (((r * c) % 2 + (r * c) % 3) % 2) === 0,
-            (r, c) => (((r + c) % 2 + (r * c) % 3) % 2) === 0
+            (r, c) => (r + c) % 2 === 0, (r, c) => r % 2 === 0, (r, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0,
+            (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0, (r, c) => ((r * c) % 2 + (r * c) % 3) === 0,
+            (r, c) => (((r * c) % 2 + (r * c) % 3) % 2) === 0, (r, c) => (((r + c) % 2 + (r * c) % 3) % 2) === 0
           ];
-
-          function applyFormat(mat, mask) {
-            const f = formatBitsM(mask);
-            // Bit 14..0 placed per ISO 18004 Fig. 25
-            const bit = i => (f >> i) & 1;
-            // Around top-left
+          const applyFmt = (mat, mask) => {
+            const f = formatBitsM(mask), bit = i => (f >> i) & 1;
             for (let i = 0; i <= 5; i++) mat[8][i] = bit(14 - i);
-            mat[8][7] = bit(8);
-            mat[8][8] = bit(7);
-            mat[7][8] = bit(6);
+            mat[8][7] = bit(8); mat[8][8] = bit(7); mat[7][8] = bit(6);
             for (let i = 0; i <= 5; i++) mat[5 - i][8] = bit(5 - i);
-            // Bottom-left & top-right
             for (let i = 0; i <= 6; i++) mat[size - 1 - i][8] = bit(14 - i);
             for (let i = 0; i <= 7; i++) mat[8][size - 8 + i] = bit(7 - i);
-          }
-
-          function scorePenalty(mat) {
-            let penalty = 0;
-            // Rule 1: runs of 5+
-            for (let r = 0; r < size; r++) {
-              let run = 1;
-              for (let c = 1; c < size; c++) {
-                if (mat[r][c] === mat[r][c - 1]) {
-                  run++;
-                  if (run === 5) penalty += 3;
-                  else if (run > 5) penalty += 1;
-                } else run = 1;
-              }
-            }
-            for (let c = 0; c < size; c++) {
-              let run = 1;
-              for (let r = 1; r < size; r++) {
-                if (mat[r][c] === mat[r - 1][c]) {
-                  run++;
-                  if (run === 5) penalty += 3;
-                  else if (run > 5) penalty += 1;
-                } else run = 1;
-              }
-            }
-            // Rule 2: 2x2 blocks
-            for (let r = 0; r < size - 1; r++) {
-              for (let c = 0; c < size - 1; c++) {
-                const v = mat[r][c];
-                if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) penalty += 3;
-              }
-            }
-            // Rule 4: balance
-            let dark = 0;
-            for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) dark += mat[r][c];
-            const ratio = Math.abs((dark * 100) / (size * size) - 50);
-            penalty += Math.floor(ratio / 5) * 10;
-            return penalty;
-          }
-
-          let bestMat = null;
-          let bestScore = Infinity;
+          };
+          let best = null, bestSc = Infinity;
           for (let m = 0; m < 8; m++) {
             const mat = base.map((row, r) => row.map((v, c) => (!isFunc[r][c] && maskFn[m](r, c)) ? (v ^ 1) : v));
-            applyFormat(mat, m);
-            const sc = scorePenalty(mat);
-            if (sc < bestScore) {
-              bestScore = sc;
-              bestMat = mat;
+            applyFmt(mat, m);
+            let sc = 0, dark = 0;
+            for (let r = 0; r < size; r++) {
+              let run = 1;
+              for (let c = 0; c < size; c++) {
+                dark += mat[r][c];
+                if (c > 0) { if (mat[r][c] === mat[r][c - 1]) { run++; if (run === 5) sc += 3; else if (run > 5) sc++; } else run = 1; }
+                if (r < size - 1 && c < size - 1 && mat[r][c] === mat[r][c + 1] && mat[r][c] === mat[r + 1][c] && mat[r][c] === mat[r + 1][c + 1]) sc += 3;
+              }
             }
+            sc += Math.floor(Math.abs((dark * 100) / (size * size) - 50) / 5) * 10;
+            if (sc < bestSc) { bestSc = sc; best = mat; }
           }
-          return bestMat;
+          return best;
         }
 
-        function toSvg(text, px = 220) {
-          const mat = encode(text);
-          const n = mat.length;
-          const qz = 4;
-          const total = n + qz * 2;
+        function toSvg(text, px = 210) {
+          const mat = encode(text), n = mat.length, qz = 4, total = n + qz * 2;
           let d = '';
-          for (let r = 0; r < n; r++) {
-            for (let c = 0; c < n; c++) {
-              if (mat[r][c]) d += `M${c + qz},${r + qz}h1v1h-1z`;
-            }
-          }
+          for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mat[r][c]) d += `M${c + qz},${r + qz}h1v1h-1z`;
           return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${d}" fill="#111815"/></svg>`;
         }
-
         return { encode, toSvg };
       })();
 
       /* ============================================================
-       * 7. Event Wiring & Persistence
+       * 8. Event Wiring
        * ============================================================ */
       function initTitleBlock() {
-        const dateEl = document.getElementById('tbDate');
         const today = new Date();
-        const defaultDate = `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}`;
-        const ids = ['tbTitle', 'tbDate', 'tbClass', 'tbNo', 'tbName'];
-        ids.forEach(id => {
+        const defDate = `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}`;
+        ['tbTitle', 'tbDate', 'tbClass', 'tbNo', 'tbName'].forEach(id => {
           const el = document.getElementById(id);
-          const saved = localStorage.getItem('wood_cut_' + id);
+          const saved = localStorage.getItem('wood_cut_v2_' + id);
           if (saved !== null) el.value = saved;
-          else if (id === 'tbDate') el.value = defaultDate;
-          el.addEventListener('input', () => {
-            localStorage.setItem('wood_cut_' + id, el.value);
-          });
+          else if (id === 'tbDate') el.value = defDate;
+          el.addEventListener('input', () => localStorage.setItem('wood_cut_v2_' + id, el.value));
         });
       }
 
       function bindEvents() {
-        // Layout buttons
-        document.querySelectorAll('[data-layout]').forEach(btn => {
+        // Mode switcher
+        document.querySelectorAll('[data-mode]').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.layout = btn.getAttribute('data-layout');
-            document.querySelectorAll('[data-layout]').forEach(b => b.classList.toggle('active', b === btn));
-            const stockEl = document.getElementById('stockSelect');
-            if (state.layout === 'a5mix' && state.stock === 'a5l') {
-              state.stock = 'a5p';
-              stockEl.value = 'a5p';
-            } else if (state.layout === 'compact' && state.stock === 'a5p') {
-              state.stock = 'a5l';
-              stockEl.value = 'a5l';
-            }
+            state.mode = btn.getAttribute('data-mode');
+            state.selectedId = null;
+            document.querySelectorAll('[data-mode]').forEach(b => {
+              const active = b === btn;
+              b.classList.toggle('active', active);
+              b.setAttribute('aria-selected', String(active));
+            });
             renderAll();
           });
         });
 
-        // Style buttons
+        // Style switcher
         document.querySelectorAll('[data-style]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.style = btn.getAttribute('data-style');
@@ -2871,7 +2897,6 @@
           });
         });
 
-        // Toggle checkboxes
         const bindCheck = (chkId, chipId, key) => {
           const chk = document.getElementById(chkId);
           const chip = document.getElementById(chipId);
@@ -2881,17 +2906,16 @@
             renderAll();
           });
         };
-        bindCheck('chkDims', 'chipDims', 'showDims');
-        bindCheck('chkCuts', 'chipCuts', 'showCuts');
-        bindCheck('chkGrid', 'chipGrid', 'showGrid');
+        bindCheck('chkHoles', 'chipHoles', 'showHoles');
+        bindCheck('chkDims',  'chipDims',  'showDims');
+        bindCheck('chkCuts',  'chipCuts',  'showCuts');
+        bindCheck('chkGrid',  'chipGrid',  'showGrid');
 
-        // Stock selector
         document.getElementById('stockSelect').addEventListener('change', e => {
           state.stock = e.target.value;
           renderAll();
         });
 
-        // Kerf pills
         document.querySelectorAll('[data-kerf]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.kerf = parseFloat(btn.getAttribute('data-kerf'));
@@ -2900,7 +2924,6 @@
           });
         });
 
-        // Margin pills
         document.querySelectorAll('[data-margin]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.margin = parseFloat(btn.getAttribute('data-margin'));
@@ -2909,7 +2932,6 @@
           });
         });
 
-        // Zoom controls
         const setZoom = z => {
           state.zoom = Math.max(0.6, Math.min(2.0, Math.round(z * 10) / 10));
           document.getElementById('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
@@ -2919,76 +2941,53 @@
         document.getElementById('zoomOut').addEventListener('click', () => setZoom(state.zoom - 0.15));
         document.getElementById('zoomReset').addEventListener('click', () => setZoom(1));
 
-        // 3D sliders
-        const expRange = document.getElementById('explodeRange');
-        const expLabel = document.getElementById('explodeLabel');
-        expRange.addEventListener('input', () => {
-          state.explode = parseInt(expRange.value, 10);
-          expLabel.textContent = state.explode === 100 ? '已組裝' : `展開 ${100 - state.explode}%`;
+        document.getElementById('explodeRange').addEventListener('input', e => {
+          state.explode = parseInt(e.target.value, 10);
+          document.getElementById('explodeLabel').textContent = state.explode === 100 ? '已組裝' : `展開 ${100 - state.explode}%`;
           renderIso3D();
         });
 
-        const yawRange = document.getElementById('yawRange');
-        const yawLabel = document.getElementById('yawLabel');
-        yawRange.addEventListener('input', () => {
-          state.yaw = parseInt(yawRange.value, 10);
-          yawLabel.textContent = `${state.yaw}°`;
+        document.getElementById('yawRange').addEventListener('input', e => {
+          state.yaw = parseInt(e.target.value, 10);
+          document.getElementById('yawLabel').textContent = `${state.yaw}°`;
           renderIso3D();
         });
 
-        // Export actions
         document.getElementById('btnPrint').addEventListener('click', handlePrint1to1);
         document.getElementById('btnSvg').addEventListener('click', handleDownloadSvg);
         document.getElementById('btnPng').addEventListener('click', handleDownloadPng);
 
-        // QR modal
         const qrModal = document.getElementById('qrModal');
         const shareUrl = location.protocol.startsWith('http')
           ? location.href.split('#')[0]
           : 'https://lewischen77.github.io/wood/';
-
-        const openQr = () => {
+        document.getElementById('btnQr').addEventListener('click', () => {
           document.getElementById('qrUrlText').textContent = shareUrl;
           document.getElementById('qrBox').innerHTML = QR.toSvg(shareUrl, 210);
           qrModal.classList.add('open');
-        };
-        document.getElementById('btnQr').addEventListener('click', openQr);
+        });
         document.getElementById('qrClose').addEventListener('click', () => qrModal.classList.remove('open'));
-        qrModal.addEventListener('click', e => {
-          if (e.target === qrModal) qrModal.classList.remove('open');
-        });
-        document.addEventListener('keydown', e => {
-          if (e.key === 'Escape') qrModal.classList.remove('open');
-        });
+        qrModal.addEventListener('click', e => { if (e.target === qrModal) qrModal.classList.remove('open'); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') qrModal.classList.remove('open'); });
 
         document.getElementById('btnCopyUrl').addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(shareUrl);
-            showToast('已複製網址！');
-          } catch {
-            showToast('請手動選取上方網址複製');
-          }
+          try { await navigator.clipboard.writeText(shareUrl); showToast('已複製網址！'); }
+          catch { showToast('請手動複製上方網址'); }
         });
 
         document.getElementById('btnDownloadQr').addEventListener('click', () => {
           const svgStr = QR.toSvg(shareUrl, 600);
           const img = new Image();
-          const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
+          const url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }));
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            canvas.width = 600;
-            canvas.height = 600;
+            canvas.width = 600; canvas.height = 600;
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, 600, 600);
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 600, 600);
             ctx.drawImage(img, 0, 0, 600, 600);
             URL.revokeObjectURL(url);
             canvas.toBlob(png => {
-              if (png) {
-                triggerDownload(png, 'wood-cutting-qr.png');
-                showToast('已下載 QR Code 圖檔！');
-              }
+              if (png) { triggerDownload(png, 'wood-cutting-qr.png'); showToast('已下載 QR Code 圖檔！'); }
             }, 'image/png');
           };
           img.src = url;
