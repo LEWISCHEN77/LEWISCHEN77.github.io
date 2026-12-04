@@ -846,6 +846,274 @@
         padding: 12px 18px 16px;
       }
     }
+
+    /* Teacher Vault Button & Unlock Modal */
+    .teacher-lock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .teacher-lock-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .teacher-lock-btn.unlocked {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .teacher-lock-btn.unlocked:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .locked-vault-card {
+      border-style: dashed;
+      border-color: #c8d7cf;
+    }
+
+    .vault-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(25, 34, 30, 0.48);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .vault-modal-backdrop.open {
+      display: flex;
+    }
+
+    .vault-modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 24px 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .vault-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .vault-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid #cce2d7;
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+
+    .vault-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--muted);
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .vault-close-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+
+    .vault-modal h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-family: var(--font-serif);
+    }
+
+    .vault-modal-sub {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .vault-bio-wrap {
+      display: none;
+      margin-bottom: 14px;
+    }
+
+    .vault-bio-wrap.visible { display: block; }
+
+    .vault-bio-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: background 0.16s ease;
+    }
+
+    .vault-bio-btn:hover { background: var(--accent-hover); }
+    .vault-bio-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    .vault-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .vault-divider::before, .vault-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .vault-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+    }
+
+    .vault-pwd-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .vault-pwd-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 42px 0 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-warm);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+    }
+
+    .vault-pwd-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(29, 84, 65, 0.14);
+    }
+
+    .vault-eye-btn {
+      position: absolute;
+      right: 5px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+    }
+
+    .vault-eye-btn:hover { color: var(--ink); background: rgba(25, 34, 30, 0.06); }
+
+    .vault-bio-opt {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #cce2d7;
+      font-size: 12.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .vault-bio-opt.visible { display: flex; }
+    .vault-bio-opt input { width: 15px; height: 15px; accent-color: var(--accent); margin: 0; }
+
+    .vault-submit-btn {
+      width: 100%;
+      margin-top: 12px;
+      height: 44px;
+      border-radius: 11px;
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .vault-submit-btn:hover { background: #101714; }
+    .vault-submit-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .vault-msg {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .vault-msg.err { display: block; background: #fdf1ef; color: #9d483f; border: 1px solid #edc6c0; }
+    .vault-msg.info { display: block; background: var(--accent-soft); color: var(--accent); border: 1px solid #cce2d7; }
+
+    .vault-modal-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .vault-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .vault-link-btn:hover { color: var(--accent); background: var(--accent-soft); }
   </style>
 </head>
 <body>
@@ -888,6 +1156,8 @@
           <button type="button" class="mode-btn" id="mode-online" data-mode="online" aria-pressed="true" title="使用 GitHub Pages 線上網址開啟">線上網址</button>
           <button type="button" class="mode-btn" id="mode-local" data-mode="local" aria-pressed="false" title="使用本機相對資料夾路徑開啟">本機路徑</button>
         </div>
+
+        <button type="button" class="teacher-lock-btn" id="teacher-vault-btn" title="使用 Touch ID 或教師密碼解鎖教師專區">🔒 教師解鎖</button>
       </div>
     </div>
   </header>
@@ -937,10 +1207,10 @@
         <button type="button" class="filter-tab" role="tab" data-category="tool" aria-selected="false" id="tab-tool">課堂工具</button>
         <button type="button" class="filter-tab" role="tab" data-category="guide" aria-selected="false" id="tab-guide">AI 實作指南</button>
       </div>
-      <div class="result-status" id="result-status" aria-live="polite">顯示全部 4 個資料夾主頁</div>
+      <div class="result-status" id="result-status" aria-live="polite">顯示全部教材主頁</div>
     </div>
 
-    <!-- Primary Section: 4 Folder Homepages -->
+    <!-- Primary Section: Folder Homepages -->
     <section class="section" aria-labelledby="folders-heading" id="folders-section">
       <div class="section-header">
         <div>
@@ -975,6 +1245,68 @@
       <div class="footer-path-hint" id="path-hint">目前連結模式：https://lewischen77.github.io/</div>
     </div>
   </footer>
+
+  <!-- Teacher Vault Unlock Modal -->
+  <div class="vault-modal-backdrop" id="vault-modal" role="dialog" aria-modal="true" aria-labelledby="vault-modal-title">
+    <div class="vault-modal">
+      <div class="vault-modal-head">
+        <div class="vault-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <button type="button" class="vault-close-btn" id="vault-close-btn" aria-label="關閉解鎖視窗">✕</button>
+      </div>
+      <h2 id="vault-modal-title">解鎖教師專區</h2>
+      <p class="vault-modal-sub">驗證後將解密教師專用圖卡與班級管理工具，並於同瀏覽器分頁自動免重複驗證進入。</p>
+
+      <div id="vault-bio-wrap" class="vault-bio-wrap">
+        <button type="button" id="vault-bio-btn" class="vault-bio-btn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+            <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+            <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+            <path d="M2 12a10 10 0 0 1 18-6" />
+            <path d="M2 16h.01" />
+            <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+            <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+            <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+            <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+          </svg>
+          <span>使用 Touch ID / Face ID 解鎖</span>
+        </button>
+        <div class="vault-divider">或輸入教師密碼</div>
+      </div>
+
+      <form id="vault-form" autocomplete="off">
+        <label class="vault-label" for="vault-pwd-input">教師解鎖密碼</label>
+        <div class="vault-pwd-wrap">
+          <input type="password" id="vault-pwd-input" class="vault-pwd-input" placeholder="請輸入解鎖密碼" autocomplete="current-password" required />
+          <button type="button" id="vault-toggle-pwd" class="vault-eye-btn" aria-label="顯示或隱藏密碼">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+
+        <label id="vault-bio-opt" class="vault-bio-opt">
+          <input type="checkbox" id="vault-chk-bio" checked />
+          <span>解鎖後在此裝置綁定 <strong>Touch ID / Face ID</strong> 快速解鎖</span>
+        </label>
+
+        <button type="submit" id="vault-submit-btn" class="vault-submit-btn">解鎖教師專區</button>
+      </form>
+
+      <div id="vault-msg" class="vault-msg" role="alert"></div>
+
+      <div class="vault-modal-foot">
+        <span>PBKDF2 + AES-256-GCM 本機解密</span>
+        <button type="button" id="vault-reset-bio" class="vault-link-btn" style="display:none;">清除本機 Touch ID</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1043,7 +1375,6 @@
         keywords: "Muse AI Gemini Spark 焊接 電子焊接 烙鐵 焊錫 中暑 熱傷害 健康教育 急救 搶答 排行榜 學生按鈕 buzzer soldering /3 /hj",
         visualType: "play",
         quickLinks: [
-          { label: "課堂樣態與進度紀錄", path: "classroom-tracker.html" },
           { label: "電子焊接教學", path: "dian-zi-han-jie-jiao-xue.html" },
           { label: "國中中暑教學", path: "zhong-shu.html" },
           { label: "搶答排行榜（老師）", path: "buzzer-host.html" },
@@ -1081,39 +1412,17 @@
         keywords: "EEE 串聯 並聯 混聯 串並聯 電路 電學 電阻 電壓 電流 電池 series parallel circuit chuan-bing-lian-hun-lian /5",
         visualType: "circuit",
         quickLinks: []
-      },
-      {
-        id: "classroom-tracker",
-        folder: "play1",
-        badgeLabel: "play1/classroom-tracker",
-        indexFile: "classroom-tracker.html",
-        shortPath: "/6",
-        title: "課堂樣態與進度紀錄系統",
-        category: "tool",
-        categoryLabel: "課堂工具 · 班級經營",
-        description:
-          "依 18 班週課表自動對齊與 3×2 分組座位排布（6-5-4／3-2-1），整合正向加分、負面樣態自動排掃地、衛生紙借還追蹤、大螢幕觸控作品進度與旋轉輪盤抽籤，支援一鍵顯示／隱藏姓名與 GAS 試算表同步。",
-        tags: ["分組座位與正向加分", "掃地順序", "衛生紙借還", "大螢幕觸控＆輪盤"],
-        keywords: "課堂 樣態 紀錄 進度 加分 踴躍回答 掃地 衛生紙 濕紙巾 觸控 剪裁 花紋 上色 輪盤 抽籤 分組 座位 表 班級 801 816 918 classroom tracker /6",
-        visualType: "tracker",
-        quickLinks: []
       }
     ];
+
+    /* __TEACHER_VAULT_START__ */
+    const ENCRYPTED_TEACHER_VAULT = {"v":1,"alg":"AES-256-GCM","kdf":"PBKDF2-SHA256","iter":310000,"salt":"9lrzTmvJ/vQ7J/6cdB9Kjg==","iv":"2O5Feu+7J65rIG/5","ct":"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"};
+    /* __TEACHER_VAULT_END__ */
 
     /**
      * 延伸單元與獨立頁直達列表（列出非 index.html 的教材與工具，讓老師不必進層層選單）
      */
     const DIRECT_PAGES = [
-      {
-        folder: "play1",
-        file: "classroom-tracker.html",
-        shortPath: "/6",
-        title: "課堂樣態與進度紀錄系統（18 班分組座位・加分・掃地・衛生紙・輪盤）",
-        category: "tool",
-        categoryLabel: "課堂工具 · 班級經營",
-        description: "整合 18 班週課表對齊、6 組座位排布、正向加分與樣態登記、負面樣態排掃地、大/小包衛生紙與濕紙巾借還、大螢幕觸控進度及抽過不再抽／一直抽旋轉輪盤。",
-        keywords: "課堂 樣態 紀錄 進度 加分 掃地 衛生紙 觸控 輪盤 抽籤 分組 座位 classroom tracker /6"
-      },
       {
         folder: "tx4",
         file: "remaining-classes.html",
@@ -1437,7 +1746,9 @@
     const state = {
       mode: defaultMode,
       category: "all",
-      query: ""
+      query: "",
+      unlockedVault: null,
+      vaultKeyB64: null
     };
 
     function buildUrl(folder, filePath = "index.html") {
@@ -1515,10 +1826,92 @@
       return haystack.includes(query);
     }
 
+    function getActiveFolders() {
+      const base = FOLDERS.map((f) => {
+        if (f.id === "play1" && state.unlockedVault && Array.isArray(state.unlockedVault.play1QuickLinks)) {
+          return Object.assign({}, f, {
+            quickLinks: [...state.unlockedVault.play1QuickLinks, ...f.quickLinks]
+          });
+        }
+        return f;
+      });
+      if (state.unlockedVault && Array.isArray(state.unlockedVault.folders)) {
+        return [...base, ...state.unlockedVault.folders];
+      }
+      return base;
+    }
+
+    function getActiveDirectPages() {
+      if (state.unlockedVault && Array.isArray(state.unlockedVault.directPages)) {
+        return [...state.unlockedVault.directPages, ...DIRECT_PAGES];
+      }
+      return DIRECT_PAGES;
+    }
+
+    function renderLockedVaultCard() {
+      const hasBio = Boolean(getSavedPortalBio() && portalPlatformAuthReady);
+      return `
+        <article class="folder-card locked-vault-card" id="card-teacher-vault">
+          <div class="card-visual">
+            <svg class="visual-art" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="bg-vault-locked" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#273631" />
+                  <stop offset="60%" stop-color="#354b43" />
+                  <stop offset="100%" stop-color="#456257" />
+                </linearGradient>
+              </defs>
+              <rect width="600" height="180" fill="url(#bg-vault-locked)" />
+              <g opacity="0.14" stroke="#e9f3ee" stroke-width="1">
+                <circle cx="480" cy="86" r="68" fill="none" />
+                <circle cx="480" cy="86" r="44" fill="none" />
+                <circle cx="480" cy="86" r="22" fill="none" />
+              </g>
+              <g transform="translate(464, 70)" fill="none" stroke="#b9e2ce" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="14" width="24" height="16" rx="3" />
+                <path d="M9 14V9a7 7 0 0 1 14 0v5" />
+              </g>
+              <text x="28" y="48" fill="rgba(233, 243, 238, 0.9)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="2">TEACHER VAULT · AES-256-GCM</text>
+              <text x="28" y="76" fill="rgba(233, 243, 238, 0.72)" font-family="Noto Sans TC, sans-serif" font-size="13">已加密保護 · 需 Touch ID 或教師密碼解鎖</text>
+            </svg>
+            <div class="card-visual-overlay">
+              <span class="folder-path-badge">🔒 教師專區</span>
+              <span class="category-badge">加密保護</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3>教師專用課堂管理工具</h3>
+            </div>
+            <p class="card-desc">
+              內含班級經營與紀錄工具（圖卡與短網址均已加密隱藏）。完成解鎖後將自動顯示專屬圖卡，並於本瀏覽器分頁間免重複驗證直接開啟。
+            </p>
+            <div class="card-tags">
+              <span class="topic-tag">Touch ID / Face ID</span>
+              <span class="topic-tag">AES-256-GCM 加密</span>
+              <span class="topic-tag">單次解鎖跨頁通行</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn-primary open-vault-modal-btn" id="open-teacher-vault-card-btn">
+              ${hasBio ? "使用 Touch ID / 密碼解鎖" : "解鎖教師專區"}
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
     function render() {
       const query = state.query.trim().toLowerCase();
-      const filteredFolders = FOLDERS.filter((f) => matchesFilter(f, query, state.category));
-      const filteredPages = DIRECT_PAGES.filter((p) => matchesFilter(p, query, state.category));
+      const activeFolders = getActiveFolders();
+      const activeDirectPages = getActiveDirectPages();
+      const filteredFolders = activeFolders.filter((f) => matchesFilter(f, query, state.category));
+      const filteredPages = activeDirectPages.filter((p) => matchesFilter(p, query, state.category));
+      const showLockedCard =
+        !state.unlockedVault &&
+        !query &&
+        (state.category === "all" || state.category === "tool");
 
       modeOnlineBtn.setAttribute("aria-pressed", String(state.mode === "online"));
       modeLocalBtn.setAttribute("aria-pressed", String(state.mode === "local"));
@@ -1527,8 +1920,17 @@
           ? `目前連結模式：${GITHUB_PAGES_ORIGIN}/`
           : "目前連結模式：./<資料夾>/index.html（本機相對路徑）";
 
-      foldersSectionEl.style.display = filteredFolders.length ? "block" : "none";
-      folderGridEl.innerHTML = filteredFolders
+      const lockBtn = document.getElementById("teacher-vault-btn");
+      if (lockBtn) {
+        lockBtn.classList.toggle("unlocked", Boolean(state.unlockedVault));
+        lockBtn.textContent = state.unlockedVault ? "🔓 教師模式 · 鎖定" : "🔒 教師解鎖";
+        lockBtn.title = state.unlockedVault
+          ? "點擊立即鎖定教師專區與已開啟的課堂紀錄分頁"
+          : "使用 Touch ID 或教師密碼解鎖教師專區";
+      }
+
+      foldersSectionEl.style.display = filteredFolders.length || showLockedCard ? "block" : "none";
+      const cardsHtml = filteredFolders
         .map((item) => {
           const href = buildUrl(item.folder, item.indexFile);
           const shareUrl = buildUrl(item.folder, item.indexFile);
@@ -1597,6 +1999,8 @@
         })
         .join("");
 
+      folderGridEl.innerHTML = cardsHtml + (showLockedCard ? renderLockedVaultCard() : "");
+
       subpagesSectionEl.style.display = filteredPages.length ? "block" : "none";
       directoryListEl.innerHTML = filteredPages
         .map((page, index) => {
@@ -1637,15 +2041,335 @@
         })
         .join("");
 
-      const totalMatched = filteredFolders.length + filteredPages.length;
+      const totalMatched = filteredFolders.length + filteredPages.length + (showLockedCard ? 1 : 0);
       emptyStateEl.classList.toggle("visible", totalMatched === 0);
 
       if (state.category === "all" && !query) {
-        resultStatusEl.textContent = `顯示全部 ${FOLDERS.length} 個資料夾主頁與 ${DIRECT_PAGES.length} 個延伸單元`;
+        resultStatusEl.textContent = `顯示全部 ${activeFolders.length} 個主頁卡片與 ${activeDirectPages.length} 個延伸單元${state.unlockedVault ? "（教師專區已解鎖）" : "（另含 1 個加密教師專區）"}`;
       } else {
-        resultStatusEl.textContent = `找到 ${filteredFolders.length} 個資料夾主頁、${filteredPages.length} 個延伸單元`;
+        resultStatusEl.textContent = `找到 ${filteredFolders.length} 個主頁卡片、${filteredPages.length} 個延伸單元`;
       }
     }
+
+    // ==========================================
+    // Teacher Vault (PBKDF2 + AES-256-GCM + WebAuthn Touch ID + Cross-Tab SSO)
+    // ==========================================
+    const VAULT_SESSION_KEY = "lw_teacher_vault_session_v1";
+    const VAULT_BIO_KEY = "lw_teacher_vault_bio_v1";
+    const VAULT_CHANNEL = "lw_teacher_vault_v1";
+
+    let portalPlatformAuthReady = false;
+    let vaultBroadcast = null;
+
+    const vaultModalEl = document.getElementById("vault-modal");
+    const vaultBioWrapEl = document.getElementById("vault-bio-wrap");
+    const vaultBioBtnEl = document.getElementById("vault-bio-btn");
+    const vaultFormEl = document.getElementById("vault-form");
+    const vaultPwdInputEl = document.getElementById("vault-pwd-input");
+    const vaultTogglePwdEl = document.getElementById("vault-toggle-pwd");
+    const vaultBioOptEl = document.getElementById("vault-bio-opt");
+    const vaultChkBioEl = document.getElementById("vault-chk-bio");
+    const vaultSubmitBtnEl = document.getElementById("vault-submit-btn");
+    const vaultMsgEl = document.getElementById("vault-msg");
+    const vaultResetBioBtnEl = document.getElementById("vault-reset-bio");
+
+    function vB64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function vBytesToB64(bytes) {
+      let bin = "";
+      const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+      const chunk = 0x8000;
+      for (let i = 0; i < arr.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, arr.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    function setVaultMsg(msg, type) {
+      if (!msg) {
+        vaultMsgEl.className = "vault-msg";
+        vaultMsgEl.textContent = "";
+        return;
+      }
+      vaultMsgEl.className = "vault-msg " + (type || "info");
+      vaultMsgEl.textContent = msg;
+    }
+
+    function getSavedPortalBio() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(VAULT_BIO_KEY) || "null");
+        if (obj && obj.credId && obj.wrappedKeyB64 && obj.wrappedIvB64 && obj.saltB64 === ENCRYPTED_TEACHER_VAULT.salt) {
+          return obj;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function refreshPortalBioUi() {
+      const bio = getSavedPortalBio();
+      vaultBioWrapEl.classList.toggle("visible", Boolean(bio && portalPlatformAuthReady));
+      vaultResetBioBtnEl.style.display = bio ? "inline-block" : "none";
+      vaultBioOptEl.classList.toggle("visible", Boolean(portalPlatformAuthReady && !bio));
+    }
+
+    function openVaultModal() {
+      refreshPortalBioUi();
+      setVaultMsg("", "");
+      vaultPwdInputEl.value = "";
+      vaultModalEl.classList.add("open");
+      if (!getSavedPortalBio()) {
+        setTimeout(() => vaultPwdInputEl.focus(), 40);
+      }
+    }
+
+    function closeVaultModal() {
+      vaultModalEl.classList.remove("open");
+      vaultPwdInputEl.value = "";
+      setVaultMsg("", "");
+    }
+
+    async function derivePortalMasterKey(pwd) {
+      const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(pwd), "PBKDF2", false, ["deriveKey"]);
+      return crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: vB64ToBytes(ENCRYPTED_TEACHER_VAULT.salt),
+          iterations: ENCRYPTED_TEACHER_VAULT.iter,
+          hash: "SHA-256"
+        },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        true,
+        ["decrypt"]
+      );
+    }
+
+    async function importPortalRawKey(rawKeyB64) {
+      return crypto.subtle.importKey("raw", vB64ToBytes(rawKeyB64), { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+    }
+
+    async function decryptTeacherVault(aesKey) {
+      const pt = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: vB64ToBytes(ENCRYPTED_TEACHER_VAULT.iv) },
+        aesKey,
+        vB64ToBytes(ENCRYPTED_TEACHER_VAULT.ct)
+      );
+      return JSON.parse(new TextDecoder().decode(pt));
+    }
+
+    async function derivePortalBindKey(secretBytes) {
+      const hash = await crypto.subtle.digest("SHA-256", secretBytes);
+      return crypto.subtle.importKey("raw", hash, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    }
+
+    async function registerPortalTouchId(rawKeyB64) {
+      if (!portalPlatformAuthReady || !window.PublicKeyCredential) return false;
+      const challenge = crypto.getRandomValues(new Uint8Array(32));
+      const userId = crypto.getRandomValues(new Uint8Array(16));
+      const prfSalt = crypto.getRandomValues(new Uint8Array(32));
+      const basePubKey = {
+        challenge,
+        rp: { name: "LEWISCHEN77 教師專區" },
+        user: { id: userId, name: "teacher@lewischen77", displayName: "教師帳號" },
+        pubKeyCredParams: [
+          { type: "public-key", alg: -7 },
+          { type: "public-key", alg: -257 }
+        ],
+        authenticatorSelection: {
+          authenticatorAttachment: "platform",
+          userVerification: "required",
+          residentKey: "preferred"
+        },
+        timeout: 60000
+      };
+
+      let cred = null;
+      try {
+        cred = await navigator.credentials.create({
+          publicKey: Object.assign({}, basePubKey, {
+            extensions: { prf: { eval: { first: prfSalt } } }
+          })
+        });
+      } catch (err) {
+        if (err && (err.name === "NotAllowedError" || err.name === "AbortError")) return false;
+        cred = await navigator.credentials.create({ publicKey: basePubKey });
+      }
+      if (!cred) return false;
+
+      const credIdB64 = vBytesToB64(new Uint8Array(cred.rawId));
+      const ext = typeof cred.getClientExtensionResults === "function" ? cred.getClientExtensionResults() : {};
+      const prfFirst = ext && ext.prf && ext.prf.results && ext.prf.results.first
+        ? new Uint8Array(ext.prf.results.first)
+        : null;
+
+      let wrapKey;
+      let mode = "gate";
+      if (prfFirst && prfFirst.length >= 16) {
+        mode = "prf";
+        wrapKey = await derivePortalBindKey(prfFirst);
+      } else {
+        const bindBytes = new TextEncoder().encode(credIdB64 + "|" + location.origin + "|lw-bio-v1");
+        wrapKey = await derivePortalBindKey(bindBytes);
+      }
+
+      const wrapIv = crypto.getRandomValues(new Uint8Array(12));
+      const wrapped = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv: wrapIv },
+        wrapKey,
+        vB64ToBytes(rawKeyB64)
+      );
+
+      localStorage.setItem(
+        VAULT_BIO_KEY,
+        JSON.stringify({
+          mode,
+          credId: credIdB64,
+          saltB64: ENCRYPTED_TEACHER_VAULT.salt,
+          prfSaltB64: mode === "prf" ? vBytesToB64(prfSalt) : "",
+          wrappedKeyB64: vBytesToB64(new Uint8Array(wrapped)),
+          wrappedIvB64: vBytesToB64(wrapIv)
+        })
+      );
+      return true;
+    }
+
+    function applyUnlockedVault(vaultData, rawKeyB64, silent) {
+      state.unlockedVault = vaultData;
+      state.vaultKeyB64 = rawKeyB64;
+      try {
+        sessionStorage.setItem(
+          VAULT_SESSION_KEY,
+          JSON.stringify({ saltB64: ENCRYPTED_TEACHER_VAULT.salt, keyB64: rawKeyB64 })
+        );
+      } catch (_) {}
+      closeVaultModal();
+      render();
+      if (!silent) showToast("已解鎖教師專區（點擊 /6 課堂系統將自動免重複驗證）");
+    }
+
+    function lockTeacherVault(broadcast) {
+      state.unlockedVault = null;
+      state.vaultKeyB64 = null;
+      try {
+        sessionStorage.removeItem(VAULT_SESSION_KEY);
+      } catch (_) {}
+      if (broadcast && vaultBroadcast) {
+        try {
+          vaultBroadcast.postMessage({ type: "LOCK_ALL" });
+        } catch (_) {}
+      }
+      render();
+      showToast("已鎖定教師專區");
+    }
+
+    async function unlockPortalWithTouchId() {
+      const bio = getSavedPortalBio();
+      if (!bio) return;
+      vaultBioBtnEl.disabled = true;
+      setVaultMsg("請觸碰 Touch ID / Face ID 進行驗證…", "info");
+      try {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const pubKey = {
+          challenge,
+          allowCredentials: [{ id: vB64ToBytes(bio.credId), type: "public-key" }],
+          userVerification: "required",
+          timeout: 60000
+        };
+        if (bio.mode === "prf" && bio.prfSaltB64) {
+          pubKey.extensions = { prf: { eval: { first: vB64ToBytes(bio.prfSaltB64) } } };
+        }
+        const assertion = await navigator.credentials.get({ publicKey: pubKey });
+        if (!assertion) throw new Error("cancelled");
+
+        let wrapKey;
+        if (bio.mode === "prf") {
+          const ext = typeof assertion.getClientExtensionResults === "function" ? assertion.getClientExtensionResults() : {};
+          const prfFirst = ext && ext.prf && ext.prf.results && ext.prf.results.first
+            ? new Uint8Array(ext.prf.results.first)
+            : null;
+          if (!prfFirst) throw new Error("no prf");
+          wrapKey = await derivePortalBindKey(prfFirst);
+        } else {
+          const bindBytes = new TextEncoder().encode(bio.credId + "|" + location.origin + "|lw-bio-v1");
+          wrapKey = await derivePortalBindKey(bindBytes);
+        }
+
+        const rawKeyBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: vB64ToBytes(bio.wrappedIvB64) },
+          wrapKey,
+          vB64ToBytes(bio.wrappedKeyB64)
+        );
+        const rawKeyB64 = vBytesToB64(new Uint8Array(rawKeyBuf));
+        const aesKey = await importPortalRawKey(rawKeyB64);
+        const vaultData = await decryptTeacherVault(aesKey);
+        vaultBioBtnEl.disabled = false;
+        applyUnlockedVault(vaultData, rawKeyB64, false);
+      } catch (err) {
+        vaultBioBtnEl.disabled = false;
+        if (err && (err.name === "NotAllowedError" || err.name === "AbortError")) {
+          setVaultMsg("已取消生物辨識，可再試一次或改用密碼解鎖。", "info");
+        } else {
+          setVaultMsg("Touch ID 解鎖失敗，請改用教師密碼解鎖。", "err");
+        }
+      }
+    }
+
+    document.getElementById("teacher-vault-btn").addEventListener("click", () => {
+      if (state.unlockedVault) {
+        lockTeacherVault(true);
+      } else {
+        openVaultModal();
+      }
+    });
+
+    document.getElementById("vault-close-btn").addEventListener("click", closeVaultModal);
+    vaultModalEl.addEventListener("click", (e) => {
+      if (e.target === vaultModalEl) closeVaultModal();
+    });
+
+    vaultTogglePwdEl.addEventListener("click", () => {
+      vaultPwdInputEl.type = vaultPwdInputEl.type === "password" ? "text" : "password";
+      vaultPwdInputEl.focus();
+    });
+
+    vaultBioBtnEl.addEventListener("click", unlockPortalWithTouchId);
+
+    vaultResetBioBtnEl.addEventListener("click", () => {
+      localStorage.removeItem(VAULT_BIO_KEY);
+      refreshPortalBioUi();
+      setVaultMsg("已清除此裝置的 Touch ID 綁定。", "info");
+    });
+
+    vaultFormEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pwd = vaultPwdInputEl.value;
+      if (!pwd) return;
+      vaultSubmitBtnEl.disabled = true;
+      vaultSubmitBtnEl.textContent = "解密驗證中…";
+      setVaultMsg("", "");
+      try {
+        const aesKey = await derivePortalMasterKey(pwd);
+        const vaultData = await decryptTeacherVault(aesKey);
+        const rawKeyB64 = vBytesToB64(new Uint8Array(await crypto.subtle.exportKey("raw", aesKey)));
+        if (portalPlatformAuthReady && !getSavedPortalBio() && vaultChkBioEl.checked) {
+          setVaultMsg("密碼正確！請觸碰 Touch ID / Face ID 完成快速解鎖綁定…", "info");
+          try { await registerPortalTouchId(rawKeyB64); } catch (_) {}
+        }
+        vaultSubmitBtnEl.disabled = false;
+        vaultSubmitBtnEl.textContent = "解鎖教師專區";
+        applyUnlockedVault(vaultData, rawKeyB64, false);
+      } catch (_) {
+        vaultSubmitBtnEl.disabled = false;
+        vaultSubmitBtnEl.textContent = "解鎖教師專區";
+        setVaultMsg("密碼不正確，請重新輸入。", "err");
+        vaultPwdInputEl.select();
+      }
+    });
 
     document.getElementById("filter-tabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-tab");
@@ -1663,14 +2387,19 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== searchInputEl) {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
         e.preventDefault();
         searchInputEl.focus();
-      } else if (e.key === "Escape" && document.activeElement === searchInputEl) {
-        searchInputEl.value = "";
-        state.query = "";
-        searchInputEl.blur();
-        render();
+      } else if (e.key === "Escape") {
+        if (vaultModalEl.classList.contains("open")) {
+          closeVaultModal();
+        } else if (document.activeElement === searchInputEl) {
+          searchInputEl.value = "";
+          state.query = "";
+          searchInputEl.blur();
+          render();
+        }
       }
     });
 
@@ -1693,12 +2422,73 @@
     });
 
     document.addEventListener("click", (e) => {
+      const unlockTrigger = e.target.closest(".open-vault-modal-btn");
+      if (unlockTrigger) {
+        openVaultModal();
+        return;
+      }
       const copyBtn = e.target.closest(".copy-url-btn");
       if (!copyBtn) return;
       copyToClipboard(copyBtn.dataset.url, copyBtn.dataset.label);
     });
 
-    render();
+    // Cross-tab SSO & synchronized lock via BroadcastChannel
+    try {
+      if (typeof BroadcastChannel !== "undefined") {
+        vaultBroadcast = new BroadcastChannel(VAULT_CHANNEL);
+        vaultBroadcast.onmessage = async (ev) => {
+          const msg = ev && ev.data;
+          if (!msg) return;
+          if (msg.type === "LOCK_ALL") {
+            if (state.unlockedVault) lockTeacherVault(false);
+          } else if (msg.type === "REQUEST_SESSION_KEY") {
+            if (state.vaultKeyB64 && (!msg.salt || msg.salt === ENCRYPTED_TEACHER_VAULT.salt)) {
+              vaultBroadcast.postMessage({
+                type: "SESSION_KEY",
+                saltB64: ENCRYPTED_TEACHER_VAULT.salt,
+                keyB64: state.vaultKeyB64
+              });
+            }
+          } else if (msg.type === "SESSION_KEY" && !state.unlockedVault && msg.saltB64 === ENCRYPTED_TEACHER_VAULT.salt && msg.keyB64) {
+            try {
+              const aesKey = await importPortalRawKey(msg.keyB64);
+              const vaultData = await decryptTeacherVault(aesKey);
+              applyUnlockedVault(vaultData, msg.keyB64, true);
+            } catch (_) {}
+          }
+        };
+      }
+    } catch (_) {}
+
+    (async function initPortalVault() {
+      try {
+        if (window.PublicKeyCredential && typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === "function") {
+          portalPlatformAuthReady = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+        }
+      } catch (_) {
+        portalPlatformAuthReady = false;
+      }
+
+      // Auto-restore unlocked state in the same browser session
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(VAULT_SESSION_KEY) || "null");
+        if (saved && saved.keyB64 && saved.saltB64 === ENCRYPTED_TEACHER_VAULT.salt) {
+          const aesKey = await importPortalRawKey(saved.keyB64);
+          const vaultData = await decryptTeacherVault(aesKey);
+          applyUnlockedVault(vaultData, saved.keyB64, true);
+          return;
+        }
+      } catch (_) {}
+
+      // Also ask any open classroom-tracker tab for the in-RAM session key
+      if (vaultBroadcast) {
+        try {
+          vaultBroadcast.postMessage({ type: "REQUEST_SESSION_KEY", salt: ENCRYPTED_TEACHER_VAULT.salt });
+        } catch (_) {}
+      }
+
+      render();
+    })();
   </script>
 </body>
 </html>
