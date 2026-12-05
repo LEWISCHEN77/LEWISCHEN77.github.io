@@ -1412,6 +1412,21 @@
         keywords: "EEE 串聯 並聯 混聯 串並聯 電路 電學 電阻 電壓 電流 電池 series parallel circuit chuan-bing-lian-hun-lian /5",
         visualType: "circuit",
         quickLinks: []
+      },
+      {
+        id: "wood",
+        folder: "wood",
+        indexFile: "index.html",
+        shortPath: "/wood",
+        title: "生活科技｜TT 馬達旋轉展示盤木板裁切圖",
+        category: "course",
+        categoryLabel: "互動課程 · 生活科技",
+        description:
+          "四邊 5mm（95×30×2 ＋ 85×30×2）搭配上方 3mm（95×95 中心 Ø8 軸孔＋M3 鎖孔）旋轉展示盤線路切割圖，支援單張 A5 排料、5mm／3mm 分板雷切 SVG 匯出、1:1 列印與 3D 旋轉預覽，並保留全 3mm 原始規格對照。",
+        tags: ["5mm 四邊 ＋ 3mm 上板", "TT 馬達置中展示盤", "A5 1:1 裁切圖", "3D 旋轉預覽"],
+        keywords: "生活科技 木板 裁切圖 切割圖 排料 TT馬達 馬達 旋轉展示盤 展示盤 小方盒 5mm 3mm 95x95 95x30 85x30 A5 雷切 wood /wood",
+        visualType: "wood",
+        quickLinks: []
       }
     ];
 
@@ -1704,6 +1719,45 @@
               <rect x="52" y="106" width="138" height="14" rx="7" fill="rgba(252, 250, 246, 0.18)" />
               <text x="121" y="116" text-anchor="middle" fill="#e9f6ee" font-family="Noto Sans TC, sans-serif" font-size="8.5" font-weight="600">▲ 講台與黑板方向 ▲</text>
             </g>
+          </svg>
+        `;
+      }
+
+      if (type === "wood") {
+        return `
+          <svg class="visual-art" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg-wood" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3c2818" />
+                <stop offset="55%" stop-color="#5a3b22" />
+                <stop offset="100%" stop-color="#764e2d" />
+              </linearGradient>
+            </defs>
+            <rect width="600" height="180" fill="url(#bg-wood)" />
+            <!-- Subtle wood grain curves -->
+            <g fill="none" stroke="rgba(245, 224, 188, 0.12)" stroke-width="1.4">
+              <path d="M0 32 Q150 22 300 34 T600 28" />
+              <path d="M0 78 Q180 90 360 74 T600 84" />
+              <path d="M0 128 Q160 116 320 132 T600 122" />
+              <path d="M0 162 Q190 170 380 156 T600 164" />
+            </g>
+            <!-- Top plate 95x95 drafting blueprint with centered turntable axis -->
+            <g transform="translate(362, 24)">
+              <rect x="0" y="0" width="96" height="96" rx="4" fill="rgba(240, 225, 198, 0.16)" stroke="#f0d9b0" stroke-width="2" />
+              <rect x="6" y="6" width="84" height="84" fill="none" stroke="rgba(240, 217, 176, 0.45)" stroke-width="1" stroke-dasharray="4 3" />
+              <circle cx="48" cy="48" r="34" fill="none" stroke="#6ee7c8" stroke-width="1.6" stroke-dasharray="5 3" opacity="0.85" />
+              <circle cx="48" cy="48" r="7" fill="rgba(250, 204, 21, 0.25)" stroke="#facc15" stroke-width="2" />
+              <circle cx="66" cy="39" r="2.6" fill="#facc15" />
+              <circle cx="66" cy="57" r="2.6" fill="#facc15" />
+              <!-- Side strip plates stacked to the right -->
+              <rect x="106" y="0" width="92" height="20" rx="2.5" fill="rgba(221, 184, 133, 0.22)" stroke="#e5b869" stroke-width="1.6" />
+              <rect x="106" y="25" width="92" height="20" rx="2.5" fill="rgba(221, 184, 133, 0.22)" stroke="#e5b869" stroke-width="1.6" />
+              <rect x="106" y="50" width="82" height="20" rx="2.5" fill="rgba(221, 184, 133, 0.22)" stroke="#e5b869" stroke-width="1.6" />
+              <rect x="106" y="75" width="82" height="20" rx="2.5" fill="rgba(221, 184, 133, 0.22)" stroke="#e5b869" stroke-width="1.6" />
+              <text x="48" y="114" text-anchor="middle" fill="rgba(249, 243, 232, 0.85)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">95×95 (3mm) · Ø8</text>
+              <text x="150" y="114" text-anchor="middle" fill="rgba(249, 243, 232, 0.78)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">5mm ×4</text>
+            </g>
+            <text x="28" y="54" fill="rgba(249, 243, 232, 0.92)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="2">WOODCRAFT · TT TURNTABLE</text>
           </svg>
         `;
       }

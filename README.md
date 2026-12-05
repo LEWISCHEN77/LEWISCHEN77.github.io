@@ -17,4 +17,4 @@
 | https://lewischen77.github.io/zs | 國中八年級中暑教學 (`play1/zhong-shu.html`) |
 | https://lewischen77.github.io/host | 搶答速度排行榜 — 老師端 (`play1/buzzer-host.html`) |
 | https://lewischen77.github.io/go | 學生搶答按鈕 (`play1/buzzer-student.html`) |
-| https://lewischen77.github.io/wood | 生活科技作業：3mm 木板裁切圖 (`wood/index.html`) |
+| https://lewischen77.github.io/wood | 生活科技作業：TT 馬達旋轉展示盤木板裁切圖（5mm 四邊＋3mm 上方）(`wood/index.html`) |
