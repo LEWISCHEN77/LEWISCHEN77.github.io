@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>團主管理後台 — 老師／學生分流訂飲料系統</title>
+  <meta name="description" content="老師與學生分流揪團訂飲料管理後台，分別管理老師訂單、學生訂單、學生固定選項規則與 Google Apps Script 試算表同步。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #faf6f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3ece2;
+      --bg-muted: #ebe2d5;
+      --ink-primary: #231a14;
+      --ink-secondary: #62544a;
+      --ink-tertiary: #928479;
+      --border-soft: rgba(45, 31, 20, 0.09);
+      --border-strong: rgba(45, 31, 20, 0.17);
+      --teacher: #b55029;
+      --teacher-hover: #963f1e;
+      --teacher-soft: #f9ebe4;
+      --student: #2a6b4f;
+      --student-hover: #20543e;
+      --student-soft: #e3f2ea;
+      --danger: #b83b3b;
+      --danger-soft: #fbeaea;
+      --amber: #a86b15;
+      --amber-soft: #fcf3e1;
+      --shadow-sm: 0 2px 8px rgba(35, 26, 20, 0.05);
+      --shadow-md: 0 8px 24px rgba(35, 26, 20, 0.08);
+      --shadow-lg: 0 20px 48px rgba(35, 26, 20, 0.16);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg-canvas); color: var(--ink-primary); line-height: 1.55; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    .num { font-variant-numeric: tabular-nums; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
+
+    /* Auth Gate */
+    .auth-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-card { background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); width: 100%; max-width: 440px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 12px; background: var(--ink-primary); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+
+    /* Header */
+    .admin-header { background: linear-gradient(180deg, #f3ebe0 0%, #faf6f0 100%); border-bottom: 1px solid var(--border-soft); padding: 14px 20px; position: sticky; top: 0; z-index: 30; }
+    .header-inner { max-width: 1260px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .header-left h1 { font-size: 19px; font-weight: 700; }
+    .header-sub { font-size: 12px; color: var(--ink-secondary); display: flex; align-items: center; gap: 8px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600; transition: all 0.15s ease; text-decoration: none; white-space: nowrap; }
+    .btn-outline { background: var(--bg-surface); border: 1px solid var(--border-strong); color: var(--ink-primary); }
+    .btn-outline:hover { background: var(--bg-subtle); transform: translateY(-1px); }
+    .btn-primary { background: var(--teacher); color: #fff; box-shadow: 0 3px 10px rgba(181, 80, 41, 0.22); }
+    .btn-primary:hover:not(:disabled) { background: var(--teacher-hover); transform: translateY(-1px); }
+    .btn-student { background: var(--student); color: #fff; box-shadow: 0 3px 10px rgba(42, 107, 79, 0.22); }
+    .btn-student:hover:not(:disabled) { background: var(--student-hover); transform: translateY(-1px); }
+    .btn-dark { background: var(--ink-primary); color: #fff; }
+    .btn-dark:hover { opacity: 0.9; }
+    .btn-teacher-soft { background: var(--teacher-soft); color: var(--teacher); border: 1px solid rgba(181, 80, 41, 0.24); }
+    .btn-student-soft { background: var(--student-soft); color: var(--student); border: 1px solid rgba(42, 107, 79, 0.24); }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(184, 59, 59, 0.22); }
+    .btn-danger-soft:hover { background: var(--danger); color: #fff; }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; transform: none; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Container & Tabs */
+    .container { max-width: 1260px; margin: 0 auto; padding: 20px; }
+    .nav-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border-soft); margin-bottom: 22px; overflow-x: auto; scrollbar-width: none; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab { padding: 11px 16px; font-size: 14px; font-weight: 600; color: var(--ink-secondary); border-bottom: 2.5px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
+    .nav-tab:hover { color: var(--ink-primary); }
+    .nav-tab.active { color: var(--ink-primary); border-bottom-color: var(--ink-primary); }
+    .nav-tab.tab-student.active { color: var(--student); border-bottom-color: var(--student); }
+    .nav-tab.tab-teacher.active { color: var(--teacher); border-bottom-color: var(--teacher); }
+
+    .tab-count { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--bg-subtle); color: var(--ink-secondary); font-weight: 700; }
+    .nav-tab.tab-student.active .tab-count { background: var(--student-soft); color: var(--student); }
+    .nav-tab.tab-teacher.active .tab-count { background: var(--teacher-soft); color: var(--teacher); }
+
+    /* KPI */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .stat-card { background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+    .stat-label { font-size: 12px; font-weight: 600; color: var(--ink-tertiary); margin-bottom: 4px; }
+    .stat-value { font-size: 24px; font-weight: 700; line-height: 1.25; }
+    .stat-note { font-size: 12px; color: var(--ink-secondary); margin-top: 3px; }
+
+    /* Panel */
+    .panel { background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); margin-bottom: 18px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .panel-title { font-size: 16px; font-weight: 700; }
+    .panel-desc { font-size: 13px; color: var(--ink-secondary); margin-top: 2px; }
+
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .segmented { display: inline-flex; background: var(--bg-subtle); padding: 3px; border-radius: 10px; }
+    .segmented button { padding: 6px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--ink-secondary); }
+    .segmented button.active { background: var(--bg-surface); color: var(--ink-primary); box-shadow: var(--shadow-sm); }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 13px; font-weight: 600; color: var(--ink-secondary); }
+    .input, .select, .textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-surface); font-size: 14px; }
+    .textarea { min-height: 82px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--teacher); box-shadow: 0 0 0 3px rgba(181, 80, 41, 0.12); }
+    .input-sm { padding: 7px 11px; font-size: 13px; width: auto; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead th { background: #f8f3ec; color: var(--ink-secondary); font-size: 12px; font-weight: 700; text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border-soft); white-space: nowrap; }
+    tbody td { padding: 11px 14px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fdfaf6; }
+
+    .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge-cat { background: var(--bg-subtle); color: var(--ink-secondary); }
+    .badge-teacher { background: var(--teacher-soft); color: var(--teacher); }
+    .badge-student { background: var(--student-soft); color: var(--student); }
+
+    .paid-toggle { padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .paid-toggle.paid { background: var(--student-soft); color: var(--student); }
+    .paid-toggle.unpaid { background: var(--amber-soft); color: var(--amber); }
+
+    .switch-btn { width: 42px; height: 24px; border-radius: 999px; background: #d6cbc0; position: relative; transition: background 0.18s ease; flex-shrink: 0; }
+    .switch-btn::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2); transition: transform 0.18s ease; }
+    .switch-btn.on { background: var(--student); }
+    .switch-btn.on::after { transform: translateX(18px); }
+
+    /* Tally Cards */
+    .tally-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .tally-card { border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 14px 16px; background: #fdfbf8; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .tally-count { background: var(--teacher); color: #fff; font-size: 16px; font-weight: 700; padding: 5px 12px; border-radius: 10px; white-space: nowrap; }
+    .tally-count.student { background: var(--student); }
+
+    .topping-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .topping-card { border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 12px 14px; background: #fdfbf8; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .share-row { display: flex; gap: 8px; align-items: center; background: var(--bg-subtle); padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border-soft); }
+    .share-row input { flex: 1; border: none; background: transparent; font-size: 13px; outline: none; }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(25, 18, 13, 0.52); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet { background: var(--bg-surface); border-radius: var(--radius-lg); width: 100%; max-width: 600px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); overflow: hidden; }
+    .modal-head { padding: 18px 22px; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-head h3 { font-size: 18px; font-weight: 700; }
+    .close-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-subtle); font-size: 18px; display: grid; place-items: center; }
+    .modal-body { padding: 18px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .modal-foot { padding: 14px 22px; border-top: 1px solid var(--border-soft); background: #fdfbf8; display: flex; justify-content: flex-end; gap: 10px; }
+
+    .toast-stack { position: fixed; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 200; }
+    .toast { background: var(--ink-primary); color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; box-shadow: var(--shadow-lg); max-width: 360px; }
+    .toast.success { background: var(--student); }
+    .toast.error { background: var(--danger); }
+    .empty-state { text-align: center; padding: 34px 16px; color: var(--ink-tertiary); font-size: 14px; }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .container { padding: 14px; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Auth Gate -->
+  <section id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <h1 style="font-size: 20px; font-weight: 700;">團主管理後台</h1>
+          <p style="font-size: 13px; color: var(--ink-secondary);">老師 / 學生分流訂單與固定選項設定</p>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="authGasInput">GAS Web App URL（留空則進入本地預覽模式）</label>
+        <input type="url" id="authGasInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+
+      <div class="form-field">
+        <label for="authPinInput">管理密碼 (PIN)</label>
+        <input type="password" id="authPinInput" class="input" placeholder="預設密碼為 1234" autocomplete="current-password" />
+      </div>
+
+      <button type="button" id="authLoginBtn" class="btn btn-primary" style="padding: 12px;">進入管理後台</button>
+
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ink-tertiary);">
+        <span>預設密碼：<strong>1234</strong></span>
+        <a id="authPortalLink" href="index.html" style="color: var(--teacher); text-decoration:none; font-weight:600;">前往分流入口頁 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Admin App -->
+  <div id="adminApp" class="hidden">
+    <header class="admin-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+          </div>
+          <div>
+            <h1 id="adminHeaderTitle">團主管理後台</h1>
+            <div class="header-sub">
+              <span id="adminStoreSub">茶韻手作茶飲</span>
+              <span>·</span>
+              <span id="adminConnBadge" class="badge badge-cat">本地預覽模式</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="btnToggleTeacherOpen" class="btn btn-teacher-soft btn-sm">● 老師區開放中</button>
+          <button type="button" id="btnToggleStudentOpen" class="btn btn-student-soft btn-sm">● 學生區開放中</button>
+          <button type="button" id="btnOpenCombinedModal" class="btn btn-dark btn-sm">合併叫飲料總表</button>
+          <button type="button" id="btnRefreshAdmin" class="btn btn-outline btn-sm">重新同步</button>
+          <button type="button" id="btnLogout" class="btn btn-outline btn-sm">登出</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab tab-student active" data-tab="student-orders">
+          學生訂單 <span id="tabStudentOrdersCount" class="tab-count num">0 杯</span>
+        </button>
+        <button type="button" class="nav-tab tab-teacher" data-tab="teacher-orders">
+          老師訂單 <span id="tabTeacherOrdersCount" class="tab-count num">0 杯</span>
+        </button>
+        <button type="button" class="nav-tab tab-student" data-tab="student-menu">
+          學生固定選項管理 <span id="tabStudentMenuCount" class="tab-count num">0</span>
+        </button>
+        <button type="button" class="nav-tab tab-teacher" data-tab="teacher-menu">
+          老師菜單與加料 <span id="tabTeacherMenuCount" class="tab-count num">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="settings">
+          開團連結 &amp; GAS 串接
+        </button>
+      </nav>
+
+      <!-- TAB 1: STUDENT ORDERS -->
+      <section id="panel-student-orders">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">學生總杯數</div>
+            <div class="stat-value num" style="color: var(--student);"><span id="sKpiCups">0</span> 杯</div>
+            <div class="stat-note">共 <span id="sKpiRows" class="num">0</span> 筆訂單</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">學生總金額</div>
+            <div class="stat-value num">$<span id="sKpiTotal">0</span></div>
+            <div class="stat-note">依學生固定價格計算</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">學生收款進度</div>
+            <div class="stat-value num" style="color: var(--student);">$<span id="sKpiPaid">0</span></div>
+            <div class="stat-note">尚有 $<span id="sKpiUnpaid" class="num">0</span> 未繳費</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">參與學生人數</div>
+            <div class="stat-value num"><span id="sKpiPeople">0</span> 人</div>
+            <div class="stat-note" id="sKpiStatus">學生區開放點餐中</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="segmented">
+                <button type="button" id="sViewPersonBtn" class="active">依班級座號明細</button>
+                <button type="button" id="sViewTallyBtn">學生品項彙總表</button>
+              </div>
+              <select id="sOrderClassFilter" class="select input-sm" style="min-width: 130px;"></select>
+              <input type="search" id="sOrderSearch" class="input input-sm" placeholder="搜尋班級、座號或飲料…" style="width: 190px;" />
+              <label style="display:inline-flex; align-items:center; gap:5px; font-size:13px; cursor:pointer;">
+                <input type="checkbox" id="sUnpaidOnly" /> 只看未繳費
+              </label>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="btnCopyStudentLinkQuick" class="btn btn-student-soft btn-sm">複製學生點餐連結</button>
+              <button type="button" id="btnCopyStudentLine" class="btn btn-student btn-sm">複製學生清單</button>
+              <button type="button" id="btnExportStudentCsv" class="btn btn-outline btn-sm">匯出 CSV</button>
+              <button type="button" id="btnClearStudentOrders" class="btn btn-danger-soft btn-sm">封存清空學生單</button>
+            </div>
+          </div>
+          <div id="studentOrdersPersonView"></div>
+          <div id="studentOrdersTallyView" class="hidden"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TEACHER ORDERS -->
+      <section id="panel-teacher-orders" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">老師總杯數</div>
+            <div class="stat-value num" style="color: var(--teacher);"><span id="tKpiCups">0</span> 杯</div>
+            <div class="stat-note">共 <span id="tKpiRows" class="num">0</span> 筆訂單</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">老師總金額</div>
+            <div class="stat-value num">$<span id="tKpiTotal">0</span></div>
+            <div class="stat-note">平均單杯 $<span id="tKpiAvg" class="num">0</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">老師收款進度</div>
+            <div class="stat-value num" style="color: var(--student);">$<span id="tKpiPaid">0</span></div>
+            <div class="stat-note">尚有 $<span id="tKpiUnpaid" class="num">0</span> 未付款</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">參與老師人數</div>
+            <div class="stat-value num"><span id="tKpiPeople">0</span> 位</div>
+            <div class="stat-note" id="tKpiStatus">老師區開放點餐中</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="segmented">
+                <button type="button" id="tViewPersonBtn" class="active">依老師明細</button>
+                <button type="button" id="tViewTallyBtn">老師品項彙總表</button>
+              </div>
+              <input type="search" id="tOrderSearch" class="input input-sm" placeholder="搜尋老師姓名或飲料…" style="width: 195px;" />
+              <label style="display:inline-flex; align-items:center; gap:5px; font-size:13px; cursor:pointer;">
+                <input type="checkbox" id="tUnpaidOnly" /> 只看未付款
+              </label>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="btnCopyTeacherLinkQuick" class="btn btn-teacher-soft btn-sm">複製老師點餐連結</button>
+              <button type="button" id="btnCopyTeacherLine" class="btn btn-primary btn-sm">複製老師清單</button>
+              <button type="button" id="btnExportTeacherCsv" class="btn btn-outline btn-sm">匯出 CSV</button>
+              <button type="button" id="btnClearTeacherOrders" class="btn btn-danger-soft btn-sm">封存清空老師單</button>
+            </div>
+          </div>
+          <div id="teacherOrdersPersonView"></div>
+          <div id="teacherOrdersTallyView" class="hidden"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: STUDENT FIXED MENU & RULES -->
+      <section id="panel-student-menu" class="hidden">
+        <div class="panel" style="border-color: rgba(42, 107, 79, 0.25);">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" style="color: var(--student);">學生點餐限制規則</h2>
+              <p class="panel-desc">學生端已固定使用藥丸按鈕選取 7～9 年級、1～18 班、1～38 號（免填姓名）；您可於此控制杯數上限與甜冰鎖定模式。</p>
+            </div>
+            <button type="button" id="btnSaveStudentRules" class="btn btn-student">儲存學生規則</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="ruleMaxCups">每位學生限點杯數（填 0 表示不限）</label>
+              <input type="number" id="ruleMaxCups" class="input num" min="0" value="1" />
+            </div>
+            <div class="form-field hidden">
+              <label for="ruleClassList">班級設定（已改由藥丸按鈕固定 7～9 年級 1～18 班）</label>
+              <input type="text" id="ruleClassList" class="input" />
+            </div>
+            <div class="form-field">
+              <label>甜度與冰塊控制模式</label>
+              <select id="ruleSugarIceMode" class="select">
+                <option value="locked">完全鎖定：直接使用下方各品項設定的固定甜度與冰塊（推薦）</option>
+                <option value="restricted">限縮自選：允許學生僅從下列指定的甜度與冰塊中挑選</option>
+              </select>
+            </div>
+            <div class="form-field" style="justify-content: center;">
+              <label>開放學生填寫備註欄</label>
+              <label style="display:inline-flex; align-items:center; gap:8px; margin-top:6px; font-weight:500; color:var(--ink-primary); cursor:pointer;">
+                <input type="checkbox" id="ruleAllowNote" /> 允許學生輸入客製備註（建議關閉以減少出錯）
+              </label>
+            </div>
+            <div class="form-field js-restricted-fields hidden">
+              <label for="ruleStudentSweetness">允許學生選擇的甜度（逗號分隔）</label>
+              <input type="text" id="ruleStudentSweetness" class="input" placeholder="微糖,無糖" />
+            </div>
+            <div class="form-field js-restricted-fields hidden">
+              <label for="ruleStudentIce">允許學生選擇的冰塊（逗號分隔）</label>
+              <input type="text" id="ruleStudentIce" class="input" placeholder="微冰,去冰" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">學生專屬固定品項清單</h2>
+              <p class="panel-desc">學生在 <code>student.html</code> <strong>只能看到並點選此表中的品項</strong>，無法購買其他飲料或加料。</p>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="btnPickFromTeacherMenu" class="btn btn-outline">從老師菜單帶入</button>
+              <button type="button" id="btnAddStudentOption" class="btn btn-student">+ 新增學生固定選項</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 72px;">排序</th>
+                  <th>固定品項名稱 / 說明</th>
+                  <th>容量</th>
+                  <th>價格</th>
+                  <th>固定甜度 / 冰塊</th>
+                  <th>供應</th>
+                  <th style="text-align: right;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="studentMenuTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: TEACHER MENU & TOPPINGS -->
+      <section id="panel-teacher-menu" class="hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">老師完整菜單管理</h2>
+              <p class="panel-desc">供老師於 <code>teacher.html</code> 自由客製點餐的完整菜單。</p>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="btnOpenBatchImport" class="btn btn-outline">批次貼上匯入</button>
+              <button type="button" id="btnAddTeacherDrink" class="btn btn-primary">+ 新增老師品項</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <select id="tMenuCatFilter" class="select input-sm" style="min-width: 140px;"></select>
+              <input type="search" id="tMenuSearch" class="input input-sm" placeholder="搜尋老師品項…" style="width: 210px;" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 72px;">排序</th>
+                  <th>品項名稱 / 簡介</th>
+                  <th>分類</th>
+                  <th>價格 (M / L)</th>
+                  <th>客製限制</th>
+                  <th>狀態</th>
+                  <th style="text-align: right;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="teacherMenuTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">老師加料區與甜冰選項</h2>
+              <p class="panel-desc">僅套用於老師點餐區（學生端無法使用加料區）。</p>
+            </div>
+            <button type="button" id="btnSaveTeacherOptions" class="btn btn-primary">儲存甜冰設定</button>
+          </div>
+
+          <div class="toolbar" style="background: var(--bg-subtle); padding: 12px; border-radius: 12px;">
+            <div class="toolbar-group" style="flex: 1;">
+              <input type="text" id="newToppingName" class="input input-sm" placeholder="配料名稱（例：寒天晶球）" style="flex: 1; min-width: 160px;" />
+              <input type="number" id="newToppingPrice" class="input input-sm num" min="0" value="10" style="width: 100px;" />
+              <button type="button" id="btnAddTopping" class="btn btn-primary btn-sm">+ 新增加料</button>
+            </div>
+          </div>
+          <div id="toppingsGrid" class="topping-grid" style="margin-bottom: 18px;"></div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="optTeacherSweetness">老師端甜度選項（逗號分隔）</label>
+              <input type="text" id="optTeacherSweetness" class="input" />
+            </div>
+            <div class="form-field">
+              <label for="optTeacherIce">老師端冰塊選項（逗號分隔）</label>
+              <input type="text" id="optTeacherIce" class="input" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SETTINGS & GAS -->
+      <section id="panel-settings" class="hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">專屬分享連結（老師與學生分開傳送）</h2>
+              <p class="panel-desc">將「學生專用連結」貼給班級群組，學生打開就只能選固定選項，不會進到老師菜單。</p>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="form-field">
+              <label style="color: var(--student);">學生專用點餐連結（固定選項）</label>
+              <div class="share-row">
+                <input type="text" id="shareStudentUrl" readonly />
+                <button type="button" class="btn btn-student btn-sm js-copy-input" data-target="shareStudentUrl">複製連結</button>
+                <a id="openStudentLink" href="student.html" target="_blank" class="btn btn-outline btn-sm">開啟 ↗</a>
+              </div>
+            </div>
+            <div class="form-field">
+              <label style="color: var(--teacher);">老師專用點餐連結（全品項客製）</label>
+              <div class="share-row">
+                <input type="text" id="shareTeacherUrl" readonly />
+                <button type="button" class="btn btn-primary btn-sm js-copy-input" data-target="shareTeacherUrl">複製連結</button>
+                <a id="openTeacherLink" href="teacher.html" target="_blank" class="btn btn-outline btn-sm">開啟 ↗</a>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>老師／學生分流首頁連結</label>
+              <div class="share-row">
+                <input type="text" id="sharePortalUrl" readonly />
+                <button type="button" class="btn btn-dark btn-sm js-copy-input" data-target="sharePortalUrl">複製連結</button>
+                <a id="openPortalLink" href="index.html" target="_blank" class="btn btn-outline btn-sm">開啟 ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">開團基本資訊與公告</h2>
+              <p class="panel-desc">分別設定老師與學生畫面上的公告文字、店家資訊與管理密碼。</p>
+            </div>
+            <button type="button" id="btnSaveGeneralSettings" class="btn btn-primary">儲存基本設定</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="setGroupTitle">揪團標題</label>
+              <input type="text" id="setGroupTitle" class="input" />
+            </div>
+            <div class="form-field">
+              <label for="setStoreName">飲料店家名稱</label>
+              <input type="text" id="setStoreName" class="input" />
+            </div>
+            <div class="form-field">
+              <label for="setStorePhone">店家電話</label>
+              <input type="text" id="setStorePhone" class="input" />
+            </div>
+            <div class="form-field">
+              <label for="setDeadline">收單時間</label>
+              <input type="text" id="setDeadline" class="input" />
+            </div>
+            <div class="form-field full">
+              <label for="setTeacherAnn">老師專區公告</label>
+              <textarea id="setTeacherAnn" class="textarea"></textarea>
+            </div>
+            <div class="form-field full">
+              <label for="setStudentAnn">學生專區公告（顯示於學生點餐頁頂端）</label>
+              <textarea id="setStudentAnn" class="textarea"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="setAdminPin">變更後台管理密碼 (PIN，留空不修改)</label>
+              <input type="text" id="setAdminPin" class="input" placeholder="留空表示維持原密碼" />
+            </div>
+            <div class="form-field" style="justify-content: flex-end;">
+              <button type="button" id="btnClearAllOrders" class="btn btn-danger-soft">一鍵封存並清空全部（老師＋學生）訂單</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Google Apps Script (GAS) 連線設定</h2>
+              <p class="panel-desc">貼上 <code>Code.gs</code> 部署後的 <code>.../exec</code> 網址，首次連線將自動建立 6 個分頁（含獨立的「老師訂單」與「學生訂單」）。</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="url" id="setGasUrlInput" class="input" style="flex: 1; min-width: 240px;" placeholder="https://script.google.com/macros/s/.../exec" />
+            <button type="button" id="btnTestAndSaveGas" class="btn btn-primary">測試並儲存連線</button>
+            <button type="button" id="btnUseDemoMode" class="btn btn-outline">切換本地預覽</button>
+          </div>
+          <div id="gasTestResult" style="font-size: 13px; margin-top: 8px;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Add/Edit Student Fixed Option -->
+  <div id="studentOptModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="studentOptModalTitle">新增學生固定選項</h3>
+        <button type="button" class="close-btn" id="closeStudentOptBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editSOptId" />
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="editSOptName">飲品名稱 *</label>
+            <input type="text" id="editSOptName" class="input" placeholder="例：古早味冬瓜茶" />
+          </div>
+          <div class="form-field">
+            <label for="editSOptSize">固定容量</label>
+            <select id="editSOptSize" class="select">
+              <option value="M">M 中杯</option>
+              <option value="L">L 大杯</option>
+              <option value="單一規格">單一規格</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="editSOptPrice">固定價格（填 0 表示免費 / 統一支付）</label>
+            <input type="number" id="editSOptPrice" class="input num" min="0" value="35" />
+          </div>
+          <div class="form-field">
+            <label for="editSOptSugar">固定甜度</label>
+            <input type="text" id="editSOptSugar" class="input" value="微糖" placeholder="例：微糖、無糖、固定甜度" />
+          </div>
+          <div class="form-field">
+            <label for="editSOptIce">固定冰塊</label>
+            <input type="text" id="editSOptIce" class="input" value="去冰" placeholder="例：去冰、微冰、溫" />
+          </div>
+          <div class="form-field full">
+            <label for="editSOptDesc">給學生的簡短說明（選填）</label>
+            <input type="text" id="editSOptDesc" class="input" placeholder="例：無咖啡因、清爽甘甜" />
+          </div>
+          <div class="form-field full">
+            <label style="display:inline-flex; align-items:center; gap:8px; font-weight:500; color:var(--ink-primary); cursor:pointer;">
+              <input type="checkbox" id="editSOptAvail" checked /> 開放學生點選（上架中）
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="cancelStudentOptBtn" class="btn btn-outline">取消</button>
+        <button type="button" id="saveStudentOptBtn" class="btn btn-student">儲存學生固定選項</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Pick from Teacher Menu into Student Menu -->
+  <div id="pickTeacherModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>從老師菜單快速帶入學生固定選項</h3>
+        <button type="button" class="close-btn" id="closePickTeacherBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="pickDefaultSugar">預設固定甜度</label>
+            <input type="text" id="pickDefaultSugar" class="input" value="微糖" />
+          </div>
+          <div class="form-field">
+            <label for="pickDefaultIce">預設固定冰塊</label>
+            <input type="text" id="pickDefaultIce" class="input" value="去冰" />
+          </div>
+        </div>
+        <div id="pickTeacherList" style="display:flex; flex-direction:column; gap:8px; max-height:320px; overflow-y:auto;"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="donePickTeacherBtn" class="btn btn-outline">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add/Edit Teacher Drink -->
+  <div id="teacherDrinkModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="tDrinkModalTitle">新增老師品項</h3>
+        <button type="button" class="close-btn" id="closeTDrinkBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editTDrinkId" />
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="editTDrinkName">飲料名稱 *</label>
+            <input type="text" id="editTDrinkName" class="input" />
+          </div>
+          <div class="form-field">
+            <label for="editTDrinkCat">分類 *</label>
+            <input type="text" id="editTDrinkCat" class="input" list="tCatDatalist" />
+            <datalist id="tCatDatalist"></datalist>
+          </div>
+          <div class="form-field">
+            <label for="editTDrinkM">M 中杯價格</label>
+            <input type="number" id="editTDrinkM" class="input num" min="0" />
+          </div>
+          <div class="form-field">
+            <label for="editTDrinkL">L 大杯價格</label>
+            <input type="number" id="editTDrinkL" class="input num" min="0" />
+          </div>
+          <div class="form-field">
+            <label for="editTDrinkTag">標籤</label>
+            <select id="editTDrinkTag" class="select">
+              <option value="">無標籤</option>
+              <option value="熱門">熱門</option>
+              <option value="推薦">推薦</option>
+              <option value="新品">新品</option>
+              <option value="季節限定">季節限定</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="editTDrinkTemp">冰熱限制</label>
+            <select id="editTDrinkTemp" class="select">
+              <option value="both">冰熱皆可</option>
+              <option value="ice_only">限冰飲</option>
+              <option value="hot_only">限熱飲</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="editTDrinkSugar">甜度限制</label>
+            <select id="editTDrinkSugar" class="select">
+              <option value="custom">可調整甜度</option>
+              <option value="fixed">固定甜度</option>
+            </select>
+          </div>
+          <div class="form-field" style="justify-content: center;">
+            <label style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; font-weight:500; color:var(--ink-primary); cursor:pointer;">
+              <input type="checkbox" id="editTDrinkAvail" checked /> 上架供應中
+            </label>
+          </div>
+          <div class="form-field full">
+            <label for="editTDrinkDesc">簡介</label>
+            <input type="text" id="editTDrinkDesc" class="input" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="cancelTDrinkBtn" class="btn btn-outline">取消</button>
+        <button type="button" id="saveTDrinkBtn" class="btn btn-primary">儲存品項</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Batch Import Teacher Menu -->
+  <div id="batchImportModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>批次貼上匯入老師菜單</h3>
+        <button type="button" class="close-btn" id="closeBatchBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:var(--ink-secondary);">每行一筆：<code>品項名稱, 分類, 中杯價, 大杯價, 簡介(選填)</code></p>
+        <textarea id="batchImportText" class="textarea" style="min-height:170px; font-family:monospace; font-size:13px;" placeholder="茉莉綠茶, 原茶系列, 30, 35, 清香回甘&#10;波霸鮮奶茶, 鮮奶拿鐵, 55, 65, 招牌人氣"></textarea>
+        <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">
+          <input type="checkbox" id="batchReplaceExisting" /> 取代目前全部老師菜單
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="cancelBatchBtn" class="btn btn-outline">取消</button>
+        <button type="button" id="confirmBatchBtn" class="btn btn-primary">開始匯入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Combined Shop Order Tally (Teacher + Student) -->
+  <div id="combinedModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet" style="max-width: 680px;">
+      <div class="modal-head">
+        <h3>合併叫飲料總表（老師＋學生）</h3>
+        <button type="button" class="close-btn" id="closeCombinedBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="combinedSummaryBanner" style="background:var(--bg-subtle); padding:12px 14px; border-radius:12px; font-size:14px; font-weight:600;"></div>
+        <pre id="combinedTextPreview" style="background:#fdfbf8; border:1px solid var(--border-soft); border-radius:12px; padding:14px; font-family:var(--font-sans); font-size:13px; white-space:pre-wrap; line-height:1.65; max-height:380px; overflow-y:auto;"></pre>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="closeCombinedFootBtn" class="btn btn-outline">關閉</button>
+        <button type="button" id="copyCombinedBtn" class="btn btn-dark">一鍵複製合併叫飲料清單</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    const DEFAULT_GAS_URL = '';
+
+    const STORAGE_KEYS = {
+      GAS_URL: 'drink_group_gas_url_v2',
+      DEMO_DB: 'drink_group_dual_demo_v2',
+      ADMIN_PIN: 'drink_group_admin_pin_session_v2',
+    };
+
+    const DEFAULT_DEMO_DATA = {
+      settings: {
+        groupTitle: '校園下午茶揪團訂飲料',
+        storeName: '茶韻手作茶飲',
+        storePhone: '02-2345-6789',
+        deadline: '今日 14:30 收單',
+        teacherAnnouncement: '老師您好！全菜單皆可自由客製甜度、冰塊與加料，送出後可於即時名單查看。',
+        studentAnnouncement: '同學請注意：請先填寫班級、座號與姓名，並從老師指定的固定品項中選擇喔！',
+        teacherIsOpen: true,
+        studentIsOpen: true,
+        sweetnessOptions: ['正常糖', '少糖', '半糖', '微糖', '二分糖', '一分糖', '無糖'],
+        iceOptions: ['正常冰', '少冰', '微冰', '去冰', '完全去冰', '常溫', '溫', '熱'],
+        studentMaxCups: 1,
+        studentAllowCustomSugarIce: false,
+        studentSweetnessOptions: ['微糖', '無糖'],
+        studentIceOptions: ['微冰', '去冰'],
+        studentAllowNote: false,
+        studentClassList: ['三年一班', '三年二班', '三年三班'],
+        adminPin: '1234',
+      },
+      teacherMenu: [
+        { id: 'd01', name: '高山四季春青茶', category: '原茶系列', priceM: 35, priceL: 40, description: '南投名間高山春茶，清香回甘不苦澀', tag: '推薦', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 1 },
+        { id: 'd02', name: '熟成錫蘭紅茶', category: '原茶系列', priceM: 35, priceL: 40, description: '斯里蘭卡莊園紅茶，尾韻帶淡雅果香', tag: '', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 2 },
+        { id: 'd03', name: '炭焙鐵觀音', category: '原茶系列', priceM: 40, priceL: 45, description: '中重焙火韻味醇厚，茶香濃郁持久', tag: '', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 3 },
+        { id: 'd04', name: '琥珀珍珠鮮奶茶', category: '鮮奶拿鐵', priceM: 60, priceL: 70, description: '小農鮮乳搭配手炒黑糖慢熬波霸珍珠', tag: '熱門', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 4 },
+        { id: 'd05', name: '焙茶拿鐵', category: '鮮奶拿鐵', priceM: 65, priceL: 75, description: '日本靜岡深焙茶粉融合香醇鮮奶', tag: '新品', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 5 },
+        { id: 'd06', name: '觀音拿鐵', category: '鮮奶拿鐵', priceM: 55, priceL: 65, description: '炭焙茶韻與絲滑鮮乳的經典平衡', tag: '', tempLimit: 'both', sugarLimit: 'custom', available: true, sortOrder: 6 },
+        { id: 'd07', name: '鮮榨柳橙綠茶', category: '水果特調', priceM: 60, priceL: 70, description: '每日現榨台灣柳丁汁，酸甜清爽解膩', tag: '熱門', tempLimit: 'ice_only', sugarLimit: 'custom', available: true, sortOrder: 7 },
+        { id: 'd08', name: '翡翠檸檬青', category: '水果特調', priceM: 55, priceL: 65, description: '屏東九如新鮮檸檬搭清香青茶', tag: '', tempLimit: 'ice_only', sugarLimit: 'custom', available: true, sortOrder: 8 },
+        { id: 'd09', name: '黑糖薑母鮮奶', category: '暖心特調', priceM: 65, priceL: null, description: '老薑慢熬黑糖漿，微辣暖胃（僅中杯熱飲）', tag: '', tempLimit: 'hot_only', sugarLimit: 'fixed', available: true, sortOrder: 9 },
+      ],
+      toppings: [
+        { id: 't01', name: '黑糖波霸珍珠', price: 10, available: true },
+        { id: 't02', name: '手工白玉珍珠', price: 10, available: true },
+        { id: 't03', name: 'Q彈椰果', price: 10, available: true },
+        { id: 't04', name: '嫩仙草凍', price: 10, available: true },
+        { id: 't05', name: '統一布丁', price: 15, available: true },
+        { id: 't06', name: '海鹽芝士奶蓋', price: 20, available: true },
+      ],
+      studentMenu: [
+        { id: 's01', name: '古早味冬瓜茶', size: 'M', price: 30, fixedSugar: '微糖', fixedIce: '去冰', description: '無咖啡因，清爽甘甜', available: true, sortOrder: 1 },
+        { id: 's02', name: '養樂多綠茶', size: 'M', price: 45, fixedSugar: '微糖', fixedIce: '去冰', description: '酸甜乳酸多多搭配清香綠茶', available: true, sortOrder: 2 },
+        { id: 's03', name: '熟成錫蘭紅茶', size: 'M', price: 35, fixedSugar: '半糖', fixedIce: '去冰', description: '經典原茶微甜不苦澀', available: true, sortOrder: 3 },
+        { id: 's04', name: '鮮奶茶', size: 'M', price: 50, fixedSugar: '微糖', fixedIce: '去冰', description: '香醇鮮奶調和紅茶', available: true, sortOrder: 4 },
+        { id: 's05', name: '蜂蜜檸檬', size: 'M', price: 45, fixedSugar: '微糖', fixedIce: '去冰', description: '無咖啡因，天然蜂蜜加新鮮檸檬', available: true, sortOrder: 5 },
+      ],
+      teacherOrders: [],
+      studentOrders: [],
+    };
+
+    const state = {
+      gasUrl: '',
+      pin: '',
+      data: null,
+      activeTab: 'student-orders',
+      sSubView: 'person',
+      sClassFilter: '全部',
+      sSearch: '',
+      sUnpaidOnly: false,
+      tSubView: 'person',
+      tSearch: '',
+      tUnpaidOnly: false,
+      tMenuCat: '全部',
+      tMenuSearch: '',
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      $('toastStack').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 3000);
+    }
+
+    async function copyToClipboard(text, msg) {
+      try { await navigator.clipboard.writeText(text); }
+      catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      showToast(msg, 'success');
+    }
+
+    function splitCsv(str) {
+      return String(str || '').split(/[,，、]/).map((s) => s.trim()).filter(Boolean);
+    }
+
+    function resolveGasUrl() {
+      const q = (new URLSearchParams(window.location.search).get('gas') || '').trim();
+      if (q) { localStorage.setItem(STORAGE_KEYS.GAS_URL, q); return q; }
+      return (localStorage.getItem(STORAGE_KEYS.GAS_URL) || '').trim() || DEFAULT_GAS_URL.trim();
+    }
+
+    function getDemoDb() {
+      const raw = localStorage.getItem(STORAGE_KEYS.DEMO_DB);
+      if (!raw) { localStorage.setItem(STORAGE_KEYS.DEMO_DB, JSON.stringify(DEFAULT_DEMO_DATA)); return JSON.parse(JSON.stringify(DEFAULT_DEMO_DATA)); }
+      try { return JSON.parse(raw); } catch { localStorage.setItem(STORAGE_KEYS.DEMO_DB, JSON.stringify(DEFAULT_DEMO_DATA)); return JSON.parse(JSON.stringify(DEFAULT_DEMO_DATA)); }
+    }
+
+    function saveDemoDb(db) { localStorage.setItem(STORAGE_KEYS.DEMO_DB, JSON.stringify(db)); }
+
+    function buildPageUrl(page) {
+      const url = new URL(page, window.location.href);
+      url.search = '';
+      if (state.gasUrl) url.searchParams.set('gas', state.gasUrl);
+      return url.toString();
+    }
+
+    // ============================================================
+    // API Layer
+    // ============================================================
+    async function gasGet(action, extra = {}) {
+      const sep = state.gasUrl.includes('?') ? '&' : '?';
+      const qs = new URLSearchParams({ action, ...extra, _t: String(Date.now()) }).toString();
+      const res = await fetch(`${state.gasUrl}${sep}${qs}`, { method: 'GET', redirect: 'follow' });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'GAS 讀取失敗');
+      return json;
+    }
+
+    async function gasPost(action, body = {}) {
+      const res = await fetch(state.gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify({ action, pin: state.pin, ...body }),
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'GAS 寫入失敗');
+      return json;
+    }
+
+    async function fetchAdminData() {
+      if (!state.gasUrl) {
+        const db = getDemoDb();
+        const actualPin = String(db.settings.adminPin || '1234');
+        if (actualPin && state.pin !== actualPin) throw new Error('管理密碼錯誤，預設密碼為 1234');
+        state.data = db;
+        return db;
+      }
+      const res = await gasGet('getAdminData', { pin: state.pin });
+      state.data = res.data;
+      return res.data;
+    }
+
+    async function persistSettings(patch) {
+      if (!state.gasUrl) {
+        const db = getDemoDb();
+        db.settings = { ...db.settings, ...patch };
+        saveDemoDb(db);
+        state.data = db;
+        return;
+      }
+      const res = await gasPost('saveSettings', { settings: patch });
+      state.data = res.data;
+    }
+
+    async function persistStudentMenu(list) {
+      if (!state.gasUrl) {
+        const db = getDemoDb();
+        db.studentMenu = list.map((x, i) => ({ ...x, sortOrder: i + 1 }));
+        saveDemoDb(db);
+        state.data = db;
+        return;
+      }
+      const res = await gasPost('saveStudentMenu', { studentMenu: list });
+      state.data = res.data;
+    }
+
+    async function persistTeacherMenu(list) {
+      if (!state.gasUrl) {
+        const db = getDemoDb();
+        db.teacherMenu = list.map((x, i) => ({ ...x, sortOrder: i + 1 }));
+        saveDemoDb(db);
+        state.data = db;
+        return;
+      }
+      const res = await gasPost('saveTeacherMenu', { menu: list });
+      state.data = res.data;
+    }
+
+    async function persistToppings(list) {
+      if (!state.gasUrl) {
+        const db = getDemoDb();
+        db.toppings = list;
+        saveDemoDb(db);
+        state.data = db;
+        return;
+      }
+      const res = await gasPost('saveToppings', { toppings: list });
+      state.data = res.data;
+    }
+
+    async function persistTogglePaid(role, orderId, paid) {
+      if (!state.gasUrl) {
+        const db = getDemoDb();
+        const key = role === 'student' ? 'studentOrders' : 'teacherOrders';
+        db[key] = (db[key] || []).map((o) => (o.id === orderId ? { ...o, paid } : o));
+        saveDemoDb(db);
+        state.data = db;
+        return;
+      }
+      const res = await gasPost('togglePaid', { role, orderIds: [orderId], paid });
+      state.data = res.data;
+    }
+
+    async function persistDeleteOrder(role, orderId) {
+      if (!state.gasUrl) {
+        const db = getDemoDb();
+        const key = role === 'student' ? 'studentOrders' : 'teacherOrders';
+        db[key] = (db[key] || []).filter((o) => o.id !== orderId);
+        saveDemoDb(db);
+        state.data = db;
+        return;
+      }
+      const res = await gasPost('deleteOrder', { role, orderId });
+      state.data = res.data;
+    }
+
+    async function persistClearOrders(role) {
+      if (!state.gasUrl) {
+        const db = getDemoDb();
+        if (role === 'all' || role === 'student') db.studentOrders = [];
+        if (role === 'all' || role === 'teacher') db.teacherOrders = [];
+        saveDemoDb(db);
+        state.data = db;
+        return [];
+      }
+      const res = await gasPost('clearOrders', { role, archive: true });
+      state.data = res.data;
+      return res.archiveNames || [];
+    }
+
+    // ============================================================
+    // Login
+    // ============================================================
+    async function attemptLogin(pinInput, gasInput) {
+      const btn = $('authLoginBtn');
+      btn.disabled = true;
+      btn.textContent = '驗證連線中…';
+      state.gasUrl = (gasInput || '').trim();
+      state.pin = (pinInput || '').trim();
+      if (state.gasUrl) localStorage.setItem(STORAGE_KEYS.GAS_URL, state.gasUrl);
+      else localStorage.removeItem(STORAGE_KEYS.GAS_URL);
+
+      try {
+        await fetchAdminData();
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_PIN, state.pin);
+        $('authGate').classList.add('hidden');
+        $('adminApp').classList.remove('hidden');
+        renderAll();
+      } catch (err) {
+        showToast(err.message || '登入失敗', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '進入管理後台';
+      }
+    }
+
+    // ============================================================
+    // Rendering
+    // ============================================================
+    function renderAll() {
+      if (!state.data) return;
+      renderHeader();
+      renderStudentOrdersTab();
+      renderTeacherOrdersTab();
+      renderStudentMenuTab();
+      renderTeacherMenuTab();
+      renderSettingsTab();
+    }
+
+    function renderHeader() {
+      const s = state.data.settings;
+      $('adminHeaderTitle').textContent = s.groupTitle || '團主管理後台';
+      $('adminStoreSub').textContent = s.storeName || '自訂店家';
+
+      const conn = $('adminConnBadge');
+      conn.textContent = state.gasUrl ? 'GAS 已連線' : '本地預覽模式';
+      conn.className = state.gasUrl ? 'badge badge-student' : 'badge badge-cat';
+
+      const tBtn = $('btnToggleTeacherOpen');
+      tBtn.className = s.teacherIsOpen ? 'btn btn-teacher-soft btn-sm' : 'btn btn-danger-soft btn-sm';
+      tBtn.textContent = s.teacherIsOpen ? '● 老師區開放中' : '■ 老師區已收單';
+
+      const sBtn = $('btnToggleStudentOpen');
+      sBtn.className = s.studentIsOpen ? 'btn btn-student-soft btn-sm' : 'btn btn-danger-soft btn-sm';
+      sBtn.textContent = s.studentIsOpen ? '● 學生區開放中' : '■ 學生區已收單';
+
+      const sCups = (state.data.studentOrders || []).reduce((sum, o) => sum + Number(o.qty || 1), 0);
+      const tCups = (state.data.teacherOrders || []).reduce((sum, o) => sum + Number(o.qty || 1), 0);
+      $('tabStudentOrdersCount').textContent = `${sCups} 杯`;
+      $('tabTeacherOrdersCount').textContent = `${tCups} 杯`;
+      $('tabStudentMenuCount').textContent = (state.data.studentMenu || []).length;
+      $('tabTeacherMenuCount').textContent = (state.data.teacherMenu || []).length;
+    }
+
+    function compareClassNames(a, b) {
+      const parse = (s) => {
+        const m = String(s || '').match(/(\d+)\D+(\d+)/);
+        return m ? [Number(m[1]), Number(m[2])] : [999, 999];
+      };
+      const pa = parse(a);
+      const pb = parse(b);
+      if (pa[0] !== pb[0]) return pa[0] - pb[0];
+      if (pa[1] !== pb[1]) return pa[1] - pb[1];
+      return String(a || '').localeCompare(String(b || ''), 'zh-Hant');
+    }
+
+    function formatStudentLabel(o) {
+      const base = `${o.className || ''}${o.seatNo ? ` ${o.seatNo}號` : ''}`.trim();
+      const extra = String(o.orderer || '').trim();
+      if (extra && extra !== base && extra !== `${o.className}${o.seatNo}號`) {
+        return `${base} ${extra}`.trim();
+      }
+      return base || extra;
+    }
+
+    function buildTally(orders) {
+      const map = new Map();
+      orders.forEach((o) => {
+        const key = [o.drinkName, o.size, o.sugar, o.ice, o.toppingsText || '', o.note || ''].join('||');
+        if (!map.has(key)) {
+          map.set(key, {
+            drinkName: o.drinkName, size: o.size, sugar: o.sugar, ice: o.ice,
+            toppingsText: o.toppingsText || '', note: o.note || '',
+            qty: 0, subtotal: 0, people: [],
+          });
+        }
+        const g = map.get(key);
+        g.qty += Number(o.qty || 1);
+        g.subtotal += Number(o.subtotal || 0);
+        const label = o.role === 'student' ? formatStudentLabel(o) : o.orderer;
+        g.people.push(`${label}${o.qty > 1 ? `×${o.qty}` : ''}`);
+      });
+      return Array.from(map.values()).sort((a, b) => a.drinkName.localeCompare(b.drinkName, 'zh-Hant'));
+    }
+
+    // ---------- TAB 1: STUDENT ORDERS ----------
+    function renderStudentOrdersTab() {
+      const orders = state.data.studentOrders || [];
+      const cups = orders.reduce((s, o) => s + Number(o.qty || 1), 0);
+      const total = orders.reduce((s, o) => s + Number(o.subtotal || 0), 0);
+      const paid = orders.filter((o) => o.paid).reduce((s, o) => s + Number(o.subtotal || 0), 0);
+      const people = new Set(orders.map((o) => `${o.className}|${o.seatNo}`)).size;
+
+      $('sKpiCups').textContent = cups;
+      $('sKpiRows').textContent = orders.length;
+      $('sKpiTotal').textContent = total;
+      $('sKpiPaid').textContent = paid;
+      $('sKpiUnpaid').textContent = total - paid;
+      $('sKpiPeople').textContent = people;
+      $('sKpiStatus').textContent = state.data.settings.studentIsOpen ? '學生區開放點餐中' : '學生區已收單';
+
+      const classSet = new Set();
+      orders.forEach((o) => { if (o.className) classSet.add(o.className); });
+      const classes = ['全部', ...Array.from(classSet).sort(compareClassNames)];
+      if (!classes.includes(state.sClassFilter)) state.sClassFilter = '全部';
+      $('sOrderClassFilter').innerHTML = classes.map((c) => `<option value="${escapeHtml(c)}" ${c === state.sClassFilter ? 'selected' : ''}>班級：${escapeHtml(c)}</option>`).join('');
+
+      const q = state.sSearch.trim().toLowerCase();
+      const filtered = orders.filter((o) => {
+        if (state.sClassFilter !== '全部' && o.className !== state.sClassFilter) return false;
+        if (state.sUnpaidOnly && o.paid) return false;
+        if (q && !`${o.className} ${o.seatNo} ${o.orderer} ${o.drinkName} ${o.note || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      // Sort by numeric grade -> class -> seatNo
+      const sorted = [...filtered].sort((a, b) => {
+        const c = compareClassNames(a.className, b.className);
+        if (c !== 0) return c;
+        return (parseInt(a.seatNo, 10) || 999) - (parseInt(b.seatNo, 10) || 999);
+      });
+
+      const personEl = $('studentOrdersPersonView');
+      if (sorted.length === 0) {
+        personEl.innerHTML = '<div class="empty-state">目前尚無符合條件的學生訂單。</div>';
+      } else {
+        personEl.innerHTML = `<div class="table-wrap"><table><thead><tr>
+          <th>班級</th><th>座號</th><th>固定飲品與規格</th><th>杯數</th><th>金額</th><th>繳費狀態</th><th style="text-align:right;">操作</th>
+        </tr></thead><tbody>` + sorted.map((o) => `<tr>
+          <td><span class="badge badge-student">${escapeHtml(o.className)}</span></td>
+          <td class="num" style="font-weight:700;">${o.seatNo ? escapeHtml(o.seatNo) + ' 號' : '-'}</td>
+          <td>
+            <div style="font-weight:700;">${escapeHtml(o.drinkName)}</div>
+            <div style="font-size:12px; color:var(--ink-secondary);">${escapeHtml([o.size, o.sugar, o.ice].filter(Boolean).join(' · '))}</div>
+            ${o.note ? `<div style="font-size:12px; color:var(--teacher);">備註：${escapeHtml(o.note)}</div>` : ''}
+          </td>
+          <td class="num" style="font-weight:700;">×${o.qty}</td>
+          <td class="num" style="font-weight:700;">$${o.subtotal}</td>
+          <td><button type="button" class="paid-toggle ${o.paid ? 'paid' : 'unpaid'} js-s-paid" data-oid="${escapeHtml(o.id)}" data-paid="${o.paid ? '1' : '0'}">${o.paid ? '✓ 已繳費' : '未繳費'}</button></td>
+          <td style="text-align:right;"><button type="button" class="btn btn-outline btn-sm js-s-del" data-oid="${escapeHtml(o.id)}" style="color:var(--danger);">刪除</button></td>
+        </tr>`).join('') + '</tbody></table></div>';
+
+        personEl.querySelectorAll('.js-s-paid').forEach((b) => b.addEventListener('click', async () => {
+          await persistTogglePaid('student', b.dataset.oid, b.dataset.paid !== '1');
+          renderAll();
+        }));
+        personEl.querySelectorAll('.js-s-del').forEach((b) => b.addEventListener('click', async () => {
+          if (!confirm('確定刪除此筆學生訂單？')) return;
+          await persistDeleteOrder('student', b.dataset.oid);
+          renderAll();
+          showToast('已刪除學生訂單');
+        }));
+      }
+
+      const tally = buildTally(filtered);
+      $('studentOrdersTallyView').innerHTML = tally.length === 0
+        ? '<div class="empty-state">目前沒有學生訂單可供彙總。</div>'
+        : `<div class="tally-grid">${tally.map((g) => `<div class="tally-card">
+            <div>
+              <div style="font-size:16px; font-weight:700;">${escapeHtml(g.drinkName)}</div>
+              <div style="font-size:13px; color:var(--ink-secondary); margin-top:3px;">${escapeHtml([g.size, g.sugar, g.ice].filter(Boolean).join(' · '))}</div>
+              <div style="font-size:12px; color:var(--ink-tertiary); margin-top:6px;">學生：${escapeHtml(g.people.join('、'))}</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="tally-count student num">×${g.qty}</div>
+              <div class="num" style="font-size:12px; color:var(--ink-secondary); margin-top:5px; font-weight:600;">$${g.subtotal}</div>
+            </div>
+          </div>`).join('')}</div>`;
+    }
+
+    // ---------- TAB 2: TEACHER ORDERS ----------
+    function renderTeacherOrdersTab() {
+      const orders = state.data.teacherOrders || [];
+      const cups = orders.reduce((s, o) => s + Number(o.qty || 1), 0);
+      const total = orders.reduce((s, o) => s + Number(o.subtotal || 0), 0);
+      const paid = orders.filter((o) => o.paid).reduce((s, o) => s + Number(o.subtotal || 0), 0);
+      const people = new Set(orders.map((o) => `${o.orderer}|${o.department || ''}`)).size;
+
+      $('tKpiCups').textContent = cups;
+      $('tKpiRows').textContent = orders.length;
+      $('tKpiTotal').textContent = total;
+      $('tKpiAvg').textContent = cups ? Math.round(total / cups) : 0;
+      $('tKpiPaid').textContent = paid;
+      $('tKpiUnpaid').textContent = total - paid;
+      $('tKpiPeople').textContent = people;
+      $('tKpiStatus').textContent = state.data.settings.teacherIsOpen ? '老師區開放點餐中' : '老師區已收單';
+
+      const q = state.tSearch.trim().toLowerCase();
+      const filtered = orders.filter((o) => {
+        if (state.tUnpaidOnly && o.paid) return false;
+        if (q && !`${o.orderer} ${o.department || ''} ${o.drinkName} ${o.toppingsText || ''} ${o.note || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const personEl = $('teacherOrdersPersonView');
+      if (filtered.length === 0) {
+        personEl.innerHTML = '<div class="empty-state">目前尚無符合條件的老師訂單。</div>';
+      } else {
+        personEl.innerHTML = `<div class="table-wrap"><table><thead><tr>
+          <th>老師姓名</th><th>飲料與客製規格</th><th>杯數</th><th>金額</th><th>付款狀態</th><th style="text-align:right;">操作</th>
+        </tr></thead><tbody>` + [...filtered].reverse().map((o) => {
+          const specs = [o.size, o.sugar, o.ice];
+          if (o.toppingsText) specs.push('加料：' + o.toppingsText);
+          return `<tr>
+            <td><div style="font-weight:700;">${escapeHtml(o.orderer)}</div>${o.department ? `<div style="font-size:12px; color:var(--ink-tertiary);">${escapeHtml(o.department)}</div>` : ''}</td>
+            <td>
+              <div style="font-weight:700;">${escapeHtml(o.drinkName)}</div>
+              <div style="font-size:12px; color:var(--ink-secondary);">${escapeHtml(specs.filter(Boolean).join(' · '))}</div>
+              ${o.note ? `<div style="font-size:12px; color:var(--teacher);">備註：${escapeHtml(o.note)}</div>` : ''}
+            </td>
+            <td class="num" style="font-weight:700;">×${o.qty}</td>
+            <td class="num" style="font-weight:700;">$${o.subtotal}</td>
+            <td><button type="button" class="paid-toggle ${o.paid ? 'paid' : 'unpaid'} js-t-paid" data-oid="${escapeHtml(o.id)}" data-paid="${o.paid ? '1' : '0'}">${o.paid ? '✓ 已付款' : '未付款'}</button></td>
+            <td style="text-align:right;"><button type="button" class="btn btn-outline btn-sm js-t-del" data-oid="${escapeHtml(o.id)}" style="color:var(--danger);">刪除</button></td>
+          </tr>`;
+        }).join('') + '</tbody></table></div>';
+
+        personEl.querySelectorAll('.js-t-paid').forEach((b) => b.addEventListener('click', async () => {
+          await persistTogglePaid('teacher', b.dataset.oid, b.dataset.paid !== '1');
+          renderAll();
+        }));
+        personEl.querySelectorAll('.js-t-del').forEach((b) => b.addEventListener('click', async () => {
+          if (!confirm('確定刪除此筆老師訂單？')) return;
+          await persistDeleteOrder('teacher', b.dataset.oid);
+          renderAll();
+          showToast('已刪除老師訂單');
+        }));
+      }
+
+      const tally = buildTally(filtered);
+      $('teacherOrdersTallyView').innerHTML = tally.length === 0
+        ? '<div class="empty-state">目前沒有老師訂單可供彙總。</div>'
+        : `<div class="tally-grid">${tally.map((g) => {
+            const specs = [g.size, g.sugar, g.ice];
+            if (g.toppingsText) specs.push('加料：' + g.toppingsText);
+            return `<div class="tally-card">
+              <div>
+                <div style="font-size:16px; font-weight:700;">${escapeHtml(g.drinkName)}</div>
+                <div style="font-size:13px; color:var(--ink-secondary); margin-top:3px;">${escapeHtml(specs.filter(Boolean).join(' · '))}</div>
+                ${g.note ? `<div style="font-size:12px; color:var(--teacher);">備註：${escapeHtml(g.note)}</div>` : ''}
+                <div style="font-size:12px; color:var(--ink-tertiary); margin-top:6px;">老師：${escapeHtml(g.people.join('、'))}</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="tally-count num">×${g.qty}</div>
+                <div class="num" style="font-size:12px; color:var(--ink-secondary); margin-top:5px; font-weight:600;">$${g.subtotal}</div>
+              </div>
+            </div>`;
+          }).join('')}</div>`;
+    }
+
+    // ---------- TAB 3: STUDENT FIXED MENU ----------
+    function toggleRestrictedFields() {
+      const show = $('ruleSugarIceMode').value === 'restricted';
+      document.querySelectorAll('.js-restricted-fields').forEach((el) => el.classList.toggle('hidden', !show));
+    }
+
+    function renderStudentMenuTab() {
+      const s = state.data.settings;
+      $('ruleMaxCups').value = s.studentMaxCups ?? 1;
+      $('ruleClassList').value = (s.studentClassList || []).join(',');
+      $('ruleSugarIceMode').value = s.studentAllowCustomSugarIce ? 'restricted' : 'locked';
+      $('ruleAllowNote').checked = Boolean(s.studentAllowNote);
+      $('ruleStudentSweetness').value = (s.studentSweetnessOptions || []).join(',');
+      $('ruleStudentIce').value = (s.studentIceOptions || []).join(',');
+      toggleRestrictedFields();
+
+      const list = state.data.studentMenu || [];
+      const tbody = $('studentMenuTableBody');
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">尚未設定任何學生固定選項，請點擊右上角「+ 新增學生固定選項」或「從老師菜單帶入」。</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map((o, idx) => `<tr>
+        <td>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="btn btn-outline btn-sm js-sm-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="btn btn-outline btn-sm js-sm-down" data-idx="${idx}" ${idx === list.length - 1 ? 'disabled' : ''}>↓</button>
+          </div>
+        </td>
+        <td>
+          <div style="font-weight:700;">${escapeHtml(o.name)}</div>
+          ${o.description ? `<div style="font-size:12px; color:var(--ink-secondary);">${escapeHtml(o.description)}</div>` : ''}
+        </td>
+        <td><span class="badge badge-cat">${escapeHtml(o.size)}</span></td>
+        <td class="num" style="font-weight:700;">${Number(o.price) === 0 ? '免費' : `$${Number(o.price)}`}</td>
+        <td><span class="badge badge-student">${escapeHtml(o.fixedSugar)}</span> <span class="badge badge-cat">${escapeHtml(o.fixedIce)}</span></td>
+        <td><button type="button" class="switch-btn ${o.available !== false ? 'on' : ''} js-sm-avail" data-sid="${escapeHtml(o.id)}"></button></td>
+        <td style="text-align:right; white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm js-sm-edit" data-sid="${escapeHtml(o.id)}">編輯</button>
+          <button type="button" class="btn btn-outline btn-sm js-sm-del" data-sid="${escapeHtml(o.id)}" style="color:var(--danger); margin-left:4px;">刪除</button>
+        </td>
+      </tr>`).join('');
+
+      tbody.querySelectorAll('.js-sm-up').forEach((b) => b.addEventListener('click', async () => {
+        const i = Number(b.dataset.idx);
+        const next = [...state.data.studentMenu];
+        [next[i - 1], next[i]] = [next[i], next[i - 1]];
+        await persistStudentMenu(next); renderAll();
+      }));
+      tbody.querySelectorAll('.js-sm-down').forEach((b) => b.addEventListener('click', async () => {
+        const i = Number(b.dataset.idx);
+        const next = [...state.data.studentMenu];
+        [next[i], next[i + 1]] = [next[i + 1], next[i]];
+        await persistStudentMenu(next); renderAll();
+      }));
+      tbody.querySelectorAll('.js-sm-avail').forEach((b) => b.addEventListener('click', async () => {
+        const next = state.data.studentMenu.map((x) => (x.id === b.dataset.sid ? { ...x, available: x.available === false } : x));
+        await persistStudentMenu(next); renderAll(); showToast('已更新學生選項狀態', 'success');
+      }));
+      tbody.querySelectorAll('.js-sm-edit').forEach((b) => b.addEventListener('click', () => {
+        const item = state.data.studentMenu.find((x) => x.id === b.dataset.sid);
+        if (item) openStudentOptModal(item);
+      }));
+      tbody.querySelectorAll('.js-sm-del').forEach((b) => b.addEventListener('click', async () => {
+        const item = state.data.studentMenu.find((x) => x.id === b.dataset.sid);
+        if (!item || !confirm(`確定從學生固定選項移除「${item.name}」？`)) return;
+        await persistStudentMenu(state.data.studentMenu.filter((x) => x.id !== item.id));
+        renderAll(); showToast(`已移除「${item.name}」`);
+      }));
+    }
+
+    function openStudentOptModal(item = null) {
+      $('studentOptModalTitle').textContent = item ? `編輯學生固定選項：${item.name}` : '新增學生固定選項';
+      $('editSOptId').value = item ? item.id : '';
+      $('editSOptName').value = item ? item.name : '';
+      $('editSOptSize').value = item ? item.size : 'M';
+      $('editSOptPrice').value = item ? item.price : 35;
+      $('editSOptSugar').value = item ? item.fixedSugar : '微糖';
+      $('editSOptIce').value = item ? item.fixedIce : '去冰';
+      $('editSOptDesc').value = item ? (item.description || '') : '';
+      $('editSOptAvail').checked = item ? item.available !== false : true;
+      $('studentOptModal').classList.add('open');
+      $('editSOptName').focus();
+    }
+
+    function openPickTeacherModal() {
+      const list = state.data.teacherMenu || [];
+      $('pickTeacherList').innerHTML = list.length === 0
+        ? '<div class="empty-state">老師菜單目前是空的</div>'
+        : list.map((d) => `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border:1px solid var(--border-soft); border-radius:10px; background:#fdfbf8;">
+            <div>
+              <div style="font-weight:700;">${escapeHtml(d.name)} <span class="badge badge-cat">${escapeHtml(d.category)}</span></div>
+              <div style="font-size:12px; color:var(--ink-secondary);">${escapeHtml(d.description || '')}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              ${d.priceM !== null && d.priceM !== '' ? `<button type="button" class="btn btn-student-soft btn-sm js-pick-item" data-did="${escapeHtml(d.id)}" data-size="M" data-price="${d.priceM}">帶入 M $${d.priceM}</button>` : ''}
+              ${d.priceL !== null && d.priceL !== '' ? `<button type="button" class="btn btn-student-soft btn-sm js-pick-item" data-did="${escapeHtml(d.id)}" data-size="L" data-price="${d.priceL}">帶入 L $${d.priceL}</button>` : ''}
+            </div>
+          </div>`).join('');
+
+      $('pickTeacherList').querySelectorAll('.js-pick-item').forEach((b) => b.addEventListener('click', async () => {
+        const d = list.find((x) => x.id === b.dataset.did);
+        if (!d) return;
+        const next = [...(state.data.studentMenu || []), {
+          id: `s_${Date.now()}_${Math.floor(Math.random() * 100)}`,
+          name: d.name,
+          size: b.dataset.size,
+          price: Number(b.dataset.price),
+          fixedSugar: $('pickDefaultSugar').value.trim() || '微糖',
+          fixedIce: $('pickDefaultIce').value.trim() || '去冰',
+          description: d.description || '',
+          available: true,
+        }];
+        await persistStudentMenu(next);
+        renderAll();
+        showToast(`已將「${d.name} (${b.dataset.size})」加入學生固定選項`, 'success');
+      }));
+
+      $('pickTeacherModal').classList.add('open');
+    }
+
+    // ---------- TAB 4: TEACHER MENU & TOPPINGS ----------
+    function renderTeacherMenuTab() {
+      const menu = state.data.teacherMenu || [];
+      const cats = ['全部'];
+      menu.forEach((d) => { if (d.category && !cats.includes(d.category)) cats.push(d.category); });
+      if (!cats.includes(state.tMenuCat)) state.tMenuCat = '全部';
+      $('tMenuCatFilter').innerHTML = cats.map((c) => `<option value="${escapeHtml(c)}" ${c === state.tMenuCat ? 'selected' : ''}>分類：${escapeHtml(c)}</option>`).join('');
+      $('tCatDatalist').innerHTML = cats.filter((c) => c !== '全部').map((c) => `<option value="${escapeHtml(c)}"></option>`).join('');
+
+      const q = state.tMenuSearch.trim().toLowerCase();
+      const filtered = menu.filter((d) => {
+        if (state.tMenuCat !== '全部' && d.category !== state.tMenuCat) return false;
+        if (q && !`${d.name} ${d.description || ''} ${d.category || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const tbody = $('teacherMenuTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">找不到老師菜單品項。</td></tr>';
+      } else {
+        tbody.innerHTML = filtered.map((d) => {
+          const idx = menu.findIndex((m) => m.id === d.id);
+          const prices = [];
+          if (d.priceM !== null && d.priceM !== '') prices.push(`M $${d.priceM}`);
+          if (d.priceL !== null && d.priceL !== '') prices.push(`L $${d.priceL}`);
+          const limits = [];
+          if (d.tempLimit === 'ice_only') limits.push('限冰飲');
+          if (d.tempLimit === 'hot_only') limits.push('限熱飲');
+          if (d.sugarLimit === 'fixed') limits.push('固定甜度');
+
+          return `<tr>
+            <td>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="btn btn-outline btn-sm js-tm-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" class="btn btn-outline btn-sm js-tm-down" data-idx="${idx}" ${idx === menu.length - 1 ? 'disabled' : ''}>↓</button>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight:700;">${escapeHtml(d.name)} ${d.tag ? `<span class="badge badge-teacher">${escapeHtml(d.tag)}</span>` : ''}</div>
+              ${d.description ? `<div style="font-size:12px; color:var(--ink-secondary);">${escapeHtml(d.description)}</div>` : ''}
+            </td>
+            <td><span class="badge badge-cat">${escapeHtml(d.category)}</span></td>
+            <td class="num" style="font-weight:700;">${prices.join(' / ') || '-'}</td>
+            <td style="font-size:12px; color:var(--ink-secondary);">${limits.length ? limits.join('、') : '標準客製'}</td>
+            <td><button type="button" class="switch-btn ${d.available ? 'on' : ''} js-tm-avail" data-did="${escapeHtml(d.id)}"></button></td>
+            <td style="text-align:right; white-space:nowrap;">
+              <button type="button" class="btn btn-outline btn-sm js-tm-edit" data-did="${escapeHtml(d.id)}">編輯</button>
+              <button type="button" class="btn btn-outline btn-sm js-tm-del" data-did="${escapeHtml(d.id)}" style="color:var(--danger); margin-left:4px;">刪除</button>
+            </td>
+          </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('.js-tm-up').forEach((b) => b.addEventListener('click', async () => {
+          const i = Number(b.dataset.idx); const next = [...state.data.teacherMenu];
+          [next[i - 1], next[i]] = [next[i], next[i - 1]]; await persistTeacherMenu(next); renderAll();
+        }));
+        tbody.querySelectorAll('.js-tm-down').forEach((b) => b.addEventListener('click', async () => {
+          const i = Number(b.dataset.idx); const next = [...state.data.teacherMenu];
+          [next[i], next[i + 1]] = [next[i + 1], next[i]]; await persistTeacherMenu(next); renderAll();
+        }));
+        tbody.querySelectorAll('.js-tm-avail').forEach((b) => b.addEventListener('click', async () => {
+          const next = state.data.teacherMenu.map((m) => (m.id === b.dataset.did ? { ...m, available: !m.available } : m));
+          await persistTeacherMenu(next); renderAll(); showToast('已更新老師品項狀態', 'success');
+        }));
+        tbody.querySelectorAll('.js-tm-edit').forEach((b) => b.addEventListener('click', () => {
+          const d = state.data.teacherMenu.find((m) => m.id === b.dataset.did);
+          if (d) openTeacherDrinkModal(d);
+        }));
+        tbody.querySelectorAll('.js-tm-del').forEach((b) => b.addEventListener('click', async () => {
+          const d = state.data.teacherMenu.find((m) => m.id === b.dataset.did);
+          if (!d || !confirm(`確定刪除老師品項「${d.name}」？`)) return;
+          await persistTeacherMenu(state.data.teacherMenu.filter((m) => m.id !== d.id)); renderAll(); showToast(`已刪除「${d.name}」`);
+        }));
+      }
+
+      // Toppings & Options
+      const tops = state.data.toppings || [];
+      $('toppingsGrid').innerHTML = tops.length === 0
+        ? '<div class="empty-state" style="grid-column:1/-1;">尚無加料選項</div>'
+        : tops.map((t) => `<div class="topping-card">
+            <div><div style="font-weight:700;">${escapeHtml(t.name)}</div><div class="num" style="font-size:13px; color:var(--teacher); font-weight:600;">+$${Number(t.price)}</div></div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="switch-btn ${t.available !== false ? 'on' : ''} js-top-avail" data-tid="${escapeHtml(t.id)}"></button>
+              <button type="button" class="btn btn-outline btn-sm js-top-del" data-tid="${escapeHtml(t.id)}" style="color:var(--danger);">刪除</button>
+            </div>
+          </div>`).join('');
+
+      $('toppingsGrid').querySelectorAll('.js-top-avail').forEach((b) => b.addEventListener('click', async () => {
+        await persistToppings(state.data.toppings.map((t) => (t.id === b.dataset.tid ? { ...t, available: t.available === false } : t)));
+        renderAll();
+      }));
+      $('toppingsGrid').querySelectorAll('.js-top-del').forEach((b) => b.addEventListener('click', async () => {
+        await persistToppings(state.data.toppings.filter((t) => t.id !== b.dataset.tid));
+        renderAll(); showToast('已刪除加料');
+      }));
+
+      $('optTeacherSweetness').value = (state.data.settings.sweetnessOptions || []).join(',');
+      $('optTeacherIce').value = (state.data.settings.iceOptions || []).join(',');
+    }
+
+    function openTeacherDrinkModal(d = null) {
+      $('tDrinkModalTitle').textContent = d ? `編輯老師品項：${d.name}` : '新增老師品項';
+      $('editTDrinkId').value = d ? d.id : '';
+      $('editTDrinkName').value = d ? d.name : '';
+      $('editTDrinkCat').value = d ? d.category : '';
+      $('editTDrinkM').value = d && d.priceM !== null ? d.priceM : '';
+      $('editTDrinkL').value = d && d.priceL !== null ? d.priceL : '';
+      $('editTDrinkTag').value = d ? (d.tag || '') : '';
+      $('editTDrinkTemp').value = d ? (d.tempLimit || 'both') : 'both';
+      $('editTDrinkSugar').value = d ? (d.sugarLimit || 'custom') : 'custom';
+      $('editTDrinkAvail').checked = d ? d.available !== false : true;
+      $('editTDrinkDesc').value = d ? (d.description || '') : '';
+      $('teacherDrinkModal').classList.add('open');
+      $('editTDrinkName').focus();
+    }
+
+    // ---------- TAB 5: SETTINGS ----------
+    function renderSettingsTab() {
+      const s = state.data.settings;
+      $('setGroupTitle').value = s.groupTitle || '';
+      $('setStoreName').value = s.storeName || '';
+      $('setStorePhone').value = s.storePhone || '';
+      $('setDeadline').value = s.deadline || '';
+      $('setTeacherAnn').value = s.teacherAnnouncement || '';
+      $('setStudentAnn').value = s.studentAnnouncement || '';
+      $('setAdminPin').value = '';
+      $('setGasUrlInput').value = state.gasUrl;
+
+      const sUrl = buildPageUrl('student.html');
+      const tUrl = buildPageUrl('teacher.html');
+      const pUrl = buildPageUrl('index.html');
+      $('shareStudentUrl').value = sUrl; $('openStudentLink').href = sUrl;
+      $('shareTeacherUrl').value = tUrl; $('openTeacherLink').href = tUrl;
+      $('sharePortalUrl').value = pUrl; $('openPortalLink').href = pUrl;
+    }
+
+    // ============================================================
+    // Export & LINE Summary Generators
+    // ============================================================
+    function formatLineText(title, orders, roleLabel) {
+      const s = state.data.settings;
+      const tally = buildTally(orders);
+      const cups = orders.reduce((sum, o) => sum + Number(o.qty || 1), 0);
+      const amt = orders.reduce((sum, o) => sum + Number(o.subtotal || 0), 0);
+
+      const lines = [
+        `【${s.groupTitle || '揪團訂飲料'} — ${title}】`,
+        `店家：${s.storeName || ''}${s.storePhone ? ` (${s.storePhone})` : ''}`,
+        `總計：${cups} 杯 / 共 $${amt}`,
+        '',
+        '--- 品項彙總 ---',
+      ];
+      tally.forEach((g, i) => {
+        const specs = [g.size, g.sugar, g.ice];
+        if (g.toppingsText) specs.push('加' + g.toppingsText);
+        if (g.note) specs.push('註:' + g.note);
+        lines.push(`${i + 1}. ${g.drinkName} (${specs.filter(Boolean).join('/')}) ×${g.qty}`);
+      });
+
+      if (roleLabel) {
+        lines.push('', `--- ${roleLabel}名單 ---`);
+        orders.forEach((o) => {
+          const who = o.role === 'student' ? formatStudentLabel(o) : `${o.orderer}${o.department ? `(${o.department})` : ''}`;
+          lines.push(`• ${who}：${o.drinkName} ×${o.qty} ($${o.subtotal}) ${o.paid ? '[已付]' : '[未付]'}`);
+        });
+      }
+      return lines.join('\n');
+    }
+
+    function exportCsv(filename, headers, rows) {
+      if (rows.length === 0) { showToast('目前沒有訂單可匯出', 'error'); return; }
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csv = [headers.map(esc).join(',')].concat(rows.map((r) => r.map(esc).join(','))).join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${filename}_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 CSV 檔案', 'success');
+    }
+
+    // ============================================================
+    // Events
+    // ============================================================
+    function bindEvents() {
+      $('authLoginBtn').addEventListener('click', () => attemptLogin($('authPinInput').value, $('authGasInput').value));
+      $('authPinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptLogin($('authPinInput').value, $('authGasInput').value); });
+      $('btnLogout').addEventListener('click', () => {
+        sessionStorage.removeItem(STORAGE_KEYS.ADMIN_PIN);
+        $('adminApp').classList.add('hidden'); $('authGate').classList.remove('hidden'); $('authPinInput').value = '';
+      });
+
+      // Header toggles
+      $('btnToggleTeacherOpen').addEventListener('click', async () => {
+        const next = !state.data.settings.teacherIsOpen;
+        await persistSettings({ teacherIsOpen: next });
+        renderAll();
+        showToast(next ? '老師點餐區已開放' : '老師點餐區已收單', 'success');
+      });
+      $('btnToggleStudentOpen').addEventListener('click', async () => {
+        const next = !state.data.settings.studentIsOpen;
+        await persistSettings({ studentIsOpen: next });
+        renderAll();
+        showToast(next ? '學生點餐區已開放' : '學生點餐區已收單', 'success');
+      });
+      $('btnRefreshAdmin').addEventListener('click', async () => {
+        await fetchAdminData(); renderAll(); showToast('已同步最新資料');
+      });
+
+      // Combined Modal
+      $('btnOpenCombinedModal').addEventListener('click', () => {
+        const tOrders = state.data.teacherOrders || [];
+        const sOrders = state.data.studentOrders || [];
+        const all = [...tOrders, ...sOrders];
+        const tCups = tOrders.reduce((s, o) => s + Number(o.qty || 1), 0);
+        const sCups = sOrders.reduce((s, o) => s + Number(o.qty || 1), 0);
+        const tAmt = tOrders.reduce((s, o) => s + Number(o.subtotal || 0), 0);
+        const sAmt = sOrders.reduce((s, o) => s + Number(o.subtotal || 0), 0);
+
+        $('combinedSummaryBanner').textContent = `總計 ${tCups + sCups} 杯 / $${tAmt + sAmt}（老師 ${tCups} 杯 $${tAmt} ＋ 學生 ${sCups} 杯 $${sAmt}）`;
+        $('combinedTextPreview').textContent = all.length ? formatLineText('老師＋學生合併叫飲料總表', all, null) : '目前老師與學生都還沒有訂單紀錄。';
+        $('combinedModal').classList.add('open');
+      });
+      $('closeCombinedBtn').addEventListener('click', () => $('combinedModal').classList.remove('open'));
+      $('closeCombinedFootBtn').addEventListener('click', () => $('combinedModal').classList.remove('open'));
+      $('copyCombinedBtn').addEventListener('click', () => copyToClipboard($('combinedTextPreview').textContent, '已複製合併叫飲料清單！'));
+
+      // Tabs
+      document.querySelectorAll('.nav-tab').forEach((btn) => btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll('.nav-tab').forEach((b) => b.classList.toggle('active', b === btn));
+        ['student-orders', 'teacher-orders', 'student-menu', 'teacher-menu', 'settings'].forEach((n) => {
+          $(`panel-${n}`).classList.toggle('hidden', n !== state.activeTab);
+        });
+      }));
+
+      // Student Orders controls
+      $('sViewPersonBtn').addEventListener('click', () => {
+        $('sViewPersonBtn').classList.add('active'); $('sViewTallyBtn').classList.remove('active');
+        $('studentOrdersPersonView').classList.remove('hidden'); $('studentOrdersTallyView').classList.add('hidden');
+      });
+      $('sViewTallyBtn').addEventListener('click', () => {
+        $('sViewTallyBtn').classList.add('active'); $('sViewPersonBtn').classList.remove('active');
+        $('studentOrdersTallyView').classList.remove('hidden'); $('studentOrdersPersonView').classList.add('hidden');
+      });
+      $('sOrderClassFilter').addEventListener('change', (e) => { state.sClassFilter = e.target.value; renderStudentOrdersTab(); });
+      $('sOrderSearch').addEventListener('input', (e) => { state.sSearch = e.target.value; renderStudentOrdersTab(); });
+      $('sUnpaidOnly').addEventListener('change', (e) => { state.sUnpaidOnly = e.target.checked; renderStudentOrdersTab(); });
+      $('btnCopyStudentLinkQuick').addEventListener('click', () => copyToClipboard(buildPageUrl('student.html'), '已複製學生專用點餐連結！'));
+      $('btnCopyStudentLine').addEventListener('click', () => {
+        const orders = state.data.studentOrders || [];
+        if (!orders.length) { showToast('目前沒有學生訂單', 'error'); return; }
+        copyToClipboard(formatLineText('學生訂單', orders, '學生'), '已複製學生點餐清單！');
+      });
+      $('btnExportStudentCsv').addEventListener('click', () => {
+        const orders = [...(state.data.studentOrders || [])].sort((a, b) => {
+          const c = compareClassNames(a.className, b.className);
+          if (c !== 0) return c;
+          return (parseInt(a.seatNo, 10) || 999) - (parseInt(b.seatNo, 10) || 999);
+        });
+        exportCsv('學生飲料訂單', ['時間', '班級', '座號', '飲品', '容量', '甜度', '冰塊', '數量', '單價', '小計', '備註', '繳費'],
+          orders.map((o) => [o.timestamp, o.className, o.seatNo, o.drinkName, o.size, o.sugar, o.ice, o.qty, o.unitPrice, o.subtotal, o.note, o.paid ? '已繳費' : '未繳費']));
+      });
+      $('btnClearStudentOrders').addEventListener('click', async () => {
+        if (!confirm('確定要封存並清空「學生訂單」嗎？（老師訂單不受影響）')) return;
+        const archives = await persistClearOrders('student');
+        renderAll();
+        showToast(archives.length ? `已封存至 ${archives.join('、')} 並清空學生訂單` : '已清空學生訂單', 'success');
+      });
+
+      // Teacher Orders controls
+      $('tViewPersonBtn').addEventListener('click', () => {
+        $('tViewPersonBtn').classList.add('active'); $('tViewTallyBtn').classList.remove('active');
+        $('teacherOrdersPersonView').classList.remove('hidden'); $('teacherOrdersTallyView').classList.add('hidden');
+      });
+      $('tViewTallyBtn').addEventListener('click', () => {
+        $('tViewTallyBtn').classList.add('active'); $('tViewPersonBtn').classList.remove('active');
+        $('teacherOrdersTallyView').classList.remove('hidden'); $('teacherOrdersPersonView').classList.add('hidden');
+      });
+      $('tOrderSearch').addEventListener('input', (e) => { state.tSearch = e.target.value; renderTeacherOrdersTab(); });
+      $('tUnpaidOnly').addEventListener('change', (e) => { state.tUnpaidOnly = e.target.checked; renderTeacherOrdersTab(); });
+      $('btnCopyTeacherLinkQuick').addEventListener('click', () => copyToClipboard(buildPageUrl('teacher.html'), '已複製老師專用點餐連結！'));
+      $('btnCopyTeacherLine').addEventListener('click', () => {
+        const orders = state.data.teacherOrders || [];
+        if (!orders.length) { showToast('目前沒有老師訂單', 'error'); return; }
+        copyToClipboard(formatLineText('老師訂單', orders, '老師'), '已複製老師點餐清單！');
+      });
+      $('btnExportTeacherCsv').addEventListener('click', () => {
+        const orders = state.data.teacherOrders || [];
+        exportCsv('老師飲料訂單', ['時間', '老師姓名', '處室', '飲品', '容量', '甜度', '冰塊', '加料', '備註', '數量', '單價', '小計', '付款'],
+          orders.map((o) => [o.timestamp, o.orderer, o.department, o.drinkName, o.size, o.sugar, o.ice, o.toppingsText, o.note, o.qty, o.unitPrice, o.subtotal, o.paid ? '已付款' : '未付款']));
+      });
+      $('btnClearTeacherOrders').addEventListener('click', async () => {
+        if (!confirm('確定要封存並清空「老師訂單」嗎？（學生訂單不受影響）')) return;
+        const archives = await persistClearOrders('teacher');
+        renderAll();
+        showToast(archives.length ? `已封存至 ${archives.join('、')} 並清空老師訂單` : '已清空老師訂單', 'success');
+      });
+
+      // Student Rules & Menu
+      $('ruleSugarIceMode').addEventListener('change', toggleRestrictedFields);
+      $('btnSaveStudentRules').addEventListener('click', async () => {
+        const patch = {
+          studentMaxCups: Math.max(0, Number($('ruleMaxCups').value || 0)),
+          studentClassList: splitCsv($('ruleClassList').value),
+          studentAllowCustomSugarIce: $('ruleSugarIceMode').value === 'restricted',
+          studentSweetnessOptions: splitCsv($('ruleStudentSweetness').value),
+          studentIceOptions: splitCsv($('ruleStudentIce').value),
+          studentAllowNote: $('ruleAllowNote').checked,
+        };
+        await persistSettings(patch);
+        renderAll();
+        showToast('已儲存學生點餐限制規則！', 'success');
+      });
+
+      $('btnAddStudentOption').addEventListener('click', () => openStudentOptModal(null));
+      $('closeStudentOptBtn').addEventListener('click', () => $('studentOptModal').classList.remove('open'));
+      $('cancelStudentOptBtn').addEventListener('click', () => $('studentOptModal').classList.remove('open'));
+      $('saveStudentOptBtn').addEventListener('click', async () => {
+        const id = $('editSOptId').value.trim();
+        const name = $('editSOptName').value.trim();
+        if (!name) { showToast('請輸入飲品名稱', 'error'); return; }
+        const item = {
+          id: id || `s_${Date.now()}`,
+          name,
+          size: $('editSOptSize').value,
+          price: Math.max(0, Number($('editSOptPrice').value || 0)),
+          fixedSugar: $('editSOptSugar').value.trim() || '微糖',
+          fixedIce: $('editSOptIce').value.trim() || '去冰',
+          description: $('editSOptDesc').value.trim(),
+          available: $('editSOptAvail').checked,
+        };
+        let next = [...(state.data.studentMenu || [])];
+        if (id) next = next.map((x) => (x.id === id ? { ...x, ...item } : x));
+        else next.push(item);
+        await persistStudentMenu(next);
+        $('studentOptModal').classList.remove('open');
+        renderAll();
+        showToast(id ? `已更新學生選項「${name}」` : `已新增學生固定選項「${name}」`, 'success');
+      });
+
+      $('btnPickFromTeacherMenu').addEventListener('click', openPickTeacherModal);
+      $('closePickTeacherBtn').addEventListener('click', () => $('pickTeacherModal').classList.remove('open'));
+      $('donePickTeacherBtn').addEventListener('click', () => $('pickTeacherModal').classList.remove('open'));
+
+      // Teacher Menu & Toppings
+      $('tMenuCatFilter').addEventListener('change', (e) => { state.tMenuCat = e.target.value; renderTeacherMenuTab(); });
+      $('tMenuSearch').addEventListener('input', (e) => { state.tMenuSearch = e.target.value; renderTeacherMenuTab(); });
+      $('btnAddTeacherDrink').addEventListener('click', () => openTeacherDrinkModal(null));
+      $('closeTDrinkBtn').addEventListener('click', () => $('teacherDrinkModal').classList.remove('open'));
+      $('cancelTDrinkBtn').addEventListener('click', () => $('teacherDrinkModal').classList.remove('open'));
+      $('saveTDrinkBtn').addEventListener('click', async () => {
+        const id = $('editTDrinkId').value.trim();
+        const name = $('editTDrinkName').value.trim();
+        const rawM = $('editTDrinkM').value.trim();
+        const rawL = $('editTDrinkL').value.trim();
+        if (!name || (rawM === '' && rawL === '')) { showToast('請填寫名稱與至少一個價格', 'error'); return; }
+        const item = {
+          id: id || `d_${Date.now()}`,
+          name,
+          category: $('editTDrinkCat').value.trim() || '精選飲品',
+          priceM: rawM === '' ? null : Number(rawM),
+          priceL: rawL === '' ? null : Number(rawL),
+          tag: $('editTDrinkTag').value,
+          tempLimit: $('editTDrinkTemp').value,
+          sugarLimit: $('editTDrinkSugar').value,
+          available: $('editTDrinkAvail').checked,
+          description: $('editTDrinkDesc').value.trim(),
+        };
+        let next = [...(state.data.teacherMenu || [])];
+        if (id) next = next.map((m) => (m.id === id ? { ...m, ...item } : m));
+        else next.push(item);
+        await persistTeacherMenu(next);
+        $('teacherDrinkModal').classList.remove('open');
+        renderAll();
+        showToast(`已儲存老師品項「${name}」`, 'success');
+      });
+
+      $('btnOpenBatchImport').addEventListener('click', () => $('batchImportModal').classList.add('open'));
+      $('closeBatchBtn').addEventListener('click', () => $('batchImportModal').classList.remove('open'));
+      $('cancelBatchBtn').addEventListener('click', () => $('batchImportModal').classList.remove('open'));
+      $('confirmBatchBtn').addEventListener('click', async () => {
+        const lines = $('batchImportText').value.trim().split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const parsed = lines.map((line, idx) => {
+          const p = line.split(/[,，\t]/).map((s) => s.trim());
+          if (!p[0]) return null;
+          const m = p[2] !== undefined && p[2] !== '' ? Number(p[2]) : null;
+          const l = p[3] !== undefined && p[3] !== '' ? Number(p[3]) : null;
+          return { id: `d_${Date.now()}_${idx}`, name: p[0], category: p[1] || '精選飲品', priceM: m === null && l === null ? 50 : m, priceL: l, description: p[4] || '', tag: '', tempLimit: 'both', sugarLimit: 'custom', available: true };
+        }).filter(Boolean);
+        if (!parsed.length) { showToast('沒有可匯入的品項', 'error'); return; }
+        const next = $('batchReplaceExisting').checked ? parsed : [...(state.data.teacherMenu || []), ...parsed];
+        await persistTeacherMenu(next);
+        $('batchImportModal').classList.remove('open');
+        $('batchImportText').value = '';
+        renderAll();
+        showToast(`成功匯入 ${parsed.length} 個老師品項！`, 'success');
+      });
+
+      $('btnAddTopping').addEventListener('click', async () => {
+        const name = $('newToppingName').value.trim();
+        if (!name) return;
+        const next = [...(state.data.toppings || []), { id: `t_${Date.now()}`, name, price: Number($('newToppingPrice').value || 0), available: true }];
+        await persistToppings(next);
+        $('newToppingName').value = '';
+        renderAll();
+        showToast(`已新增加料「${name}」`, 'success');
+      });
+
+      $('btnSaveTeacherOptions').addEventListener('click', async () => {
+        const sweetnessOptions = splitCsv($('optTeacherSweetness').value);
+        const iceOptions = splitCsv($('optTeacherIce').value);
+        if (!sweetnessOptions.length || !iceOptions.length) { showToast('甜度與冰塊選項不可為空', 'error'); return; }
+        await persistSettings({ sweetnessOptions, iceOptions });
+        renderAll();
+        showToast('已儲存老師甜冰設定', 'success');
+      });
+
+      // Settings & Share Links
+      document.querySelectorAll('.js-copy-input').forEach((btn) => {
+        btn.addEventListener('click', () => copyToClipboard($(btn.dataset.target).value, '已複製連結！'));
+      });
+
+      $('btnSaveGeneralSettings').addEventListener('click', async () => {
+        const newPin = $('setAdminPin').value.trim();
+        const patch = {
+          groupTitle: $('setGroupTitle').value.trim(),
+          storeName: $('setStoreName').value.trim(),
+          storePhone: $('setStorePhone').value.trim(),
+          deadline: $('setDeadline').value.trim(),
+          teacherAnnouncement: $('setTeacherAnn').value.trim(),
+          studentAnnouncement: $('setStudentAnn').value.trim(),
+        };
+        if (newPin) patch.adminPin = newPin;
+        await persistSettings(patch);
+        if (newPin) { state.pin = newPin; sessionStorage.setItem(STORAGE_KEYS.ADMIN_PIN, newPin); }
+        renderAll();
+        showToast('已儲存開團資訊設定！', 'success');
+      });
+
+      $('btnClearAllOrders').addEventListener('click', async () => {
+        if (!confirm('確定要同時封存並清空「老師訂單」與「學生訂單」嗎？')) return;
+        const archives = await persistClearOrders('all');
+        renderAll();
+        showToast(archives.length ? `已封存至 ${archives.join('、')} 並清空全部訂單` : '已清空全部訂單', 'success');
+      });
+
+      $('btnTestAndSaveGas').addEventListener('click', async () => {
+        const url = $('setGasUrlInput').value.trim();
+        const resEl = $('gasTestResult');
+        if (!url) { showToast('請輸入 GAS 網址', 'error'); return; }
+        resEl.style.color = 'var(--ink-secondary)';
+        resEl.textContent = '正在測試 GAS 試算表連線…';
+        const prev = state.gasUrl;
+        state.gasUrl = url;
+        try {
+          const ping = await gasGet('ping');
+          localStorage.setItem(STORAGE_KEYS.GAS_URL, url);
+          await fetchAdminData();
+          renderAll();
+          resEl.style.color = 'var(--student)';
+          resEl.textContent = `✓ 連線成功！已綁定試算表：「${ping.spreadsheetName || 'Google Sheets'}」`;
+          showToast('GAS 連線成功！', 'success');
+        } catch (err) {
+          state.gasUrl = prev;
+          resEl.style.color = 'var(--danger)';
+          resEl.textContent = `✗ 連線失敗：${err.message}`;
+        }
+      });
+
+      $('btnUseDemoMode').addEventListener('click', async () => {
+        state.gasUrl = '';
+        localStorage.removeItem(STORAGE_KEYS.GAS_URL);
+        $('gasTestResult').textContent = '';
+        await fetchAdminData();
+        renderAll();
+        showToast('已切換為本地預覽模式');
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEYS.DEMO_DB && !state.gasUrl && !$('adminApp').classList.contains('hidden')) {
+          fetchAdminData().then(renderAll).catch(() => {});
+        }
+      });
+    }
+
+    (function init() {
+      state.gasUrl = resolveGasUrl();
+      $('authGasInput').value = state.gasUrl;
+      $('authPortalLink').href = state.gasUrl ? `index.html?gas=${encodeURIComponent(state.gasUrl)}` : 'index.html';
+      bindEvents();
+
+      const cachedPin = sessionStorage.getItem(STORAGE_KEYS.ADMIN_PIN);
+      if (cachedPin !== null) attemptLogin(cachedPin, state.gasUrl);
+    })();
+  </script>
+</body>
+</html>
