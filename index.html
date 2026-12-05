@@ -1114,6 +1114,438 @@
     }
 
     .vault-link-btn:hover { color: var(--accent); background: var(--accent-soft); }
+
+    /* Teacher Visibility Management Bar & Inline Checkboxes */
+    .manage-vis-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid #b6d4c5;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .manage-vis-btn.visible {
+      display: inline-flex;
+    }
+
+    .manage-vis-btn:hover {
+      background: #d7ebe2;
+      border-color: var(--accent);
+    }
+
+    .teacher-manage-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      background: var(--accent-soft);
+      border: 1px solid #c5dfd2;
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .teacher-manage-bar.visible {
+      display: flex;
+    }
+
+    .teacher-manage-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .teacher-manage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .teacher-manage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-manage-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #b6d4c5;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-manage-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-manage-toggle[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .preset-notice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--warm-soft);
+      color: var(--warm-ink);
+      border: 1px solid rgba(143, 74, 36, 0.28);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Inline visibility controls when teacher inline-check mode is active */
+    .folder-card.is-hidden-preview {
+      opacity: 0.56;
+      border-style: dashed;
+      border-color: var(--border-strong);
+      background: var(--surface-warm);
+    }
+
+    .folder-card.is-hidden-preview:hover {
+      opacity: 0.9;
+    }
+
+    .directory-row.is-hidden-preview {
+      opacity: 0.56;
+      background: var(--bg);
+    }
+
+    .directory-row.is-hidden-preview:hover {
+      opacity: 0.92;
+    }
+
+    .inline-vis-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid #b6d4c5;
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .inline-vis-check:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .inline-vis-check.is-unchecked {
+      color: var(--muted);
+      border-color: var(--border-strong);
+      background: var(--bg);
+    }
+
+    .inline-vis-check input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .hidden-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--warm-ink);
+      background: var(--warm-soft);
+      border: 1px solid rgba(143, 74, 36, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* Visibility Selection Form Modal */
+    .vis-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .vis-modal-head {
+      padding: 22px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-warm);
+    }
+
+    .vis-modal-head-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .vis-modal-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-family: var(--font-serif);
+    }
+
+    .vis-modal-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .vis-modal-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .vis-search-input {
+      flex: 1;
+      min-width: 180px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    .vis-search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 84, 65, 0.14);
+    }
+
+    .vis-bulk-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .vis-bulk-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .vis-bulk-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .vis-modal-body {
+      padding: 18px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .vis-group-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .vis-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vis-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .vis-item:hover {
+      border-color: #b6d4c5;
+      background: var(--surface-warm);
+    }
+
+    .vis-item.is-checked {
+      border-color: #c1ddd0;
+      background: #f6fbf8;
+    }
+
+    .vis-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .vis-item-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .vis-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vis-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .vis-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .vis-item-path {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--warm-ink);
+      background: var(--warm-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .vis-item-short {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .vis-item-cat {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .vis-vault-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #2f5b4a;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .vis-extra-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    .vis-extra-opt input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    .vis-modal-foot {
+      padding: 14px 24px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vis-count-summary {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .vis-foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
@@ -1157,6 +1589,7 @@
           <button type="button" class="mode-btn" id="mode-local" data-mode="local" aria-pressed="false" title="使用本機相對資料夾路徑開啟">本機路徑</button>
         </div>
 
+        <button type="button" class="manage-vis-btn" id="manage-visibility-btn" title="勾選要顯示在首頁的 HTML 頁面">⚙️ 管理首頁顯示</button>
         <button type="button" class="teacher-lock-btn" id="teacher-vault-btn" title="使用 Touch ID 或教師密碼解鎖教師專區">🔒 教師解鎖</button>
       </div>
     </div>
@@ -1200,6 +1633,21 @@
       </div>
     </section>
 
+    <!-- Teacher Homepage Visibility Bar (only visible when unlocked) -->
+    <section class="teacher-manage-bar" id="teacher-manage-bar" aria-label="教師首頁顯示管理列">
+      <div class="teacher-manage-info">
+        <span class="teacher-manage-badge">🔓 教師首頁管理</span>
+        <span id="teacher-manage-summary">目前首頁顯示全部 HTML</span>
+        <span class="preset-notice-pill" id="preset-notice-pill" style="display:none;">連結限定模式</span>
+      </div>
+      <div class="teacher-manage-actions">
+        <button type="button" class="btn-primary" id="open-visibility-form-btn">📋 表單勾選 HTML</button>
+        <button type="button" class="btn-manage-toggle" id="toggle-inline-edit-btn" aria-pressed="false" title="在卡片與列表上直接顯示「顯示於首頁」勾選框">☑️ 卡片直接勾選</button>
+        <button type="button" class="btn-manage-toggle" id="copy-preset-url-btn" title="複製只顯示目前已勾選 HTML 的專屬連結，供學生平板或他台電腦開啟">🔗 複製限定網址</button>
+        <button type="button" class="btn-manage-toggle" id="clear-url-preset-btn" style="display:none;" title="解除網址上的限定參數，回到本機設定">解除連結限定</button>
+      </div>
+    </section>
+
     <div class="filter-bar">
       <div class="filter-tabs" role="tablist" aria-label="依教材分類篩選" id="filter-tabs">
         <button type="button" class="filter-tab" role="tab" data-category="all" aria-selected="true" id="tab-all">全部教材</button>
@@ -1233,9 +1681,12 @@
     </section>
 
     <div class="empty-state" id="empty-state">
-      <h3>找不到符合條件的教材</h3>
-      <p>試試其他關鍵字，或重設分類篩選來檢視全部教材。</p>
-      <button type="button" class="btn-primary" id="reset-filter-btn">顯示全部教材</button>
+      <h3 id="empty-state-title">找不到符合條件的教材</h3>
+      <p id="empty-state-desc">試試其他關鍵字，或重設分類篩選來檢視全部教材。</p>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn-primary" id="reset-filter-btn">顯示全部教材</button>
+        <button type="button" class="btn-ghost" id="empty-open-vis-btn" style="display:none;">📋 開啟首頁勾選表單</button>
+      </div>
     </div>
   </main>
 
@@ -1306,6 +1757,63 @@
         <button type="button" id="vault-reset-bio" class="vault-link-btn" style="display:none;">清除本機 Touch ID</button>
       </div>
     </div>
+  </div>
+
+  <!-- Teacher Homepage Visibility Selection Form Modal -->
+  <div class="vault-modal-backdrop" id="visibility-modal" role="dialog" aria-modal="true" aria-labelledby="vis-modal-title">
+    <form class="vis-modal" id="visibility-form">
+      <div class="vis-modal-head">
+        <div class="vis-modal-head-top">
+          <div>
+            <h2 id="vis-modal-title">勾選顯示在首頁的 HTML</h2>
+            <p>勾選想在首頁呈現的教材與課堂工具；儲存後即使鎖定教師模式，本瀏覽器仍會維持此顯示設定。</p>
+          </div>
+          <button type="button" class="vault-close-btn" id="vis-close-btn" aria-label="關閉首頁顯示設定">✕</button>
+        </div>
+        <div class="vis-modal-tools">
+          <input type="search" id="vis-search-input" class="vis-search-input" placeholder="篩選 HTML 名稱或路徑..." autocomplete="off" />
+          <div class="vis-bulk-btns">
+            <button type="button" class="vis-bulk-btn" id="vis-select-all">全選</button>
+            <button type="button" class="vis-bulk-btn" id="vis-select-none">全不選</button>
+            <button type="button" class="vis-bulk-btn" id="vis-select-course">只選課程</button>
+            <button type="button" class="vis-bulk-btn" id="vis-select-tool">只選工具</button>
+            <button type="button" class="vis-bulk-btn" id="vis-reset-default">還原全部顯示</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vis-modal-body" id="vis-modal-body">
+        <div>
+          <h3 class="vis-group-title">
+            <span>各資料夾主頁卡片（HTML 主頁）</span>
+            <span id="vis-folders-count"></span>
+          </h3>
+          <div class="vis-checklist" id="vis-folders-list"></div>
+        </div>
+
+        <div>
+          <h3 class="vis-group-title">
+            <span>延伸單元與獨立 HTML 頁面</span>
+            <span id="vis-pages-count"></span>
+          </h3>
+          <div class="vis-checklist" id="vis-pages-list"></div>
+        </div>
+
+        <label class="vis-extra-opt">
+          <input type="checkbox" id="vis-show-locked-card" checked />
+          <span>鎖定教師專區時，於首頁顯示「🔒 教師專區」卡片（取消勾選後，仍可由右上角「🔒 教師解鎖」解鎖）</span>
+        </label>
+      </div>
+
+      <div class="vis-modal-foot">
+        <div class="vis-count-summary" id="vis-count-summary">已勾選 0 / 0 個 HTML</div>
+        <div class="vis-foot-actions">
+          <button type="button" class="btn-ghost" id="vis-copy-preset-btn" title="依照目前表單勾選狀態，產生可分享給學生或其他裝置的限定顯示網址">🔗 複製限定網址</button>
+          <button type="button" class="btn-ghost" id="vis-cancel-btn">取消</button>
+          <button type="submit" class="btn-primary" id="vis-save-btn">儲存並套用</button>
+        </div>
+      </div>
+    </form>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1796,14 +2304,165 @@
       `;
     }
 
+    const VISIBILITY_STORAGE_KEY = "lw_portal_homepage_visibility_v1";
+
+    function loadVisibilityConfig() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(VISIBILITY_STORAGE_KEY) || "null");
+        if (raw && typeof raw === "object") {
+          return {
+            hiddenKeys: Array.isArray(raw.hiddenKeys) ? raw.hiddenKeys.filter((k) => typeof k === "string") : [],
+            hideLockedVaultCard: Boolean(raw.hideLockedVaultCard)
+          };
+        }
+      } catch (_) {}
+      return { hiddenKeys: [], hideLockedVaultCard: false };
+    }
+
+    function parseUrlPreset() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (!params.has("show")) return null;
+        const raw = (params.get("show") || "").trim();
+        if (!raw) return new Set();
+        return new Set(
+          raw
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean)
+        );
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     const defaultMode = window.location.protocol === "file:" ? "local" : "online";
     const state = {
       mode: defaultMode,
       category: "all",
       query: "",
       unlockedVault: null,
-      vaultKeyB64: null
+      vaultKeyB64: null,
+      visibility: loadVisibilityConfig(),
+      urlShowPreset: parseUrlPreset(), // Set<string> | null
+      inlineEditMode: false
     };
+
+    function getFolderKey(item) {
+      return `folder:${item.id || `${item.folder}/${item.indexFile || "index.html"}`}`;
+    }
+
+    function getPageKey(page) {
+      return `page:${page.folder}/${page.file}`;
+    }
+
+    function isKeyVisible(key) {
+      if (state.urlShowPreset instanceof Set) {
+        if (state.urlShowPreset.has(key)) return true;
+        // Support short tokens in ?show= (folder id or folder/file)
+        if (key.startsWith("folder:") && state.urlShowPreset.has(key.slice(7))) return true;
+        if (key.startsWith("page:") && state.urlShowPreset.has(key.slice(5))) return true;
+        return false;
+      }
+      return !state.visibility.hiddenKeys.includes(key);
+    }
+
+    function saveVisibilityConfig(nextConfig, broadcast) {
+      state.visibility = {
+        hiddenKeys: Array.from(new Set(nextConfig.hiddenKeys || [])),
+        hideLockedVaultCard: Boolean(nextConfig.hideLockedVaultCard)
+      };
+      try {
+        localStorage.setItem(VISIBILITY_STORAGE_KEY, JSON.stringify(state.visibility));
+      } catch (_) {}
+      if (broadcast && vaultBroadcast) {
+        try {
+          vaultBroadcast.postMessage({ type: "VISIBILITY_UPDATED", config: state.visibility });
+        } catch (_) {}
+      }
+    }
+
+    function toggleItemVisibility(key, shouldShow) {
+      // If teacher edits while viewing a ?show= preset URL, promote current visible state to local config and clear preset
+      if (state.urlShowPreset instanceof Set) {
+        const allFolders = getActiveFolders();
+        const allPages = getActiveDirectPages();
+        const promotedHidden = [];
+        allFolders.forEach((f) => {
+          const k = getFolderKey(f);
+          if (!isKeyVisible(k)) promotedHidden.push(k);
+        });
+        allPages.forEach((p) => {
+          const k = getPageKey(p);
+          if (!isKeyVisible(k)) promotedHidden.push(k);
+        });
+        state.visibility.hiddenKeys = promotedHidden;
+        clearUrlShowPreset(true);
+      }
+
+      const nextSet = new Set(state.visibility.hiddenKeys);
+      if (shouldShow) {
+        nextSet.delete(key);
+      } else {
+        nextSet.add(key);
+      }
+      saveVisibilityConfig(
+        {
+          hiddenKeys: Array.from(nextSet),
+          hideLockedVaultCard: state.visibility.hideLockedVaultCard
+        },
+        true
+      );
+    }
+
+    function clearUrlShowPreset(silent) {
+      state.urlShowPreset = null;
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("show")) {
+          url.searchParams.delete("show");
+          window.history.replaceState({}, "", url.toString());
+        }
+      } catch (_) {}
+      if (!silent) {
+        render();
+        showToast("已解除連結限定模式，恢復為本機首頁設定");
+      }
+    }
+
+    function buildPresetUrlFromVisibleKeys(visibleTokens) {
+      const base =
+        window.location.protocol === "file:"
+          ? `${GITHUB_PAGES_ORIGIN}/`
+          : `${window.location.origin}${window.location.pathname}`;
+      const params = new URLSearchParams();
+      params.set("show", visibleTokens.join(","));
+      return `${base}?${params.toString()}`;
+    }
+
+    function getCurrentVisiblePresetTokens() {
+      const tokens = [];
+      getActiveFolders().forEach((f) => {
+        if (isKeyVisible(getFolderKey(f))) {
+          tokens.push(f.id || `${f.folder}/${f.indexFile || "index.html"}`);
+        }
+      });
+      getActiveDirectPages().forEach((p) => {
+        if (isKeyVisible(getPageKey(p))) {
+          tokens.push(`${p.folder}/${p.file}`);
+        }
+      });
+      return tokens;
+    }
 
     function buildUrl(folder, filePath = "index.html") {
       if (state.mode === "local") {
@@ -1827,12 +2486,21 @@
     const foldersSectionEl = document.getElementById("folders-section");
     const subpagesSectionEl = document.getElementById("subpages-section");
     const emptyStateEl = document.getElementById("empty-state");
+    const emptyStateTitleEl = document.getElementById("empty-state-title");
+    const emptyStateDescEl = document.getElementById("empty-state-desc");
+    const emptyOpenVisBtnEl = document.getElementById("empty-open-vis-btn");
     const resultStatusEl = document.getElementById("result-status");
     const searchInputEl = document.getElementById("search-input");
     const pathHintEl = document.getElementById("path-hint");
     const toastEl = document.getElementById("toast");
     const modeOnlineBtn = document.getElementById("mode-online");
     const modeLocalBtn = document.getElementById("mode-local");
+    const manageVisBtnEl = document.getElementById("manage-visibility-btn");
+    const teacherManageBarEl = document.getElementById("teacher-manage-bar");
+    const teacherManageSummaryEl = document.getElementById("teacher-manage-summary");
+    const presetNoticePillEl = document.getElementById("preset-notice-pill");
+    const toggleInlineEditBtnEl = document.getElementById("toggle-inline-edit-btn");
+    const clearUrlPresetBtnEl = document.getElementById("clear-url-preset-btn");
 
     let toastTimer = null;
     function showToast(message) {
@@ -1890,14 +2558,20 @@
         return f;
       });
       if (state.unlockedVault && Array.isArray(state.unlockedVault.folders)) {
-        return [...base, ...state.unlockedVault.folders];
+        return [
+          ...base,
+          ...state.unlockedVault.folders.map((vf) => Object.assign({ _fromVault: true }, vf))
+        ];
       }
       return base;
     }
 
     function getActiveDirectPages() {
       if (state.unlockedVault && Array.isArray(state.unlockedVault.directPages)) {
-        return [...state.unlockedVault.directPages, ...DIRECT_PAGES];
+        return [
+          ...state.unlockedVault.directPages.map((vp) => Object.assign({ _fromVault: true }, vp)),
+          ...DIRECT_PAGES
+        ];
       }
       return DIRECT_PAGES;
     }
@@ -1958,12 +2632,33 @@
 
     function render() {
       const query = state.query.trim().toLowerCase();
+      const isUnlocked = Boolean(state.unlockedVault);
+      const inlineEdit = isUnlocked && state.inlineEditMode;
+
       const activeFolders = getActiveFolders();
       const activeDirectPages = getActiveDirectPages();
-      const filteredFolders = activeFolders.filter((f) => matchesFilter(f, query, state.category));
-      const filteredPages = activeDirectPages.filter((p) => matchesFilter(p, query, state.category));
+      const directPageKeySet = new Set(activeDirectPages.map((p) => getPageKey(p)));
+
+      const totalCount = activeFolders.length + activeDirectPages.length;
+      const visibleFolderCount = activeFolders.filter((f) => isKeyVisible(getFolderKey(f))).length;
+      const visiblePageCount = activeDirectPages.filter((p) => isKeyVisible(getPageKey(p))).length;
+      const visibleTotalCount = visibleFolderCount + visiblePageCount;
+      const hiddenCount = totalCount - visibleTotalCount;
+
+      // Filter by visibility (unless teacher has inlineEditMode enabled to check/uncheck hidden items)
+      const eligibleFolders = inlineEdit
+        ? activeFolders
+        : activeFolders.filter((f) => isKeyVisible(getFolderKey(f)));
+      const eligiblePages = inlineEdit
+        ? activeDirectPages
+        : activeDirectPages.filter((p) => isKeyVisible(getPageKey(p)));
+
+      const filteredFolders = eligibleFolders.filter((f) => matchesFilter(f, query, state.category));
+      const filteredPages = eligiblePages.filter((p) => matchesFilter(p, query, state.category));
       const showLockedCard =
-        !state.unlockedVault &&
+        !isUnlocked &&
+        !state.visibility.hideLockedVaultCard &&
+        !(state.urlShowPreset instanceof Set) &&
         !query &&
         (state.category === "all" || state.category === "tool");
 
@@ -1976,27 +2671,64 @@
 
       const lockBtn = document.getElementById("teacher-vault-btn");
       if (lockBtn) {
-        lockBtn.classList.toggle("unlocked", Boolean(state.unlockedVault));
-        lockBtn.textContent = state.unlockedVault ? "🔓 教師模式 · 鎖定" : "🔒 教師解鎖";
-        lockBtn.title = state.unlockedVault
+        lockBtn.classList.toggle("unlocked", isUnlocked);
+        lockBtn.textContent = isUnlocked ? "🔓 教師模式 · 鎖定" : "🔒 教師解鎖";
+        lockBtn.title = isUnlocked
           ? "點擊立即鎖定教師專區與已開啟的課堂紀錄分頁"
           : "使用 Touch ID 或教師密碼解鎖教師專區";
+      }
+
+      // Teacher visibility UI controls
+      if (manageVisBtnEl) {
+        manageVisBtnEl.classList.toggle("visible", isUnlocked);
+        manageVisBtnEl.textContent =
+          hiddenCount > 0 ? `⚙️ 首頁顯示 (${visibleTotalCount}/${totalCount})` : "⚙️ 管理首頁顯示";
+      }
+
+      if (teacherManageBarEl) {
+        teacherManageBarEl.classList.toggle("visible", isUnlocked);
+      }
+
+      if (teacherManageSummaryEl) {
+        teacherManageSummaryEl.textContent =
+          hiddenCount > 0
+            ? `首頁顯示 ${visibleTotalCount} / ${totalCount} 個 HTML（已隱藏 ${hiddenCount} 個）`
+            : `首頁顯示全部 ${totalCount} 個 HTML`;
+      }
+
+      const hasPreset = state.urlShowPreset instanceof Set;
+      if (presetNoticePillEl) presetNoticePillEl.style.display = hasPreset ? "inline-flex" : "none";
+      if (clearUrlPresetBtnEl) clearUrlPresetBtnEl.style.display = hasPreset ? "inline-flex" : "none";
+
+      if (toggleInlineEditBtnEl) {
+        toggleInlineEditBtnEl.setAttribute("aria-pressed", String(inlineEdit));
+        toggleInlineEditBtnEl.textContent = inlineEdit ? "☑️ 完成卡片勾選" : "☑️ 卡片直接勾選";
       }
 
       foldersSectionEl.style.display = filteredFolders.length || showLockedCard ? "block" : "none";
       const cardsHtml = filteredFolders
         .map((item) => {
+          const itemKey = getFolderKey(item);
+          const checked = isKeyVisible(itemKey);
           const href = buildUrl(item.folder, item.indexFile);
           const shareUrl = buildUrl(item.folder, item.indexFile);
           const shortUrl = item.shortPath ? getShortUrl(item.shortPath) : "";
           const targetAttr = state.mode === "online" ? ' target="_blank" rel="noopener noreferrer"' : "";
 
-          const quickLinksHtml = item.quickLinks.length
+          const rawQuickLinks = Array.isArray(item.quickLinks) ? item.quickLinks : [];
+          const visibleQuickLinks = inlineEdit
+            ? rawQuickLinks
+            : rawQuickLinks.filter((link) => {
+                const subKey = `page:${item.folder}/${link.path}`;
+                return directPageKeySet.has(subKey) ? isKeyVisible(subKey) : true;
+              });
+
+          const quickLinksHtml = visibleQuickLinks.length
             ? `
               <div class="subpages-strip">
                 <span class="subpages-label">快速跳轉單元</span>
                 <div class="subpages-links">
-                  ${item.quickLinks
+                  ${visibleQuickLinks
                     .map((link) => {
                       const subHref = buildUrl(item.folder, link.path);
                       return `<a class="subpage-pill" href="${subHref}"${targetAttr}>${link.label} ↗</a>`;
@@ -2008,11 +2740,22 @@
             : "";
 
           const shortBtnHtml = shortUrl
-            ? `<button type="button" class="short-tag-btn copy-url-btn" data-url="${shortUrl}" data-label="${item.title}短網址" title="點擊複製短網址 ${shortUrl}">短網址 ${item.shortPath}</button>`
+            ? `<button type="button" class="short-tag-btn copy-url-btn" data-url="${shortUrl}" data-label="${escapeHtml(item.title)}短網址" title="點擊複製短網址 ${shortUrl}">短網址 ${item.shortPath}</button>`
             : "";
 
+          const inlineToggleHtml = inlineEdit
+            ? `
+              <label class="inline-vis-check${checked ? "" : " is-unchecked"}" title="勾選決定此 HTML 是否顯示在首頁">
+                <input type="checkbox" class="inline-vis-checkbox" data-vis-key="${escapeHtml(itemKey)}" data-vis-label="${escapeHtml(item.title)}" ${checked ? "checked" : ""} />
+                <span>${checked ? "顯示於首頁" : "已隱藏"}</span>
+              </label>
+            `
+            : "";
+
+          const hiddenBadgeHtml = inlineEdit && !checked ? `<span class="hidden-tag-pill">已隱藏</span>` : "";
+
           return `
-            <article class="folder-card" id="card-${item.id}">
+            <article class="folder-card${inlineEdit && !checked ? " is-hidden-preview" : ""}" id="card-${item.id}">
               <div class="card-visual">
                 ${renderVisualArt(item.visualType)}
                 <div class="card-visual-overlay">
@@ -2022,11 +2765,11 @@
               </div>
               <div class="card-body">
                 <div class="card-title-row">
-                  <h3><a href="${href}"${targetAttr}>${item.title}</a></h3>
+                  <h3><a href="${href}"${targetAttr}>${item.title}</a>${hiddenBadgeHtml}</h3>
                 </div>
                 <p class="card-desc">${item.description}</p>
                 <div class="card-tags">
-                  ${item.tags.map((t) => `<span class="topic-tag">${t}</span>`).join("")}
+                  ${(item.tags || []).map((t) => `<span class="topic-tag">${t}</span>`).join("")}
                 </div>
                 ${quickLinksHtml}
               </div>
@@ -2036,12 +2779,13 @@
                   <span aria-hidden="true">→</span>
                 </a>
                 <div class="card-footer-actions">
+                  ${inlineToggleHtml}
                   ${shortBtnHtml}
                   <button
                     type="button"
                     class="btn-ghost copy-url-btn"
                     data-url="${shareUrl}"
-                    data-label="${item.title}"
+                    data-label="${escapeHtml(item.title)}"
                     title="複製完整網址"
                   >
                     複製網址
@@ -2058,33 +2802,47 @@
       subpagesSectionEl.style.display = filteredPages.length ? "block" : "none";
       directoryListEl.innerHTML = filteredPages
         .map((page, index) => {
+          const pageKey = getPageKey(page);
+          const checked = isKeyVisible(pageKey);
           const href = buildUrl(page.folder, page.file);
           const shareUrl = buildUrl(page.folder, page.file);
           const shortUrl = page.shortPath ? getShortUrl(page.shortPath) : "";
           const targetAttr = state.mode === "online" ? ' target="_blank" rel="noopener noreferrer"' : "";
 
           const shortBtnHtml = shortUrl
-            ? `<button type="button" class="short-tag-btn copy-url-btn" data-url="${shortUrl}" data-label="${page.title}短網址" title="點擊複製短網址 ${shortUrl}">${page.shortPath}</button>`
+            ? `<button type="button" class="short-tag-btn copy-url-btn" data-url="${shortUrl}" data-label="${escapeHtml(page.title)}短網址" title="點擊複製短網址 ${shortUrl}">${page.shortPath}</button>`
             : "";
 
+          const inlineToggleHtml = inlineEdit
+            ? `
+              <label class="inline-vis-check${checked ? "" : " is-unchecked"}" title="勾選決定此 HTML 是否顯示在首頁">
+                <input type="checkbox" class="inline-vis-checkbox" data-vis-key="${escapeHtml(pageKey)}" data-vis-label="${escapeHtml(page.title)}" ${checked ? "checked" : ""} />
+                <span>${checked ? "顯示於首頁" : "已隱藏"}</span>
+              </label>
+            `
+            : "";
+
+          const hiddenBadgeHtml = inlineEdit && !checked ? `<span class="hidden-tag-pill">已隱藏</span>` : "";
+
           return `
-            <div class="directory-row" id="subpage-row-${index}">
+            <div class="directory-row${inlineEdit && !checked ? " is-hidden-preview" : ""}" id="subpage-row-${index}">
               <div class="dir-folder">
                 <span class="dir-folder-code">${page.folder}/${page.file}</span>
                 <span class="dir-cat">${page.categoryLabel}</span>
               </div>
               <div class="dir-info">
-                <h3><a href="${href}"${targetAttr}>${page.title}</a></h3>
+                <h3><a href="${href}"${targetAttr}>${page.title}</a>${hiddenBadgeHtml}</h3>
                 <p>${page.description}</p>
               </div>
               <div class="dir-actions">
+                ${inlineToggleHtml}
                 ${shortBtnHtml}
                 <a class="btn-open-sm" href="${href}"${targetAttr}>開啟頁面 →</a>
                 <button
                   type="button"
                   class="btn-ghost copy-url-btn"
                   data-url="${shareUrl}"
-                  data-label="${page.title}"
+                  data-label="${escapeHtml(page.title)}"
                   title="複製此頁完整網址"
                 >
                   複製
@@ -2097,9 +2855,25 @@
 
       const totalMatched = filteredFolders.length + filteredPages.length + (showLockedCard ? 1 : 0);
       emptyStateEl.classList.toggle("visible", totalMatched === 0);
+      if (totalMatched === 0) {
+        const hiddenEverything = !query && state.category === "all" && visibleTotalCount === 0;
+        emptyStateTitleEl.textContent = hiddenEverything ? "目前已隱藏全部首頁 HTML" : "找不到符合條件的教材";
+        emptyStateDescEl.textContent = hiddenEverything
+          ? isUnlocked
+            ? "請點擊下方按鈕開啟「首頁勾選表單」，重新勾選要顯示的教材。"
+            : "此首頁目前未開放顯示任何教材，如需調整請由右上角解鎖教師專區。"
+          : "試試其他關鍵字，或重設分類篩選來檢視全部教材。";
+        document.getElementById("reset-filter-btn").style.display = hiddenEverything ? "none" : "inline-flex";
+        emptyOpenVisBtnEl.style.display = isUnlocked ? "inline-flex" : "none";
+      }
 
       if (state.category === "all" && !query) {
-        resultStatusEl.textContent = `顯示全部 ${activeFolders.length} 個主頁卡片與 ${activeDirectPages.length} 個延伸單元${state.unlockedVault ? "（教師專區已解鎖）" : "（另含 1 個加密教師專區）"}`;
+        const suffix = isUnlocked
+          ? "（教師專區已解鎖）"
+          : showLockedCard
+          ? "（另含 1 個加密教師專區）"
+          : "";
+        resultStatusEl.textContent = `顯示 ${visibleFolderCount} 個主頁卡片與 ${visiblePageCount} 個延伸單元${suffix}`;
       } else {
         resultStatusEl.textContent = `找到 ${filteredFolders.length} 個主頁卡片、${filteredPages.length} 個延伸單元`;
       }
@@ -2309,6 +3083,8 @@
     function lockTeacherVault(broadcast) {
       state.unlockedVault = null;
       state.vaultKeyB64 = null;
+      state.inlineEditMode = false;
+      closeVisibilityModal();
       try {
         sessionStorage.removeItem(VAULT_SESSION_KEY);
       } catch (_) {}
@@ -2318,8 +3094,275 @@
         } catch (_) {}
       }
       render();
-      showToast("已鎖定教師專區");
+      showToast("已鎖定教師專區（首頁顯示設定仍保留）");
     }
+
+    // ==========================================
+    // Teacher Homepage Visibility Selection Form
+    // ==========================================
+    const visibilityModalEl = document.getElementById("visibility-modal");
+    const visibilityFormEl = document.getElementById("visibility-form");
+    const visSearchInputEl = document.getElementById("vis-search-input");
+    const visFoldersListEl = document.getElementById("vis-folders-list");
+    const visPagesListEl = document.getElementById("vis-pages-list");
+    const visFoldersCountEl = document.getElementById("vis-folders-count");
+    const visPagesCountEl = document.getElementById("vis-pages-count");
+    const visShowLockedCardEl = document.getElementById("vis-show-locked-card");
+    const visCountSummaryEl = document.getElementById("vis-count-summary");
+
+    // Draft selection inside modal: Map<key, boolean>
+    let visDraftMap = new Map();
+    let visModalQuery = "";
+
+    function initVisDraftFromCurrentState() {
+      visDraftMap = new Map();
+      getActiveFolders().forEach((f) => {
+        const k = getFolderKey(f);
+        visDraftMap.set(k, isKeyVisible(k));
+      });
+      getActiveDirectPages().forEach((p) => {
+        const k = getPageKey(p);
+        visDraftMap.set(k, isKeyVisible(k));
+      });
+      visShowLockedCardEl.checked = !state.visibility.hideLockedVaultCard;
+    }
+
+    function updateVisModalCounts() {
+      const folders = getActiveFolders();
+      const pages = getActiveDirectPages();
+      const fChecked = folders.filter((f) => visDraftMap.get(getFolderKey(f)) !== false).length;
+      const pChecked = pages.filter((p) => visDraftMap.get(getPageKey(p)) !== false).length;
+      const totalChecked = fChecked + pChecked;
+      const grandTotal = folders.length + pages.length;
+
+      visFoldersCountEl.textContent = `${fChecked} / ${folders.length} 已勾選`;
+      visPagesCountEl.textContent = `${pChecked} / ${pages.length} 已勾選`;
+      visCountSummaryEl.textContent = `已勾選 ${totalChecked} / ${grandTotal} 個 HTML`;
+    }
+
+    function renderVisibilityForm() {
+      const q = visModalQuery.trim().toLowerCase();
+      const folders = getActiveFolders();
+      const pages = getActiveDirectPages();
+
+      const folderRows = folders
+        .filter((item) => {
+          if (!q) return true;
+          const hay = `${item.folder} ${item.indexFile || "index.html"} ${item.title} ${item.categoryLabel} ${item.shortPath || ""}`.toLowerCase();
+          return hay.includes(q);
+        })
+        .map((item) => {
+          const key = getFolderKey(item);
+          const checked = visDraftMap.get(key) !== false;
+          const filePath = `${item.folder}/${item.indexFile || "index.html"}`;
+          const vaultPill = item._fromVault ? `<span class="vis-vault-pill">教師專區</span>` : "";
+          const shortPill = item.shortPath ? `<span class="vis-item-short">${escapeHtml(item.shortPath)}</span>` : "";
+          return `
+            <label class="vis-item${checked ? " is-checked" : ""}">
+              <input type="checkbox" class="vis-form-checkbox" data-vis-key="${escapeHtml(key)}" ${checked ? "checked" : ""} />
+              <div class="vis-item-content">
+                <div class="vis-item-top">
+                  <span class="vis-item-title">${escapeHtml(item.title)}</span>
+                  ${vaultPill}
+                </div>
+                <div class="vis-item-meta">
+                  <span class="vis-item-path">${escapeHtml(filePath)}</span>
+                  ${shortPill}
+                  <span class="vis-item-cat">${escapeHtml(item.categoryLabel)}</span>
+                </div>
+              </div>
+            </label>
+          `;
+        })
+        .join("");
+
+      visFoldersListEl.innerHTML =
+        folderRows || `<div style="font-size:13px;color:var(--muted);padding:8px 2px;">沒有符合篩選的主頁卡片</div>`;
+
+      const pageRows = pages
+        .filter((page) => {
+          if (!q) return true;
+          const hay = `${page.folder}/${page.file} ${page.title} ${page.categoryLabel} ${page.shortPath || ""}`.toLowerCase();
+          return hay.includes(q);
+        })
+        .map((page) => {
+          const key = getPageKey(page);
+          const checked = visDraftMap.get(key) !== false;
+          const filePath = `${page.folder}/${page.file}`;
+          const vaultPill = page._fromVault ? `<span class="vis-vault-pill">教師專區</span>` : "";
+          const shortPill = page.shortPath ? `<span class="vis-item-short">${escapeHtml(page.shortPath)}</span>` : "";
+          return `
+            <label class="vis-item${checked ? " is-checked" : ""}">
+              <input type="checkbox" class="vis-form-checkbox" data-vis-key="${escapeHtml(key)}" ${checked ? "checked" : ""} />
+              <div class="vis-item-content">
+                <div class="vis-item-top">
+                  <span class="vis-item-title">${escapeHtml(page.title)}</span>
+                  ${vaultPill}
+                </div>
+                <div class="vis-item-meta">
+                  <span class="vis-item-path">${escapeHtml(filePath)}</span>
+                  ${shortPill}
+                  <span class="vis-item-cat">${escapeHtml(page.categoryLabel)}</span>
+                </div>
+              </div>
+            </label>
+          `;
+        })
+        .join("");
+
+      visPagesListEl.innerHTML =
+        pageRows || `<div style="font-size:13px;color:var(--muted);padding:8px 2px;">沒有符合篩選的延伸單元 HTML</div>`;
+
+      updateVisModalCounts();
+    }
+
+    function openVisibilityModal() {
+      if (!state.unlockedVault) {
+        openVaultModal();
+        return;
+      }
+      visModalQuery = "";
+      visSearchInputEl.value = "";
+      initVisDraftFromCurrentState();
+      renderVisibilityForm();
+      visibilityModalEl.classList.add("open");
+    }
+
+    function closeVisibilityModal() {
+      visibilityModalEl.classList.remove("open");
+    }
+
+    function getDraftVisiblePresetTokens() {
+      const tokens = [];
+      getActiveFolders().forEach((f) => {
+        if (visDraftMap.get(getFolderKey(f)) !== false) {
+          tokens.push(f.id || `${f.folder}/${f.indexFile || "index.html"}`);
+        }
+      });
+      getActiveDirectPages().forEach((p) => {
+        if (visDraftMap.get(getPageKey(p)) !== false) {
+          tokens.push(`${p.folder}/${p.file}`);
+        }
+      });
+      return tokens;
+    }
+
+    manageVisBtnEl.addEventListener("click", openVisibilityModal);
+    document.getElementById("open-visibility-form-btn").addEventListener("click", openVisibilityModal);
+    emptyOpenVisBtnEl.addEventListener("click", openVisibilityModal);
+    document.getElementById("vis-close-btn").addEventListener("click", closeVisibilityModal);
+    document.getElementById("vis-cancel-btn").addEventListener("click", closeVisibilityModal);
+    visibilityModalEl.addEventListener("click", (e) => {
+      if (e.target === visibilityModalEl) closeVisibilityModal();
+    });
+
+    visSearchInputEl.addEventListener("input", (e) => {
+      visModalQuery = e.target.value;
+      renderVisibilityForm();
+    });
+
+    visibilityModalEl.addEventListener("change", (e) => {
+      const cb = e.target.closest(".vis-form-checkbox");
+      if (!cb) return;
+      const key = cb.dataset.visKey;
+      visDraftMap.set(key, cb.checked);
+      const row = cb.closest(".vis-item");
+      if (row) row.classList.toggle("is-checked", cb.checked);
+      updateVisModalCounts();
+    });
+
+    document.getElementById("vis-select-all").addEventListener("click", () => {
+      getActiveFolders().forEach((f) => visDraftMap.set(getFolderKey(f), true));
+      getActiveDirectPages().forEach((p) => visDraftMap.set(getPageKey(p), true));
+      renderVisibilityForm();
+    });
+
+    document.getElementById("vis-select-none").addEventListener("click", () => {
+      getActiveFolders().forEach((f) => visDraftMap.set(getFolderKey(f), false));
+      getActiveDirectPages().forEach((p) => visDraftMap.set(getPageKey(p), false));
+      renderVisibilityForm();
+    });
+
+    document.getElementById("vis-select-course").addEventListener("click", () => {
+      getActiveFolders().forEach((f) => visDraftMap.set(getFolderKey(f), f.category === "course"));
+      getActiveDirectPages().forEach((p) => visDraftMap.set(getPageKey(p), p.category === "course"));
+      renderVisibilityForm();
+    });
+
+    document.getElementById("vis-select-tool").addEventListener("click", () => {
+      getActiveFolders().forEach((f) => visDraftMap.set(getFolderKey(f), f.category === "tool"));
+      getActiveDirectPages().forEach((p) => visDraftMap.set(getPageKey(p), p.category === "tool"));
+      renderVisibilityForm();
+    });
+
+    document.getElementById("vis-reset-default").addEventListener("click", () => {
+      getActiveFolders().forEach((f) => visDraftMap.set(getFolderKey(f), true));
+      getActiveDirectPages().forEach((p) => visDraftMap.set(getPageKey(p), true));
+      visShowLockedCardEl.checked = true;
+      renderVisibilityForm();
+    });
+
+    document.getElementById("vis-copy-preset-btn").addEventListener("click", () => {
+      const tokens = getDraftVisiblePresetTokens();
+      const url = buildPresetUrlFromVisibleKeys(tokens);
+      copyToClipboard(url, `限定顯示網址（${tokens.length} 個 HTML）`);
+    });
+
+    visibilityFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const hiddenKeys = [];
+      getActiveFolders().forEach((f) => {
+        const k = getFolderKey(f);
+        if (visDraftMap.get(k) === false) hiddenKeys.push(k);
+      });
+      getActiveDirectPages().forEach((p) => {
+        const k = getPageKey(p);
+        if (visDraftMap.get(k) === false) hiddenKeys.push(k);
+      });
+      if (state.urlShowPreset instanceof Set) {
+        clearUrlShowPreset(true);
+      }
+      saveVisibilityConfig(
+        {
+          hiddenKeys,
+          hideLockedVaultCard: !visShowLockedCardEl.checked
+        },
+        true
+      );
+      closeVisibilityModal();
+      render();
+      const total = getActiveFolders().length + getActiveDirectPages().length;
+      showToast(`已儲存首頁顯示設定：顯示 ${total - hiddenKeys.length} / ${total} 個 HTML`);
+    });
+
+    toggleInlineEditBtnEl.addEventListener("click", () => {
+      if (!state.unlockedVault) return;
+      state.inlineEditMode = !state.inlineEditMode;
+      render();
+      showToast(
+        state.inlineEditMode
+          ? "已開啟卡片直接勾選模式：可直接在首頁勾選或取消隱藏項目"
+          : "已回到預覽模式（僅顯示已勾選的 HTML）"
+      );
+    });
+
+    document.getElementById("copy-preset-url-btn").addEventListener("click", () => {
+      const tokens = getCurrentVisiblePresetTokens();
+      const url = buildPresetUrlFromVisibleKeys(tokens);
+      copyToClipboard(url, `限定顯示網址（${tokens.length} 個 HTML）`);
+    });
+
+    clearUrlPresetBtnEl.addEventListener("click", () => clearUrlShowPreset(false));
+
+    document.addEventListener("change", (e) => {
+      const cb = e.target.closest(".inline-vis-checkbox");
+      if (!cb || !state.unlockedVault) return;
+      const key = cb.dataset.visKey;
+      const label = cb.dataset.visLabel || key;
+      toggleItemVisibility(key, cb.checked);
+      render();
+      showToast(cb.checked ? `已勾選顯示「${label}」` : `已從首頁隱藏「${label}」`);
+    });
 
     async function unlockPortalWithTouchId() {
       const bio = getSavedPortalBio();
@@ -2446,7 +3489,9 @@
         e.preventDefault();
         searchInputEl.focus();
       } else if (e.key === "Escape") {
-        if (vaultModalEl.classList.contains("open")) {
+        if (visibilityModalEl.classList.contains("open")) {
+          closeVisibilityModal();
+        } else if (vaultModalEl.classList.contains("open")) {
           closeVaultModal();
         } else if (document.activeElement === searchInputEl) {
           searchInputEl.value = "";
@@ -2486,7 +3531,7 @@
       copyToClipboard(copyBtn.dataset.url, copyBtn.dataset.label);
     });
 
-    // Cross-tab SSO & synchronized lock via BroadcastChannel
+    // Cross-tab SSO, synchronized lock & visibility updates via BroadcastChannel
     try {
       if (typeof BroadcastChannel !== "undefined") {
         vaultBroadcast = new BroadcastChannel(VAULT_CHANNEL);
@@ -2495,6 +3540,12 @@
           if (!msg) return;
           if (msg.type === "LOCK_ALL") {
             if (state.unlockedVault) lockTeacherVault(false);
+          } else if (msg.type === "VISIBILITY_UPDATED" && msg.config) {
+            state.visibility = {
+              hiddenKeys: Array.isArray(msg.config.hiddenKeys) ? msg.config.hiddenKeys : [],
+              hideLockedVaultCard: Boolean(msg.config.hideLockedVaultCard)
+            };
+            render();
           } else if (msg.type === "REQUEST_SESSION_KEY") {
             if (state.vaultKeyB64 && (!msg.salt || msg.salt === ENCRYPTED_TEACHER_VAULT.salt)) {
               vaultBroadcast.postMessage({
